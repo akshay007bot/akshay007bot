@@ -158,7 +158,7 @@ td:first-child{font-weight:500}
 .edits li{font-size:6.6pt;line-height:1.5;padding:1.5mm 0;border-top:.18mm solid var(--rule-l)}
 .edits li::before{content:"+";font-family:var(--mono);color:var(--grey);margin-right:2.4mm}
 .cv{font-size:6.6pt!important;color:#cfcfcf!important;line-height:1.65}
-.toc a{display:grid;grid-template-columns:15mm 1fr auto;align-items:baseline;padding:2.9mm 0;border-top:.18mm solid var(--rule-l);color:inherit;text-decoration:none;transition:padding .5s var(--ease)}
+.toc a{display:grid;grid-template-columns:15mm 1fr auto;align-items:baseline;padding:2.25mm 0;border-top:.18mm solid var(--rule-l);color:inherit;text-decoration:none;transition:padding .5s var(--ease)}
 .toc a:last-child{border-bottom:.18mm solid var(--rule-l)}
 .toc a:hover,.toc a:focus-visible{padding-left:2.4mm;outline:none}
 .toc .n,.toc .g{font:300 5.6pt/1 var(--mono);color:var(--grey);letter-spacing:.12em}
@@ -166,6 +166,27 @@ td:first-child{font-weight:500}
 @keyframes sheen{0%{transform:translateX(-110%);opacity:1}100%{transform:translateX(110%);opacity:1}}
 .motion .cover .sweep{animation:sheen 2.6s cubic-bezier(.55,0,.25,1) 3.4s}
 .motion .in .toc a{animation:rowin .9s var(--ease) backwards;animation-delay:calc(350ms + var(--i,0) * 45ms)}
+
+.lockups{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.lk{height:34mm;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.lk.dk{background:var(--ink);color:#fff}.lk.lt{border:.18mm solid var(--rule-l)}
+.lkrow{display:flex;align-items:center;gap:4.5mm}.lkrow img{height:9mm;display:block}.lkrow .disp{font-size:10pt;letter-spacing:.6em;margin-right:-.6em}
+.lkrow.sm{gap:2.6mm}.lkrow.sm img{height:5.5mm}.lkrow.sm .disp{font-size:5.6pt}
+.lksub{font:300 3.9pt/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;margin-top:3mm;opacity:.75}
+.lkcap{position:absolute;left:3mm;bottom:2.6mm;font:300 4.2pt/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+.photos{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:31mm 31mm;gap:3mm}
+.photos .big{grid-row:1/3}
+.pc{position:absolute;left:2.4mm;bottom:2.2mm;z-index:1;font:300 4.2pt/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#ddd}
+.tp{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.tpcards{display:flex;flex-direction:column;gap:4mm}
+.bc{height:40mm;padding:5mm;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1.6mm 4mm rgba(0,0,0,.14)}
+.bc.dk{background:var(--ink);color:#fff}.bc.lt{background:#fff;border:.18mm solid var(--rule-l)}
+.hc{height:88mm;padding:6mm;border:.18mm solid var(--rule-l);box-shadow:0 1.6mm 4mm rgba(0,0,0,.1)}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm}
+.ig>div{aspect-ratio:3/2}
+.igt{display:flex;align-items:center;justify-content:center;text-align:center}
+.igt.dk{background:var(--ink);color:#fff}.igt.lt{background:#F2F2F2}
+.igt .disp{font-size:7pt;line-height:1.5}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{
   html,body{background:#000;padding:0}
@@ -227,27 +248,30 @@ td:first-child{font-weight:500}
   <div class="label a-label">Contents</div>
   <h1 class="a-h">One standard.<br>Written down.</h1>
   <p class="a-up mt4" style="max-width:118mm">This book sets out how VOM looks, sounds and behaves, so that the website, every message to a client and every car that leaves the atelier say the same thing. Revisions requested on the first edition are marked <span class="chg" style="margin-left:0">Revised</span> or <span class="chg" style="margin-left:0">New</span>.</p>
-  <div class="toc mt10">
+  <div class="toc mt8">
     <a href="#p3"><span class="n">01</span><span class="t">The brief &amp; positioning</span><span class="g">03</span></a>
     <a href="#p3"><span class="n">02</span><span class="t">Brand essence</span><span class="g">03</span></a>
     <a href="#p4"><span class="n">03</span><span class="t">The brand narrative</span><span class="g">04</span></a>
     <a href="#p5"><span class="n">—</span><span class="t">The record</span><span class="g">05</span></a>
     <a href="#p6"><span class="n">04</span><span class="t">Brand pillars</span><span class="g">06</span></a>
     <a href="#p6"><span class="n">05</span><span class="t">Tone of voice</span><span class="g">06</span></a>
-    <a href="#p7"><span class="n">06</span><span class="t">Visual direction</span><span class="g">07</span></a>
-    <a href="#p7"><span class="n">07</span><span class="t">Website architecture</span><span class="g">07</span></a>
-    <a href="#p9"><span class="n">08</span><span class="t">Website copy · Home</span><span class="g">09</span></a>
-    <a href="#p10"><span class="n">09</span><span class="t">Website copy · The Atelier &amp; Marques</span><span class="g">10</span></a>
-    <a href="#p11"><span class="n">10</span><span class="t">Website copy · Services &amp; the VOM Standard</span><span class="g">11</span></a>
-    <a href="#p12"><span class="n">11</span><span class="t">Consultation, footer &amp; SEO</span><span class="g">12</span></a>
-    <a href="#p12"><span class="n">12</span><span class="t">Short-form assets</span><span class="g">12</span></a>
-    <a href="#p13"><span class="n">13</span><span class="t">To resolve before relaunch</span><span class="g">13</span></a>
+    <a href="#p7"><span class="n">05</span><span class="t">Messaging</span><span class="g">07</span></a>
+    <a href="#p8"><span class="n">06</span><span class="t">Visual direction &amp; logo</span><span class="g">08</span></a>
+    <a href="#p9"><span class="n">06</span><span class="t">Typography &amp; photography</span><span class="g">09</span></a>
+    <a href="#p10"><span class="n">06</span><span class="t">Touchpoints</span><span class="g">10</span></a>
+    <a href="#p12"><span class="n">07</span><span class="t">Website architecture</span><span class="g">12</span></a>
+    <a href="#p13"><span class="n">08</span><span class="t">Website copy · Home</span><span class="g">13</span></a>
+    <a href="#p14"><span class="n">09</span><span class="t">Website copy · The Atelier &amp; Marques</span><span class="g">14</span></a>
+    <a href="#p15"><span class="n">10</span><span class="t">Website copy · Services &amp; the VOM Standard</span><span class="g">15</span></a>
+    <a href="#p16"><span class="n">11</span><span class="t">Consultation, footer &amp; SEO</span><span class="g">16</span></a>
+    <a href="#p16"><span class="n">12</span><span class="t">Short-form assets</span><span class="g">16</span></a>
+    <a href="#p17"><span class="n">13</span><span class="t">To resolve before relaunch</span><span class="g">17</span></a>
   </div>
   <div class="a-up" style="position:absolute;left:21mm;right:21mm;bottom:24mm">
     <div class="label">What changed in Edition 2.0</div>
     <div class="col2 mt3 edits">
       <ul><li>Cover now introduces VOM in full, with the supporting line</li><li>Headline: “A problem every premium car owner is dealing with”</li><li>“It does not come back the same”</li><li>Essence: kept as new</li></ul>
-      <ul><li>Supporting line: Maintaining the German service standard</li><li>Quality statement, written for the brand voice</li><li>The record: not a single repeat job, said once</li><li>Photography direction and motion added</li></ul>
+      <ul><li>Supporting line: Maintaining the German service standard</li><li>Quality statement, written for the brand voice</li><li>The record: not a single repeat job, said once</li><li>Messaging, identity, touchpoints and motion added</li></ul>
     </div>
   </div>
   <div class="foot"><span>VOM · Brand book</span><span>02</span></div>
@@ -376,8 +400,41 @@ td:first-child{font-weight:500}
   <div class="foot"><span>VOM · Brand book</span><span>06</span></div>
 </section></div>
 
-<!-- ================= 07 VISUAL + ARCHITECTURE ================= -->
-<div class="sheet" id="p7"><section class="page" data-name="06 · Visual direction">
+<!-- ================= MESSAGING ================= -->
+<div class="sheet" id="p7"><section class="page" data-name="05 · Messaging">
+  <div class="label a-label">05 · Tone of voice · Messaging <span class="chg">New</span></div>
+  <h1 class="a-h">What we say, in what order</h1>
+  <p class="a-up mt3" style="max-width:130mm">Every message about VOM is built from the same six parts. Use the shortest one that does the job, and never more than one claim per sentence.</p>
+  <table class="mt6">
+    <thead><tr><th style="width:24%">Level</th><th style="width:22%">Where it is used</th><th>Message</th></tr></thead>
+    <tbody>
+    <tr><td>Tagline</td><td class="muted" style="font-weight:400">Logo lock-up, film end card</td><td class="disp" style="font-size:7pt">Exactly as engineered.</td></tr>
+    <tr><td>Supporting line</td><td class="muted" style="font-weight:400">Under the tagline, signage</td><td class="disp" style="font-size:6.2pt">Maintaining the German service standard.</td></tr>
+    <tr><td>One line</td><td class="muted" style="font-weight:400">Bios, directories, captions</td><td>VOM returns premium cars exactly as they were engineered, and keeps them as new.</td></tr>
+    <tr><td>Proof points</td><td class="muted" style="font-weight:400">Key facts, sales conversations</td><td>Since 2006, Pune · Manufacturer-level diagnostics · One technician per car · Genuine parts · Not a single repeat job to date</td></tr>
+    <tr><td>Quality statement</td><td class="muted" style="font-weight:400">About, proposals, press</td><td>We are a quality-driven company with uncompromising standards for automotive repair and maintenance. Keeping every vehicle in pristine condition is the part of the work we enjoy most.</td></tr>
+    <tr><td>Boilerplate</td><td class="muted" style="font-weight:400">Press releases, partners</td><td>Founded in Pune in 2006, VOM – Velocity Optimized Motorsport is an independent atelier for Porsche, BMW, Mercedes-Benz, Audi, Range Rover and rarer premium marques. Every car is maintained to manufacturer specification with factory-level diagnostics, genuine parts and one technician accountable from arrival to handover. VOM does not compete on price. It competes on certainty.</td></tr>
+    </tbody>
+  </table>
+  <div class="hair a-rule mt8"></div>
+  <div class="label mt6 a-label">Writing rules</div>
+  <div class="col2 mt3 a-up">
+    <div class="edits"><ul><li>Sentences under 20 words; one idea per paragraph</li><li>No exclamation marks, no superlatives</li><li>British spelling; numbers as numerals</li></ul></div>
+    <div class="edits"><ul><li>Marque names exactly: Mercedes-Benz, Rolls-Royce, quattro</li><li>Name the method, not the adjective: “factory torque sequence”</li><li>Every page ends in one action: Request a consultation</li></ul></div>
+  </div>
+  <table class="mt8">
+    <thead><tr><th style="width:46%">Instead of</th><th>Write</th></tr></thead>
+    <tbody>
+    <tr><td class="muted" style="font-weight:400">Save 30–50% compared to the dealer!</td><td>Dealer-level method. Owner-level attention.</td></tr>
+    <tr><td class="muted" style="font-weight:400">We use top-quality products.</td><td>Genuine parts. Mobil 1. Fluids to manufacturer specification.</td></tr>
+    <tr><td class="muted" style="font-weight:400">India’s No. 1 Porsche mechanic.</td><td>Porsche specialists, Pune. Since 2006.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>VOM · Brand book</span><span>07</span></div>
+</section></div>
+
+<!-- ================= 06 VISUAL DIRECTION ================= -->
+<div class="sheet" id="p8"><section class="page" data-name="06 · Visual direction">
   <div class="label a-label">06 · Visual direction</div>
   <h1 class="a-h">Black and white, without<br>exception</h1>
   <div class="swatches mt4 a-up">
@@ -394,26 +451,90 @@ td:first-child{font-weight:500}
     <tr><td>Typography</td><td>A wide, machined display face in capitals with generous tracking for headlines (shown here: Michroma). A clean grotesk for body text and a monospace for technical labels.</td></tr>
     <tr><td>Layout</td><td>Full-bleed imagery, generous negative space, one idea per screen. Short copy first, detail on demand.</td></tr>
     <tr><td>Motion <span class="chg">New</span></td><td>Slow and mechanical. The dial sweeps and settles like an instrument cluster at ignition; images settle into place; nothing bounces, spins or flashes.</td></tr>
-    <tr><td>Logo lock-up</td><td>VOM wordmark, with “Velocity Optimized Motorsport · Pune · Est. 2006” beneath.</td></tr>
     </tbody>
   </table>
   <div class="hair a-rule mt8"></div>
-  <div class="label mt6 a-label">07 · Website architecture</div>
-  <h1 class="a-h">Seven pages, replacing twenty-<br>five</h1>
-  <div class="arch mt4 a-up">
-    <div><div class="n">01</div><h3>Home</h3><p>Thesis, philosophy, marques, services, consultation.</p></div>
-    <div><div class="n">02</div><h3>The Atelier</h3><p>Story, founder, team, facility.</p></div>
-    <div><div class="n">03</div><h3>Marques</h3><p>Porsche, BMW, Mercedes-Benz, Audi, Range Rover, and by request.</p></div>
-    <div><div class="n">04</div><h3>Services</h3><p>Six disciplines, from servicing to protection.</p></div>
-    <div><div class="n">05</div><h3>The VOM Standard</h3><p>The seven-step process.</p></div>
-    <div><div class="n">06</div><h3>Journal</h3><p>Technical articles and owner stories.</p></div>
-    <div><div class="n">07</div><h3>Consultation</h3><p>Request form and atelier details.</p></div>
+  <div class="label mt6 a-label">Logo lock-up</div>
+  <div class="lockups mt4 a-up">
+    <div class="lk dk"><div class="lkrow"><img src="assets/mark-white.png" alt="VOM mark"><span class="disp">VOM</span></div><div class="lksub">Velocity Optimized Motorsport · Pune · Est. 2006</div><div class="lkcap">Primary · reversed</div></div>
+    <div class="lk lt"><div class="lkrow"><img src="assets/mark-black.png" alt="VOM mark"><span class="disp">VOM</span></div><div class="lksub">Velocity Optimized Motorsport · Pune · Est. 2006</div><div class="lkcap">Positive</div></div>
   </div>
-  <div class="foot"><span>VOM · Brand book</span><span>07</span></div>
+  <div class="col2 mt4 a-up" style="--d:420">
+    <p style="font-size:6.6pt"><b>Clear space</b> equals the height of the V on every side. <b>Minimum size</b> 8 mm or 32 px for the mark, 30 mm or 120 px for the lock-up.</p>
+    <p style="font-size:6.6pt;margin-top:0"><b>Never</b> recolour, outline, stretch, rotate or add effects. On photography, use white and only over the darkest third of the frame.</p>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>08</span></div>
+</section></div>
+
+<!-- ================= 06 TYPE + PHOTOGRAPHY ================= -->
+<div class="sheet" id="p9"><section class="page dark" data-name="06 · Type &amp; photography">
+  <div class="grain"></div>
+  <div class="label a-label">06 · Visual direction · Typography</div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;column-gap:10mm;margin-top:4mm" class="a-up">
+    <div>
+      <div class="disp" style="font-size:54pt;line-height:1;color:#fff;text-transform:none">Aa</div>
+      <div class="disp" style="font-size:9pt;color:#fff;margin-top:4mm;letter-spacing:.12em">Michroma</div>
+      <p class="muted" style="font-size:5.8pt;margin-top:1.4mm">Display · headlines only · capitals · tracking +40 to +120</p>
+      <div class="disp" style="font-size:6.6pt;color:#cfcfcf;margin-top:4mm;line-height:1.7;letter-spacing:.1em">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789 · &amp; — “ ”</div>
+    </div>
+    <div>
+      <div style="border-top:.3mm solid #444;padding-top:2.4mm"><div class="label">Body</div><div style="font:400 14pt/1.1 var(--body);color:#fff;margin-top:2mm">Inter</div><p class="muted" style="font-size:5.8pt;margin-top:1.4mm">Regular and Medium · 9–11 pt print, 16–18 px screen · sentence case</p></div>
+      <div style="border-top:.3mm solid #444;padding-top:2.4mm;margin-top:6mm"><div class="label">Technical</div><div style="font:300 11.5pt/1.1 var(--mono);color:#fff;margin-top:2mm">JetBrains Mono</div><p class="muted" style="font-size:5.8pt;margin-top:1.4mm">Labels, specifications, part numbers · capitals · tracking +200</p></div>
+      <p style="font:300 5.6pt/1.9 var(--mono);color:#cfcfcf;letter-spacing:.06em;margin-top:6mm">WHEEL BOLTS · TORQUE TO SPEC · CROSS PATTERN<br>FLUID · TO MANUFACTURER APPROVAL</p>
+    </div>
+  </div>
+  <div class="hair a-rule mt10"></div>
+  <div class="label mt6 a-label">06 · Visual direction · Photography</div>
+  <div class="photos mt4">
+    <div class="fig big"><i data-par="1" style="background-image:url(img/hero-detail.jpg)"></i><span class="pc">Rim light on bodywork</span></div>
+    <div class="fig"><i data-par="1" style="background-image:url(img/caliper-detail.jpg)"></i><span class="pc">Macro detail</span></div>
+    <div class="fig"><i data-par="1" style="background-image:url(img/hands-gauge.jpg)"></i><span class="pc">Hands at work</span></div>
+  </div>
+  <div class="col2 mt6 a-up">
+    <table class="anim"><thead><tr><th>Always</th><th>Never</th></tr></thead><tbody>
+      <tr><td style="font-weight:400">Real cars, real technicians</td><td>Stock imagery</td></tr>
+      <tr><td style="font-weight:400">One light source, deep shadow</td><td>Flat, bright workshop light</td></tr>
+      <tr><td style="font-weight:400">Detail before spectacle</td><td>Smoke, flames, lens flare</td></tr></tbody></table>
+    <div><div class="label">Brief for the original shoot</div><p class="mt2" style="font-size:6.6pt">One day at the Pune atelier: six client cars across four marques, the team at work, and macro details of every service discipline. Images in this book set the direction and are replaced by the commissioned shoot.</p></div>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>09</span></div>
+</section></div>
+
+<!-- ================= 06 TOUCHPOINTS ================= -->
+<div class="sheet" id="p10"><section class="page" data-name="06 · Touchpoints">
+  <div class="label a-label">06 · Visual direction · Touchpoints <span class="chg">New</span></div>
+  <h1 class="a-h">The brand, in the owner’s hand</h1>
+  <p class="a-up mt3" style="max-width:130mm">Three objects carry the brand into the owner’s life: the card they keep, the note waiting on the driver’s seat, and the feed they scroll.</p>
+  <div class="tp mt6 a-up">
+    <div class="tpcards">
+      <div class="bc dk"><div class="lkrow sm"><img src="assets/mark-white.png" alt=""><span class="disp">VOM</span></div><div><div class="disp" style="font-size:5.6pt;color:#fff">Swapnil Ranpise</div><div class="label" style="font-size:4.4pt;margin-top:1mm">Founder</div></div></div>
+      <div class="bc lt"><div class="label" style="font-size:4.2pt">Visits by appointment</div><div style="font:300 5pt/1.7 var(--mono);letter-spacing:.05em">+91 91759 18911<br>hello@vomotorsport.com<br>Wadgaon Sheri, Pune 411014</div></div>
+      <div class="cap">Business card · 85 × 55 mm · black stock, white foil</div>
+    </div>
+    <div>
+      <div class="hc">
+        <div style="display:flex;justify-content:space-between;align-items:center"><img src="assets/mark-black.png" alt="" style="height:5.5mm"><span class="label" style="font-size:4.2pt">Handover · No. 0000</span></div>
+        <div class="disp" style="font-size:8.2pt;margin-top:8mm;line-height:1.35">Returned exactly<br>as engineered.</div>
+        <div style="font:300 5pt/2.05 var(--mono);letter-spacing:.05em;margin-top:6mm;border-top:.18mm solid var(--rule-l);padding-top:2.6mm">MARQUE ........ —<br>WORK .......... —<br>TECHNICIAN .... —<br>VERIFIED ...... ROAD TEST · RE-SCAN<br>GUARANTEE ..... PARTS &amp; WORKMANSHIP</div>
+        <div class="label" style="font-size:4.2pt;margin-top:6mm">Signed by your technician</div>
+      </div>
+      <div class="cap">Handover card · A5 · placed on the driver’s seat</div>
+    </div>
+  </div>
+  <div class="label mt8 a-label">Instagram · two images, one statement per row</div>
+  <div class="ig mt3 a-up">
+    <div class="fig"><i style="background-image:url(img/hero.jpg);background-position:58% 50%"></i></div>
+    <div class="igt dk"><span class="disp">Exactly as<br>engineered.</span></div>
+    <div class="fig"><i style="background-image:url(img/caliper.jpg)"></i></div>
+    <div class="fig"><i style="background-image:url(img/hands-gauge.jpg)"></i></div>
+    <div class="igt lt"><span class="disp">Kept as<br>new.</span></div>
+    <div class="fig"><i style="background-image:url(img/hero-detail.jpg)"></i></div>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>10</span></div>
 </section></div>
 
 <!-- ================= 08 ATELIER (image) ================= -->
-<div class="sheet" id="p8"><section class="page dark" data-name="The atelier" style="padding:0">
+<div class="sheet" id="p11"><section class="page dark" data-name="The atelier" style="padding:0">
   <div class="ph dim" style="inset:0"><i data-par="1" style="background-image:url(img/hero-detail.jpg);background-position:40% 50%"></i></div>
   <div class="grain"></div>
   <div style="position:absolute;left:21mm;top:24mm" class="label a-label">The facility</div>
@@ -422,11 +543,40 @@ td:first-child{font-weight:500}
     <div class="hair a-rule mt6" style="--d:500;border-color:#444;width:110mm"></div>
     <p class="a-up mt4" style="--d:650;max-width:110mm;font-size:6.6pt;color:#e0e0e0">Our Pune atelier was designed for one kind of car, with manufacturer-level diagnostic platforms and specialist tooling for every marque we accept. Each car is treated as though it is about to go on display.</p>
   </div>
-  <div class="foot"><span>VOM · Brand book</span><span>08</span></div>
+  <div class="foot"><span>VOM · Brand book</span><span>11</span></div>
+</section></div>
+
+<!-- ================= 07 ARCHITECTURE ================= -->
+<div class="sheet" id="p12"><section class="page" data-name="07 · Website architecture">
+  <div class="label a-label">07 · Website architecture</div>
+  <h1 class="a-h">Seven pages, replacing twenty-<br>five</h1>
+  <p class="a-up mt3" style="max-width:135mm">The current site spreads one story across 25 pages, 23 booking listings and published prices. The relaunch tells it once, clearly, and every page ends in the same place: a consultation.</p>
+  <div class="arch mt6 a-up">
+    <div><div class="n">01</div><h3>Home</h3><p>Thesis, philosophy, marques, services, consultation.</p></div>
+    <div><div class="n">02</div><h3>The Atelier</h3><p>Story, founder, team, facility.</p></div>
+    <div><div class="n">03</div><h3>Marques</h3><p>Porsche, BMW, Mercedes-Benz, Audi, Range Rover, and by request.</p></div>
+    <div><div class="n">04</div><h3>Services</h3><p>Six disciplines, from servicing to protection.</p></div>
+    <div><div class="n">05</div><h3>The VOM Standard</h3><p>The seven-step process.</p></div>
+    <div><div class="n">06</div><h3>Journal</h3><p>Technical articles and owner stories.</p></div>
+    <div><div class="n">07</div><h3>Consultation</h3><p>Request form and atelier details.</p></div>
+    <div style="border-top-style:dashed;border-color:#bbb"><div class="n">—</div><h3 class="muted">Retired</h3><p class="muted">Prices, the booking list, 13 marque pages and 7 detailing pages.</p></div>
+  </div>
+  <div class="hair a-rule mt10"></div>
+  <table class="mt6">
+    <thead><tr><th style="width:26%">Decision</th><th>Direction</th></tr></thead>
+    <tbody>
+    <tr><td>Primary action</td><td>“Request a consultation” on every page; a named team member calls back within one working day.</td></tr>
+    <tr><td>Home hero</td><td>Monochrome film: a Porsche enters the atelier. Silent, 12 seconds, looped.</td></tr>
+    <tr><td>Contact</td><td>Call and WhatsApp buttons answered by a named team member. Address and number shown as text.</td></tr>
+    <tr><td>Redirects</td><td>Every retired URL 301-redirects to its new parent page, so search rankings carry over.</td></tr>
+    <tr><td>Motion</td><td>The dial sweep on the home page load; quiet reveals on scroll elsewhere. Respect “reduce motion”.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>VOM · Brand book</span><span>12</span></div>
 </section></div>
 
 <!-- ================= 09 HOME ================= -->
-<div class="sheet" id="p9"><section class="page" data-name="08 · Home">
+<div class="sheet" id="p13"><section class="page" data-name="08 · Home">
   <div class="label a-label">08 · Website copy · Home</div>
   <h1 class="a-h">Home</h1>
   <div class="col2 mt4" style="column-gap:8mm">
@@ -480,11 +630,11 @@ td:first-child{font-weight:500}
       </div>
     </div>
   </div>
-  <div class="foot"><span>VOM · Brand book</span><span>09</span></div>
+  <div class="foot"><span>VOM · Brand book</span><span>13</span></div>
 </section></div>
 
 <!-- ================= 10 ATELIER & MARQUES ================= -->
-<div class="sheet" id="p10"><section class="page" data-name="09 · Atelier &amp; marques">
+<div class="sheet" id="p14"><section class="page" data-name="09 · Atelier &amp; marques">
   <div class="label a-label">09 · Website copy · The Atelier &amp; Marques</div>
   <h1 class="a-h">The Atelier</h1>
   <div class="col2 mt4 a-up" style="column-gap:8mm">
@@ -503,11 +653,11 @@ td:first-child{font-weight:500}
     <div class="cb" style="margin:0"><h2>Range Rover · Composure on every road</h2><p>Air suspension, terrain response and vehicle electronics kept as composed on the expressway as they are off it.</p></div>
     <div class="cb" style="margin:0"><h2>By request · Rare cars, rare care</h2><p>Also entrusted with Bentley, Rolls-Royce, Aston Martin, Ferrari, Lamborghini and Maserati. Speak with us about yours.</p></div>
   </div>
-  <div class="foot"><span>VOM · Brand book</span><span>10</span></div>
+  <div class="foot"><span>VOM · Brand book</span><span>14</span></div>
 </section></div>
 
 <!-- ================= 11 SERVICES + STANDARD ================= -->
-<div class="sheet" id="p11"><section class="page" data-name="10 · Services">
+<div class="sheet" id="p15"><section class="page" data-name="10 · Services">
   <div class="label a-label">10 · Website copy · Services</div>
   <h1 class="a-h">Services</h1>
   <div class="cb mt4 a-up"><div class="label">Introduction</div><h2>Everything your car needs. Nothing it does not.</h2><p>Every engagement begins with an assessment and a clear account of what the car requires. Work proceeds only once you have approved it.</p></div>
@@ -532,11 +682,11 @@ td:first-child{font-weight:500}
     <div><div class="n">06</div><h3>Verification</h3><p>Road-tested, re-scanned and judged against how the car should feel.</p></div>
     <div><div class="n">07</div><h3>Handover</h3><p>Cleaned, documented and returned in pristine condition, with our guarantee on parts and workmanship.</p></div>
   </div>
-  <div class="foot"><span>VOM · Brand book</span><span>11</span></div>
+  <div class="foot"><span>VOM · Brand book</span><span>15</span></div>
 </section></div>
 
 <!-- ================= 12 CONSULTATION + SHORT FORM ================= -->
-<div class="sheet" id="p12"><section class="page" data-name="11 · Consultation">
+<div class="sheet" id="p16"><section class="page" data-name="11 · Consultation">
   <div class="label a-label">11 · Website copy · Consultation, footer &amp; SEO</div>
   <h1 class="a-h">Request a consultation</h1>
   <div class="col2 mt4 a-up" style="column-gap:8mm;row-gap:6mm">
@@ -558,11 +708,11 @@ td:first-child{font-weight:500}
     <tr><td>WhatsApp greeting <span class="chg">New</span></td><td>Thank you for contacting VOM. Could you share your car’s model and year, and what you would like us to look at? A member of the team will call you shortly.</td></tr>
     </tbody>
   </table>
-  <div class="foot"><span>VOM · Brand book</span><span>12</span></div>
+  <div class="foot"><span>VOM · Brand book</span><span>16</span></div>
 </section></div>
 
 <!-- ================= 13 AUDIT ================= -->
-<div class="sheet" id="p13"><section class="page" data-name="13 · Before relaunch">
+<div class="sheet" id="p17"><section class="page" data-name="13 · Before relaunch">
   <div class="label a-label">13 · Current site audit</div>
   <h1 class="a-h">To resolve before relaunch</h1>
   <p class="muted mt3 a-up" style="font-size:6.4pt">Based on a review of all 56 pages of vomotorsport.com.</p>
@@ -589,11 +739,11 @@ td:first-child{font-weight:500}
     <div><div><span></span>Details of the founder’s origin story</div><div><span></span>Guarantee period: 2 or 3 years</div><div><span></span>Manufacturer diagnostic platforms in use</div><div><span></span>Job records supporting “zero repeat jobs” <span class="chg">New</span></div></div>
     <div><div><span></span>Training partners and Gtechniq accreditation</div><div><span></span>Range Rover servicing offered today</div><div><span></span>Locations served: Goa, Ahmednagar, Mumbai</div><div><span></span>Supporting line approved as written <span class="chg">New</span></div></div>
   </div>
-  <div class="foot"><span>VOM · Brand book</span><span>13</span></div>
+  <div class="foot"><span>VOM · Brand book</span><span>17</span></div>
 </section></div>
 
 <!-- ================= 15 BACK COVER ================= -->
-<div class="sheet" id="p14"><section class="page dark backc" data-name="Back cover" style="padding:0">
+<div class="sheet" id="p18"><section class="page dark backc" data-name="Back cover" style="padding:0">
   <div class="ph dim" style="inset:0;opacity:.55"><i style="background-image:url(img/atelier.jpg);background-position:40% 50%"></i></div>
   <svg class="dial" viewBox="0 0 600 600" style="left:-60mm;top:30mm;width:236mm;height:236mm;opacity:.65" aria-hidden="true">
     <circle class="ring" cx="300" cy="300" r="255"/>
@@ -617,7 +767,7 @@ td:first-child{font-weight:500}
 
 <nav class="hud" aria-label="Pages">
   <button type="button" id="prev" aria-label="Previous page">&#8592;</button>
-  <span class="pos" id="pos" aria-live="polite"><b>01</b> / 14</span>
+  <span class="pos" id="pos" aria-live="polite"><b>01</b> / 18</span>
   <button type="button" id="next" aria-label="Next page">&#8594;</button>
 </nav>
 
