@@ -1,0 +1,702 @@
+<title>VOM Brand Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap">
+<script>
+  try{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]print/.test(location.search)) document.documentElement.classList.add('motion'); }catch(e){}
+</script>
+<style>
+/* Layout: the printed A4 portrait book, sheet by sheet, on a black stage. Pages keep their print geometry (mm) and scale to the screen. */
+:root{
+  --stage:#050505;     /* the table the book lies on */
+  --ink:#0B0B0B;       /* off-black, dark sheets and body text */
+  --black:#000000;
+  --paper:#FFFFFF;
+  --grey:#8A8A8A;      /* warm grey: labels only */
+  --rule-l:#DCDCDC;    /* hairlines on white */
+  --rule-d:#262626;    /* hairlines on off-black */
+  --dim:#A9A9A9;       /* secondary text on dark */
+  --disp:'Michroma','Eurostile','Arial Narrow',sans-serif;
+  --body:'Inter','Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono','SFMono-Regular',Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--stage);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 80px}
+.book{display:flex;flex-direction:column;align-items:center;gap:28px}
+.sheet{width:100%;max-width:820px;aspect-ratio:210/297;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px #151515}
+.page{width:210mm;height:297mm;position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:var(--paper);color:var(--ink);padding:24mm 21mm 0}
+.page.dark{background:var(--ink);color:#EDEDED}
+
+/* furniture */
+.foot{position:absolute;left:21mm;right:21mm;bottom:11mm;display:flex;justify-content:space-between;font:300 5pt/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--grey)}
+.label{font:300 5.5pt/1.5 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--grey)}
+.dark .label{color:#8f8f8f}
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.035em;text-wrap:balance}
+h1{font-size:15pt;line-height:1.14;margin-top:2.6mm}
+h2{font-size:9.4pt;line-height:1.25}
+h3{font-size:6.9pt;line-height:1.35;letter-spacing:.06em}
+p{font-size:7.3pt;line-height:1.62}
+p+p{margin-top:2.2mm}
+b{font-weight:600}
+.dark p{color:#D9D9D9}
+.muted{color:var(--grey)!important}
+.rule{border-top:.3mm solid currentColor}
+.hair{border-top:.18mm solid var(--rule-l)}
+.dark .hair{border-color:var(--rule-d)}
+.col2{display:grid;grid-template-columns:1fr 1fr;column-gap:9mm}
+.bar{border-left:.3mm solid currentColor;padding-left:3.6mm}
+.mt1{margin-top:1.2mm}.mt2{margin-top:2.4mm}.mt3{margin-top:3.6mm}.mt4{margin-top:5mm}.mt6{margin-top:7mm}.mt8{margin-top:9mm}.mt10{margin-top:12mm}
+.chg{display:inline-block;font:400 3.7pt/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;border:.15mm solid currentColor;padding:.7mm 1.1mm .55mm;margin-left:1.6mm;vertical-align:.4mm;opacity:.7}
+.btn{display:inline-block;font:300 5pt/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;border:.22mm solid currentColor;padding:1.6mm 2.4mm 1.4mm;margin-right:1.4mm}
+
+table{width:100%;border-collapse:collapse}
+th{font:300 5pt/1.4 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--grey);text-align:left;padding:0 0 1.7mm;border-bottom:.3mm solid currentColor}
+.dark th{border-color:#EDEDED}
+td{font-size:7.1pt;line-height:1.5;padding:2.3mm 3mm 2.3mm 0;border-bottom:.18mm solid var(--rule-l);vertical-align:top}
+.dark td{border-color:var(--rule-d)}
+td:first-child{font-weight:500}
+
+/* imagery */
+.ph{position:absolute;overflow:hidden;background:#111}
+.ph>i{position:absolute;inset:-6% 0;background:center/cover no-repeat;filter:grayscale(1) contrast(1.06);will-change:transform}
+.ph.fade-b::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink) 0%,rgba(11,11,11,.55) 34%,rgba(11,11,11,0) 62%)}
+.ph.fade-t::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.7) 0%,rgba(11,11,11,0) 30%,rgba(11,11,11,0) 55%,var(--ink) 100%)}
+.ph.dim::after{content:"";position:absolute;inset:0;background:rgba(11,11,11,.55)}
+.fig{position:relative;overflow:hidden;background:#111}
+.fig>i{position:absolute;inset:-8% 0;background:center/cover no-repeat;filter:grayscale(1) contrast(1.06);will-change:transform}
+.cap{font:300 4.8pt/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-top:1.6mm}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* dial */
+.dial{position:absolute;pointer-events:none}
+.dial line{stroke:#9a9a9a}
+.dial .ring{fill:none;stroke:#2f2f2f;stroke-width:1}
+.dial .ring2{fill:none;stroke:#1e1e1e;stroke-width:1}
+.dial .needle{stroke:#BDBDBD;stroke-width:2.2;stroke-linecap:round}
+.dial .hub{fill:#9a9a9a}
+
+/* page-specific */
+.cover h1{font-size:25pt;line-height:1.08;color:#fff}
+.quote{font-family:var(--disp);text-transform:uppercase;font-size:9.6pt;line-height:1.36;letter-spacing:.035em}
+.pillars{display:grid;grid-template-columns:1fr 1fr 1.08fr 1.12fr 1fr;gap:3.2mm}
+.pillars>div{border-top:.3mm solid currentColor;padding-top:2.4mm}
+.pillars h3{margin-bottom:1.8mm;font-size:6.6pt}
+.pillars p{font-size:6.3pt}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.sw{height:15mm;border:.18mm solid var(--rule-l)}
+.swl{border:.18mm solid var(--rule-l);border-top:0;font:300 5pt/1 var(--mono);letter-spacing:.06em;padding:1.8mm 1.6mm}
+.arch{display:grid;grid-template-columns:repeat(4,1fr);gap:3.6mm;row-gap:5mm}
+.arch>div{border-top:.3mm solid currentColor;padding-top:2.2mm}
+.arch .n{font:300 4.5pt/1 var(--mono);color:var(--grey);letter-spacing:.1em}
+.arch h3{margin:1.8mm 0 1.4mm}
+.arch p{font-size:6.8pt}
+.cb{border-left:.3mm solid currentColor;padding-left:3.2mm}
+.cb .label{margin-bottom:1.6mm;font-size:5.4pt}
+.cb h2{font-size:9.2pt;margin-bottom:2mm}
+.cb p{font-size:7.7pt}
+.cb+.cb{margin-top:6.5mm}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:3.4mm;row-gap:5mm}
+.steps>div{border-top:.3mm solid currentColor;padding-top:2.2mm}
+.steps .n{font:300 4.5pt/1 var(--mono);color:var(--grey)}
+.steps h3{margin:1.8mm 0 1.4mm;font-size:7.2pt}
+.steps p{font-size:7pt}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:3.2mm}
+.facts>div{border-top:.3mm solid #EDEDED;padding-top:2.2mm}
+.facts .v{font-family:var(--disp);font-size:8.6pt;line-height:1.15;color:#fff;letter-spacing:.03em}
+.facts .k{font:300 4.9pt/1.5 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#8f8f8f;margin-top:1.6mm}
+.check{font-size:7.2pt;line-height:2.2}
+.check span{display:inline-block;width:2.1mm;height:2.1mm;border:.18mm solid currentColor;margin-right:1.6mm;vertical-align:-.2mm}
+
+/* page counter */
+.hud{position:fixed;right:max(16px,calc(env(safe-area-inset-right,0px) + 16px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:5;display:flex;align-items:center;gap:2px;background:rgba(14,14,14,.86);backdrop-filter:blur(8px);border:1px solid #222;border-radius:999px;padding:4px;color:#cfcfcf;font:400 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.hud button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:#cfcfcf}
+.hud button:hover{background:#1d1d1d}
+.hud button:focus-visible{outline:1px solid #fff;outline-offset:1px}
+.hud .pos{padding:0 10px;min-width:118px;text-align:center;white-space:nowrap}
+.hud .pos b{color:#fff;font-weight:400}
+
+/* ===== motion (only when allowed; every element rests visible) ===== */
+@keyframes rise{from{opacity:0;transform:translateY(2.4mm)}to{opacity:1;transform:none}}
+@keyframes mask{from{clip-path:inset(0 0 100% 0);transform:translateY(1.8mm)}to{clip-path:inset(0 0 -10% 0);transform:none}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes track{from{opacity:0;letter-spacing:.6em}to{opacity:1}}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes drift{0%{transform:scale(1) translate3d(0,0,0)}100%{transform:scale(1.07) translate3d(-1.5%,-1%,0)}}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+@keyframes sweep{0%{transform:rotate(0deg)}48%{transform:rotate(-257deg)}86%{transform:rotate(3deg)}100%{transform:rotate(0deg)}}
+@keyframes tick{0%{stroke:#9a9a9a}20%{stroke:#ffffff}100%{stroke:#9a9a9a}}
+@keyframes idle{0%,100%{transform:rotate(0deg)}50%{transform:rotate(.9deg)}}
+@keyframes rowin{from{opacity:0;transform:translateX(-1.6mm)}to{opacity:1;transform:none}}
+
+.motion .in .a-label{animation:track 1.1s var(--ease) backwards;animation-delay:calc(var(--d,0) * 1ms)}
+.motion .in .a-h{animation:mask 1.05s var(--ease) backwards;animation-delay:calc(var(--d,120) * 1ms)}
+.motion .in .a-up{animation:rise 1s var(--ease) backwards;animation-delay:calc(var(--d,260) * 1ms)}
+.motion .in .a-rule{transform-origin:0 50%;animation:draw 1.3s var(--ease) backwards;animation-delay:calc(var(--d,80) * 1ms)}
+.motion .in tbody tr,.motion .in table.anim tr{animation:rowin .8s var(--ease) backwards;animation-delay:calc(300ms + var(--i,0) * 55ms)}
+.motion .in .ph>i,.motion .in .fig>i{animation:settle 2.6s var(--ease) backwards}
+.motion .grain{animation:grain 1.2s steps(6) infinite}
+.motion .cover .gaugeneedle{animation:sweep 3.1s cubic-bezier(.5,0,.2,1) .45s backwards}
+.motion .cover .gaugeneedle-idle{animation:idle 5s ease-in-out 3.8s infinite}
+.motion .cover .tk{animation:tick 1.2s ease-out backwards;animation-delay:calc(1100ms + var(--t) * 9ms)}
+.motion .backc .gaugeneedle-idle{animation:idle 6s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  html,body{background:#000;padding:0}
+  .book{gap:0;display:block}
+  .sheet{max-width:none;width:210mm;height:297mm;aspect-ratio:auto;box-shadow:none;break-after:page;page-break-after:always}
+  .page{transform:none!important}
+  .hud{display:none}
+  .grain{display:none}
+  .ph>i,.fig>i{filter:none;inset:0}
+}
+@page{size:210mm 297mm;margin:0}
+@media (max-width:520px){body{padding-block:16px 76px}.book{gap:14px}.hud .pos{min-width:92px;padding:0 6px}}
+</style>
+
+<main class="book" id="book">
+
+<!-- ================= 01 COVER ================= -->
+<div class="sheet" id="cover"><section class="page dark cover in" data-name="Cover" style="padding:0">
+  <svg class="dial" viewBox="0 0 600 600" style="left:72mm;top:19mm;width:190mm;height:190mm" aria-hidden="true">
+    <circle class="ring" cx="300" cy="300" r="255"/>
+    <circle class="ring2" cx="300" cy="300" r="205"/>
+    <g class="ticks" data-cx="300" data-cy="300" data-r="255" data-from="-95" data-to="-232" data-n="70"></g>
+    <g class="gaugeneedle-idle" style="transform-origin:300px 300px"><g class="gaugeneedle" style="transform-origin:300px 300px">
+      <line class="needle" x1="300" y1="300" x2="560" y2="420"/></g></g>
+    <circle class="hub" cx="300" cy="300" r="7"/>
+  </svg>
+  <div class="grain"></div>
+  <div style="position:absolute;left:21mm;top:24mm;display:flex;align-items:center;gap:9mm">
+    <img src="assets/mark-white.png" alt="VOM mark" style="height:10.5mm;display:block">
+    <span class="disp a-label" style="font-size:9.5pt;letter-spacing:.6em;color:#fff">VOM</span>
+  </div>
+  <div style="position:absolute;left:21mm;right:21mm;top:186mm">
+    <div class="label a-label" style="--d:900">Velocity Optimized Motorsport · Pune · Est. 2006</div>
+    <h1 class="a-h" style="--d:1100;margin-top:5mm">Exactly as<br>engineered.</h1>
+    <div class="hair a-rule" style="--d:1500;border-color:#333;margin-top:7mm;width:128mm"></div>
+    <p class="a-up" style="--d:1700;margin-top:7mm;font-size:7.6pt;color:#fff">Brand narrative &amp; website content</p>
+    <p class="a-up" style="--d:1850;margin-top:3mm;font-size:5.9pt;color:#8f8f8f;max-width:96mm">Positioning, story, voice, visual direction and final website copy for the relaunch of vomotorsport.com. Edition 2.0, with all client revisions.</p>
+  </div>
+  <div class="foot"><span>Brand book · Version 2.0</span><span>November 2026</span></div>
+</section></div>
+
+<!-- ================= 02 INTRODUCING VOM ================= -->
+<div class="sheet"><section class="page dark" data-name="Introducing VOM" style="padding:0">
+  <div class="ph fade-b" style="left:0;right:0;top:0;height:172mm"><i data-par="1" style="background-image:url(img/hero.jpg);background-position:62% 50%"></i></div>
+  <div class="grain"></div>
+  <div style="position:absolute;left:21mm;top:24mm;display:flex;align-items:center;gap:6mm">
+    <img src="assets/mark-white.png" alt="" style="height:7mm;display:block">
+    <span class="disp" style="font-size:6.4pt;letter-spacing:.6em;color:#fff">VOM</span>
+  </div>
+  <div style="position:absolute;left:21mm;right:21mm;top:140mm">
+    <div class="label a-label">00 · Introducing VOM <span class="chg">New</span></div>
+    <h1 class="a-h" style="color:#fff;font-size:15.5pt">VOM – Velocity<br>Optimized Motorsport</h1>
+    <div class="col2 mt6" style="align-items:end">
+      <div class="bar a-up" style="border-color:#fff">
+        <div class="label">Tagline</div>
+        <div class="disp" style="font-size:10.5pt;color:#fff;margin-top:1.8mm">Exactly as engineered.</div>
+      </div>
+      <div class="bar a-up" style="--d:380;border-color:#555">
+        <div class="label">Supporting line</div>
+        <div class="disp" style="font-size:6.8pt;color:#d6d6d6;margin-top:1.8mm;line-height:1.45">Maintaining the German service standard.</div>
+      </div>
+    </div>
+    <div class="hair a-rule mt6" style="--d:420"></div>
+    <div class="col2 mt4 a-up" style="--d:520">
+      <div>
+        <p>VOM – Velocity Optimized Motorsport is an independent atelier in Pune for premium German and European cars. It was founded in 2006 by an owner who could not find a workshop he trusted with his own Porsche, Mercedes-Benz and BMW.</p>
+        <p>Every car at VOM is maintained to its manufacturer’s specification: the factory procedure, manufacturer-level diagnostics, genuine parts and the correct tooling, with one technician accountable from arrival to handover.</p>
+      </div>
+      <div>
+        <p>VOM is a quality-driven company with uncompromising standards for automotive repair and maintenance. Keeping every vehicle in pristine condition is the part of the work we enjoy most.</p>
+        <p>The best measure of that is our clients. They leave satisfied, and to date not a single car has come back to us for the same work twice. VOM does not compete on price. It competes on certainty: your car returns exactly as engineered, and kept as new.</p>
+      </div>
+    </div>
+    <div class="facts mt6 a-up" style="--d:700">
+      <div><div class="v">2006</div><div class="k">Established, Pune</div></div>
+      <div><div class="v">5+</div><div class="k">Marques, and rarer by request</div></div>
+      <div><div class="v">1</div><div class="k">Technician per car</div></div>
+      <div><div class="v">7</div><div class="k">Steps, no shortcuts</div></div>
+      <div><div class="v" data-count="0">0</div><div class="k">Repeat jobs to date</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>01</span></div>
+</section></div>
+
+<!-- ================= 03 BRIEF + ESSENCE ================= -->
+<div class="sheet"><section class="page" data-name="01 · The brief">
+  <div class="label a-label">01 · The brief &amp; positioning <span class="chg">Revised</span></div>
+  <h1 class="a-h">A problem every premium<br>car owner is dealing with</h1>
+  <div class="col2 mt4 a-up">
+    <div>
+      <p>An owner buys a Porsche. At its first service, it does not come back the same. More often than not it remains at the dealer, unresolved, until the owner is told the fault is normal and common to every car.</p>
+      <p>The problem is systemic. Premium cars in India are routinely maintained with local methods and local equipment. A brake replacement done this way fits the part but does not restore the car. Even the manufacturers’ own networks struggle to return a car exactly as it was engineered.</p>
+    </div>
+    <div>
+      <p><b>Positioning.</b> VOM does not compete on price. Its work is priced at or above dealer level, and it says so with confidence. What VOM offers is certainty: the car returns exactly as engineered, or better.</p>
+      <p><b>The impression every owner should leave with:</b></p>
+      <div class="quote mt2">“Don’t give it anywhere else. Hand it to VOM. It will come back right.”</div>
+    </div>
+  </div>
+  <div class="hair a-rule mt8"></div>
+  <div class="label mt6 a-label">02 · Brand essence</div>
+  <h1 class="a-h">Exactly as engineered</h1>
+  <table class="mt4">
+    <thead><tr><th style="width:31%">Element</th><th>Definition</th></tr></thead>
+    <tbody>
+    <tr><td>Essence <span class="chg">Revised</span></td><td>Exactly as engineered. Kept as new.</td></tr>
+    <tr><td>Promise</td><td>Every car returns as it was built to be: the same feel, the same response, the same precision. Or better.</td></tr>
+    <tr><td>Purpose</td><td>To bring German engineering discipline (process, tooling and specification) to the care of premium cars in India.</td></tr>
+    <tr><td>Audience <span class="chg">Revised</span></td><td>Owners of premium cars (Porsche, BMW, Mercedes-Benz, Audi, Range Rover and marques at that level and above) who know their car’s character and notice the smallest change in it.</td></tr>
+    <tr><td>Role</td><td>Custodian of the car, not a garage.</td></tr>
+    <tr><td>Personality</td><td>Exacting · Calm · Discreet · Meticulous · Quietly passionate</td></tr>
+    <tr><td>What VOM is not</td><td>Inexpensive, loud, discount-led, generalist, or a workshop that accepts “it’s normal” as an answer.</td></tr>
+    <tr><td>Primary tagline</td><td><b>Exactly as engineered.</b></td></tr>
+    <tr><td>Supporting line <span class="chg">New</span></td><td><b>Maintaining the German service standard.</b></td></tr>
+    <tr><td>Quality statement <span class="chg">New</span></td><td>We are a quality-driven company with uncompromising standards for automotive repair and maintenance. Keeping every vehicle in pristine condition is the part of the work we enjoy most.</td></tr>
+    <tr><td>Alternates</td><td>Kept as new · Returned as it was built to be · German engineering, kept German · Built in Germany, kept in Pune</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>VOM · Brand book</span><span>02</span></div>
+</section></div>
+
+<!-- ================= 04 NARRATIVE ================= -->
+<div class="sheet"><section class="page dark" data-name="03 · The narrative">
+  <div class="grain"></div>
+  <div class="label a-label">03 · The brand narrative</div>
+  <h1 class="a-h" style="color:#fff">The workshop we could not find</h1>
+  <div style="display:grid;grid-template-columns:1fr .92fr;column-gap:10mm;margin-top:6mm">
+    <div class="a-up">
+      <p>VOM began with an owner’s frustration. Our founder owned the cars we now care for: Porsche, Mercedes-Benz and BMW. He chose them for the way they drive, a feeling that is precise, mechanical and difficult to describe to anyone who has not experienced it.</p>
+      <p>Then came the servicing. The cars went in and came back changed. Some waited weeks for a repair that never came. Each time, the explanation was the same: this is normal, they all do it.</p>
+      <p>It was not normal. A German car is built to tolerances, procedures and specifications that leave no room for approximation. Replacing the brakes on a Porsche requires the procedure, the equipment and the sequence the factory intended. A workshop that improvises with local methods can fit a part. It cannot restore the car.</p>
+      <p>It was not his problem alone. Every enthusiast he knew had the same experience.</p>
+      <p>In 2006 he built the alternative: a specialist atelier with the correct tooling, current manufacturer literature, technicians trained to German standards, and one firm rule. No work begins without the owner’s approval.</p>
+      <p>Today every car at VOM is the personal responsibility of one technician, from arrival to handover. Nothing is approximated and nothing is guessed.</p>
+      <p>And the best part is when our clients leave happy and satisfied. So far, not a single car has come back for the same work twice. That record speaks for the quality of the work we have been doing. <span class="chg">Revised</span></p>
+      <p>VOM is not the least expensive option and was never intended to be. The cars in our care were not built to a price, and we do not maintain them to one.</p>
+    </div>
+    <div>
+      <div class="quote a-up" style="--d:420;color:#fff;font-size:10.6pt">You hand over the keys. You receive the car you fell in love with.</div>
+      <div class="fig mt6" style="height:74mm"><i data-par="1" style="background-image:url(img/hands-gauge.jpg)"></i></div>
+      <div class="cap">The hands on your car</div>
+    </div>
+  </div>
+  <div style="position:absolute;left:113mm;right:21mm;bottom:24mm">
+    <div class="hair" style="margin-bottom:4mm"></div>
+    <div class="label">Usage</div>
+    <p class="muted mt1" style="font-size:5.4pt">Use in full on the Atelier page and in the brand brochure. Condense for presentations, press introductions and the founder’s profile.</p>
+    <div class="label mt3">Attribution</div>
+    <p class="mt1" style="font-size:5.6pt;color:#fff">Swapnil Ranpise · Founder</p>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>03</span></div>
+</section></div>
+
+<!-- ================= 05 THE RECORD (image) ================= -->
+<div class="sheet"><section class="page dark" data-name="The record" style="padding:0">
+  <div class="ph fade-t" style="inset:0"><i data-par="1" style="background-image:url(img/caliper.jpg);background-position:45% 50%"></i></div>
+  <div class="grain"></div>
+  <div style="position:absolute;left:21mm;top:24mm" class="label a-label">The record <span class="chg">New</span></div>
+  <div style="position:absolute;left:21mm;right:21mm;bottom:30mm;color:#fff">
+    <div class="disp a-h" style="font-size:96pt;line-height:.86" data-count="0">0</div>
+    <h1 class="a-h" style="--d:300;font-size:17pt;color:#fff;margin-top:4mm">Repeat jobs.</h1>
+    <div class="hair a-rule mt6" style="--d:600;border-color:#444"></div>
+    <div class="col2 mt4 a-up" style="--d:700">
+      <p style="color:#e4e4e4">Not one car has returned to VOM for the same work twice. The fault is found, corrected once, and the owner leaves satisfied. It is the strongest thing we can say, so we say it plainly, and only once.</p>
+      <div>
+        <div class="disp" style="font-size:7pt;line-height:1.55">Keeping it as new.<br>Maintaining the German service standard.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>04</span></div>
+</section></div>
+
+<!-- ================= 06 PILLARS + TONE ================= -->
+<div class="sheet"><section class="page" data-name="04 · Pillars &amp; voice">
+  <div class="label a-label">04 · Brand pillars</div>
+  <h1 class="a-h">What VOM stands on</h1>
+  <div class="pillars mt4 a-up">
+    <div><h3>Precision</h3><p>Manufacturer procedures, tolerances and diagnostics. No improvisation, no shortcuts.</p></div>
+    <div><h3>Custody</h3><p>One car, one technician, full accountability from arrival to handover.</p></div>
+    <div><h3>Performance</h3><p>Steering feel, throttle response and braking preserved. Enhanced on request.</p></div>
+    <div><h3>Transparency</h3><p>Every finding shown, every step explained. Nothing done without approval.</p></div>
+    <div><h3>Passion</h3><p>Owners and enthusiasts first. These cars are the only work we want to do.</p></div>
+  </div>
+  <div class="hair a-rule mt8"></div>
+  <div class="label mt6 a-label">05 · Tone of voice</div>
+  <h1 class="a-h">Few words. Complete<br>confidence.</h1>
+  <p class="muted mt3 a-up" style="font-size:6.6pt">Benchmark: Bugatti, Porsche Classic, Rolls-Royce Bespoke.</p>
+  <table class="mt4">
+    <thead><tr><th style="width:36%">VOM sounds</th><th>VOM never sounds</th></tr></thead>
+    <tbody>
+    <tr><td>Calm, assured, exact</td><td>Excitable or sales-driven</td></tr>
+    <tr><td>Short, considered sentences</td><td>Long lists of features</td></tr>
+    <tr><td>Specific: “factory torque sequence”</td><td>Vague: “best quality”, “top-notch”</td></tr>
+    <tr><td>Like an engineer who loves cars</td><td>Like a garage running a promotion</td></tr>
+    <tr><td>Understated about itself</td><td>Boastful: “No. 1”, “India’s best”</td></tr>
+    <tr><td>Proud of the record, said once</td><td>Repeating claims in every caption</td></tr>
+    </tbody>
+  </table>
+  <div class="col2 mt6 a-up">
+    <div><div class="label">Vocabulary to use</div><p class="mt2">engineered · specification · precision · custodian · restore · preserve · entrust · character · response · tolerance · atelier · pristine · consultation · appointment</p></div>
+    <div><div class="label">Vocabulary to retire</div><p class="mt2">cheap · affordable · discount · save · offer · deal · top-notch · best in town · multi-brand · mechanic shop · “face-melting” · “blast past your mates”</p></div>
+  </div>
+  <div class="bar mt6 a-up" style="padding-block:1mm">
+    <h2 style="font-size:7.6pt">Pricing rule</h2>
+    <p class="mt2" style="font-size:6.4pt">No prices appear anywhere on the website, and no savings claims. Every service leads to “Request a consultation”.</p>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>05</span></div>
+</section></div>
+
+<!-- ================= 07 VISUAL + ARCHITECTURE ================= -->
+<div class="sheet"><section class="page" data-name="06 · Visual direction">
+  <div class="label a-label">06 · Visual direction</div>
+  <h1 class="a-h">Black and white, without<br>exception</h1>
+  <div class="swatches mt4 a-up">
+    <div><div class="sw" style="background:#000"></div><div class="swl">Black #000000</div></div>
+    <div><div class="sw" style="background:#0B0B0B"></div><div class="swl">Off-black #0B0B0B</div></div>
+    <div><div class="sw" style="background:#8A8A8A"></div><div class="swl">Warm grey #8A8A8A</div></div>
+    <div><div class="sw" style="background:#fff"></div><div class="swl">White #FFFFFF</div></div>
+  </div>
+  <table class="mt6">
+    <thead><tr><th style="width:24%">Element</th><th>Direction</th></tr></thead>
+    <tbody>
+    <tr><td>Colour</td><td>No accent colour. The cars provide the colour.</td></tr>
+    <tr><td>Photography</td><td>Cinematic and low-key. Hard rim light on bodywork, macro detail of calipers, torque wrenches, diagnostic screens, hands at work and leather grain. Predominantly monochrome; the car may occasionally be the only element in colour. Commission an original shoot to replace all stock imagery.</td></tr>
+    <tr><td>Typography</td><td>A wide, machined display face in capitals with generous tracking for headlines (shown here: Michroma). A clean grotesk for body text and a monospace for technical labels.</td></tr>
+    <tr><td>Layout</td><td>Full-bleed imagery, generous negative space, one idea per screen. Short copy first, detail on demand.</td></tr>
+    <tr><td>Motion <span class="chg">New</span></td><td>Slow and mechanical. The dial sweeps and settles like an instrument cluster at ignition; images settle into place; nothing bounces, spins or flashes.</td></tr>
+    <tr><td>Logo lock-up</td><td>VOM wordmark, with “Velocity Optimized Motorsport · Pune · Est. 2006” beneath.</td></tr>
+    </tbody>
+  </table>
+  <div class="hair a-rule mt8"></div>
+  <div class="label mt6 a-label">07 · Website architecture</div>
+  <h1 class="a-h">Seven pages, replacing twenty-<br>five</h1>
+  <div class="arch mt4 a-up">
+    <div><div class="n">01</div><h3>Home</h3><p>Thesis, philosophy, marques, services, consultation.</p></div>
+    <div><div class="n">02</div><h3>The Atelier</h3><p>Story, founder, team, facility.</p></div>
+    <div><div class="n">03</div><h3>Marques</h3><p>Porsche, BMW, Mercedes-Benz, Audi, Range Rover, and by request.</p></div>
+    <div><div class="n">04</div><h3>Services</h3><p>Six disciplines, from servicing to protection.</p></div>
+    <div><div class="n">05</div><h3>The VOM Standard</h3><p>The seven-step process.</p></div>
+    <div><div class="n">06</div><h3>Journal</h3><p>Technical articles and owner stories.</p></div>
+    <div><div class="n">07</div><h3>Consultation</h3><p>Request form and atelier details.</p></div>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>06</span></div>
+</section></div>
+
+<!-- ================= 08 ATELIER (image) ================= -->
+<div class="sheet"><section class="page dark" data-name="The atelier" style="padding:0">
+  <div class="ph dim" style="inset:0"><i data-par="1" style="background-image:url(img/hero-detail.jpg);background-position:40% 50%"></i></div>
+  <div class="grain"></div>
+  <div style="position:absolute;left:21mm;top:24mm" class="label a-label">The facility</div>
+  <div style="position:absolute;left:21mm;right:21mm;bottom:30mm;color:#fff">
+    <h1 class="a-h" style="font-size:20pt;color:#fff">Not a garage.<br>An atelier.</h1>
+    <div class="hair a-rule mt6" style="--d:500;border-color:#444;width:110mm"></div>
+    <p class="a-up mt4" style="--d:650;max-width:110mm;font-size:6.6pt;color:#e0e0e0">Our Pune atelier was designed for one kind of car, with manufacturer-level diagnostic platforms and specialist tooling for every marque we accept. Each car is treated as though it is about to go on display.</p>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>07</span></div>
+</section></div>
+
+<!-- ================= 09 HOME ================= -->
+<div class="sheet"><section class="page" data-name="08 · Home">
+  <div class="label a-label">08 · Website copy · Home</div>
+  <h1 class="a-h">Home</h1>
+  <div class="col2 mt4" style="column-gap:8mm">
+    <div class="a-up">
+      <div class="cb">
+        <div class="label">Hero · Monochrome film, a Porsche enters the atelier</div>
+        <div class="fig" style="height:40mm;margin:1.6mm 0 2.6mm"><i data-par="1" style="background-image:url(img/hero.jpg);background-position:60% 55%"></i></div>
+        <h2>Exactly as engineered.</h2>
+        <p>An independent atelier for premium German and European cars. Every car is kept as new and maintained to manufacturer specification by a technician who answers personally for its care.</p>
+        <div class="mt2"><span class="btn">Request a consultation</span><span class="btn">Our story</span></div>
+      </div>
+      <div class="cb">
+        <div class="label">Key facts strip <span class="chg">Revised</span></div>
+        <p>Since 2006, Pune · Factory specification · Manufacturer-level diagnostics · One technician per car · Not a single repeat job</p>
+      </div>
+      <div class="cb">
+        <div class="label">Philosophy</div>
+        <h2>Engineered to a specification. Maintained to one.</h2>
+        <p>A German performance car is defined by tolerances most owners never see and always feel: the weight of the steering, the bite of the brakes, the silence at cruising speed.</p>
+        <p>Approximate the procedure and the car changes. Use a local substitute for the correct tool, fluid or sequence, and the part may fit while the character is lost.</p>
+        <p>At VOM nothing is approximated. Each repair follows the manufacturer’s method, uses genuine or factory-specified components, and is verified against the way the car was meant to drive.</p>
+      </div>
+    </div>
+    <div class="a-up" style="--d:420">
+      <div class="cb">
+        <div class="label">Three principles</div>
+        <p><b>The right process.</b> Service intervals, torque sequences and fluid specifications followed to the letter.</p>
+        <p><b>The right tools.</b> Manufacturer diagnostic platforms, including Porsche PIWIS III, and the specialist tooling each marque requires.</p>
+        <p><b>The right hands.</b> One specialist knows your car, works on it and answers for it from arrival to handover.</p>
+      </div>
+      <div class="cb">
+        <div class="label">Story teaser</div>
+        <h2>The workshop we could not find.</h2>
+        <p>VOM began when our founder’s own car went in for service and came back changed. Since 2006 we have been the atelier he was looking for.</p>
+        <div class="mt2"><span class="btn">Read our story</span></div>
+      </div>
+      <div class="cb">
+        <div class="label">The record <span class="chg">New</span></div>
+        <h2>Right the first time.</h2>
+        <p>Our clients leave satisfied, and so far not one car has come back for the same work twice.</p>
+      </div>
+      <div class="cb">
+        <div class="label">Statement · Full-width white band</div>
+        <h2>We are not the cheapest option.</h2>
+        <p>Your car was not built to a price. We do not maintain it to one.</p>
+      </div>
+      <div class="cb">
+        <div class="label">Testimonial</div>
+        <p>“Swapnil is hands-on, transparent and truly loves cars. My car came back smoother, quieter and running better than before. You are in safe hands at VOM.”</p>
+        <p class="muted">Narayan Sundararaman</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>08</span></div>
+</section></div>
+
+<!-- ================= 10 ATELIER & MARQUES ================= -->
+<div class="sheet"><section class="page" data-name="09 · Atelier &amp; marques">
+  <div class="label a-label">09 · Website copy · The Atelier &amp; Marques</div>
+  <h1 class="a-h">The Atelier</h1>
+  <div class="col2 mt4 a-up" style="column-gap:8mm">
+    <div class="cb"><div class="label">Hero</div><h2>The workshop we could not find.</h2><p>Followed by the brand narrative (section 03) in full.</p></div>
+    <div class="cb" style="margin-top:0"><div class="label">The facility</div><h2>Not a garage. An atelier.</h2><p>Our Pune atelier was designed for one kind of car, with manufacturer-level diagnostic platforms and specialist tooling for every marque we accept. Each car is treated as though it is about to go on display.</p></div>
+  </div>
+  <div class="cb mt6 a-up"><div class="label">The team</div><h2>The hands on your car.</h2><p>VOM is a family-run atelier. The people who answer your call are the people who look after your car: Swapnil Ranpise, Founder · Sanket Ranpise, Director · Vaibhav Ranpise, Director · Shilpa Ranpise, Director · Anil Dhapse, Lead Technician · Dhanraj Ghodake, Head of Detailing.</p><p>Our technicians train continuously in German manufacturer and component-supplier systems. These cars keep evolving, and so do we.</p></div>
+  <div class="hair a-rule mt8"></div>
+  <h1 class="a-h mt6">Marques</h1>
+  <div class="cb mt4 a-up"><div class="label">Introduction</div><h2>Every marque has a character. We preserve it.</h2><p>Each manufacturer engineers differently, with its own procedures, diagnostics and idea of how a car should feel. A Porsche is never treated like a BMW. Each car is maintained to its own maker’s standard.</p></div>
+  <div class="col2 mt6 a-up" style="column-gap:8mm;row-gap:5.5mm;--d:420">
+    <div class="cb" style="margin:0"><h2>Porsche · Keeping the perfect sports car perfect</h2><p>911 and GT models, Cayenne, Macan, Panamera and Taycan. Serviced with PIWIS III diagnostics and factory procedures, and returned as Zuffenhausen intended.</p></div>
+    <div class="cb" style="margin:0"><h2>BMW · The driving machine, kept exact</h2><p>From the 3 Series to the M cars. Calibration, chassis balance and drivetrain maintained to BMW specification.</p></div>
+    <div class="cb" style="margin:0"><h2>Mercedes-Benz · Refinement, protected</h2><p>S-Class, G-Class and Mercedes-AMG. The silence, smoothness and effortless power that define the marque, preserved with genuine parts.</p></div>
+    <div class="cb" style="margin:0"><h2>Audi · Precision, preserved</h2><p>quattro drivetrains, TFSI engines and complex electronics, from A4 to RS models, handled by technicians fluent in Audi’s systems.</p></div>
+    <div class="cb" style="margin:0"><h2>Range Rover · Composure on every road</h2><p>Air suspension, terrain response and vehicle electronics kept as composed on the expressway as they are off it.</p></div>
+    <div class="cb" style="margin:0"><h2>By request · Rare cars, rare care</h2><p>Also entrusted with Bentley, Rolls-Royce, Aston Martin, Ferrari, Lamborghini and Maserati. Speak with us about yours.</p></div>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>09</span></div>
+</section></div>
+
+<!-- ================= 11 SERVICES + STANDARD ================= -->
+<div class="sheet"><section class="page" data-name="10 · Services">
+  <div class="label a-label">10 · Website copy · Services</div>
+  <h1 class="a-h">Services</h1>
+  <div class="cb mt4 a-up"><div class="label">Introduction</div><h2>Everything your car needs. Nothing it does not.</h2><p>Every engagement begins with an assessment and a clear account of what the car requires. Work proceeds only once you have approved it.</p></div>
+  <div class="col2 mt6 a-up" style="column-gap:8mm;row-gap:5.5mm;--d:380">
+    <div class="cb" style="margin:0"><h2>Servicing &amp; maintenance</h2><p>Scheduled servicing to manufacturer intervals, with genuine parts, approved fluids and Mobil 1 lubricants. Every service is documented, and your manufacturer warranty remains intact.</p></div>
+    <div class="cb" style="margin:0"><h2>Diagnostics</h2><p>A warning light is a symptom, not a diagnosis. Manufacturer-level platforms and the experience to interpret them locate the cause, so the fault is corrected once.</p></div>
+    <div class="cb" style="margin:0"><h2>Mechanical repair</h2><p>Engine, transmission, transfer case, suspension, steering, brakes, cooling, air conditioning and emissions systems. Carried out to factory procedure with the correct tooling and torque specifications.</p></div>
+    <div class="cb" style="margin:0"><h2>Performance &amp; tuning</h2><p>Upgrades engineered as a whole system with Brembo, ATE, EBC, Bilstein, BMC and K&amp;N, so the car gains response without losing balance, reliability or character.</p></div>
+    <div class="cb" style="margin:0"><h2>Bodywork &amp; paint</h2><p>From a minor dent to major accident repair, restored with factory-specified materials and colour matched to the original. Paintless repair wherever it preserves original paint.</p></div>
+    <div class="cb" style="margin:0"><h2>Detailing &amp; protection</h2><p>As an accredited Gtechniq detailer: paint correction, ceramic coating, paint protection film, interior restoration and the signature two-bucket hand wash. Kept as new, and pristine.</p></div>
+  </div>
+  <div class="fig mt6" style="height:36mm"><i data-par="1" style="background-image:url(img/caliper-detail.jpg);background-position:50% 40%"></i></div>
+  <div class="hair a-rule mt6"></div>
+  <div class="label mt6 a-label">The VOM Standard</div>
+  <h1 class="a-h">Seven steps. No shortcuts.</h1>
+  <div class="steps mt4 a-up">
+    <div><div class="n">01</div><h3>Consultation</h3><p>We listen first: how the car feels, what has changed, how you drive it.</p></div>
+    <div><div class="n">02</div><h3>Assessment</h3><p>A complete manufacturer-level diagnostic and physical inspection.</p></div>
+    <div><div class="n">03</div><h3>Disclosure</h3><p>Findings shared with photographs and data, including what the car does not need.</p></div>
+    <div><div class="n">04</div><h3>Approval</h3><p>No work begins until you confirm it.</p></div>
+    <div><div class="n">05</div><h3>The work</h3><p>One technician, the factory procedure, genuine parts, the correct tools.</p></div>
+    <div><div class="n">06</div><h3>Verification</h3><p>Road-tested, re-scanned and judged against how the car should feel.</p></div>
+    <div><div class="n">07</div><h3>Handover</h3><p>Cleaned, documented and returned in pristine condition, with our guarantee on parts and workmanship.</p></div>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>10</span></div>
+</section></div>
+
+<!-- ================= 12 CONSULTATION + SHORT FORM ================= -->
+<div class="sheet"><section class="page" data-name="11 · Consultation">
+  <div class="label a-label">11 · Website copy · Consultation, footer &amp; SEO</div>
+  <h1 class="a-h">Request a consultation</h1>
+  <div class="col2 mt4 a-up" style="column-gap:8mm;row-gap:6mm">
+    <div class="cb" style="margin:0"><div class="label">Page copy</div><h2>Your car. Our full attention.</h2><p>Tell us about your car. A member of the VOM team will call you personally to arrange a time.</p><p><b>Form fields:</b> Name · Telephone · Email · Marque · Model &amp; year · Preferred date · What would you like us to look at?</p></div>
+    <div class="cb" style="margin:0"><div class="label">Atelier details</div><p style="font-size:7.4pt">VOM – Velocity Optimized Motorsport<br>Bungalow No. 52, Shilanand Housing Society,<br>Somnath Nagar, Wadgaon Sheri, Pune 411014<br>+91 91759 18911 · hello@vomotorsport.com<br>Visits by appointment</p></div>
+    <div class="cb" style="margin:0"><div class="label">Footer</div><p style="font-size:7.4pt">VOM · Velocity Optimized Motorsport · Exactly as engineered. · Pune · Since 2006 · Instagram · Facebook · X · © 2026 VOM APAC Private Limited</p></div>
+    <div class="cb" style="margin:0"><div class="label">SEO · Home</div><p style="font-size:7.4pt"><b>Title:</b> VOM – Porsche, BMW, Mercedes-Benz &amp; Audi Specialist, Pune | Since 2006</p><p style="font-size:7.4pt"><b>Description:</b> Pune’s independent atelier for premium German and European cars. Manufacturer-level diagnostics, factory procedures and genuine parts. Exactly as engineered.</p></div>
+  </div>
+  <div class="hair a-rule mt8"></div>
+  <div class="label mt6 a-label">12 · Short-form assets</div>
+  <h1 class="a-h">For social, sales and press</h1>
+  <table class="mt4">
+    <thead><tr><th style="width:28%">Asset</th><th>Copy</th></tr></thead>
+    <tbody>
+    <tr><td>Instagram bio</td><td>VOM · Velocity Optimized Motorsport. Premium German &amp; European car specialists. Exactly as engineered. Pune · Since 2006.</td></tr>
+    <tr><td>One-line description</td><td>VOM returns premium cars exactly as they were engineered, and keeps them as new.</td></tr>
+    <tr><td>Introduction (30 seconds) <span class="chg">Revised</span></td><td>“Premium cars in India are too often maintained with local methods and local tools. The part fits, but the car never feels quite right again. VOM was founded by an owner who experienced this first-hand. We follow the manufacturer’s process, with the correct diagnostics, genuine parts and one technician responsible for each car. We are not less expensive than the dealer. We are more exact, and so far not one car has come back to us for the same work twice.”</td></tr>
+    <tr><td>Boilerplate (press) <span class="chg">New</span></td><td>Founded in Pune in 2006, VOM – Velocity Optimized Motorsport is an independent atelier for Porsche, BMW, Mercedes-Benz, Audi, Range Rover and rarer premium marques, maintaining every car to manufacturer specification with one accountable technician.</td></tr>
+    <tr><td>WhatsApp greeting <span class="chg">New</span></td><td>Thank you for contacting VOM. Could you share your car’s model and year, and what you would like us to look at? A member of the team will call you shortly.</td></tr>
+    </tbody>
+  </table>
+  <div class="foot"><span>VOM · Brand book</span><span>11</span></div>
+</section></div>
+
+<!-- ================= 13 AUDIT ================= -->
+<div class="sheet"><section class="page" data-name="13 · Before relaunch">
+  <div class="label a-label">13 · Current site audit</div>
+  <h1 class="a-h">To resolve before relaunch</h1>
+  <p class="muted mt3 a-up" style="font-size:6.4pt">Based on a review of all 56 pages of vomotorsport.com.</p>
+  <table class="mt4">
+    <thead><tr><th style="width:34%">Current site</th><th>Recommendation</th></tr></thead>
+    <tbody>
+    <tr><td>Prices published throughout, including a ₹0 brake repair</td><td>Remove all pricing; route every service to a consultation.</td></tr>
+    <tr><td>Blog claims savings of 30–50% against the dealer</td><td>Conflicts with premium positioning. Rewrite or remove.</td></tr>
+    <tr><td>Guarantee stated as 2 years and 3 years on different pages</td><td>Confirm one period and apply it consistently.</td></tr>
+    <tr><td>Training credited to Bosch on one page, Schaeffler on another</td><td>Confirm and list accurately.</td></tr>
+    <tr><td>Experience given as 10, 15, 19 and 20+ years</td><td>Standardise on “Since 2006”.</td></tr>
+    <tr><td>“PAN India garages” alongside a single Pune address</td><td>Confirm locations served and state them precisely.</td></tr>
+    <tr><td>Footer reads ©2018</td><td>Update to the current year.</td></tr>
+    <tr><td>Volkswagen, Tesla, Corvette, Lexus and Koenigsegg featured</td><td>Remove; focus on German and premium marques only.</td></tr>
+    <tr><td>Stock photography in the team section</td><td>Commission original black and white portraits.</td></tr>
+    <tr><td>Images named after XPEL / “Wichita Clear Bra”</td><td>Likely third-party stock. Verify rights and replace.</td></tr>
+    <tr><td>Informal tone (“face melting acceleration”, “top-notch”)</td><td>Retire in favour of the voice in section 05.</td></tr>
+    <tr><td>Typographical errors (“Cayanne”, “THE INDIA’S PORSCHE MECHANIC”)</td><td>Correct during the rebuild.</td></tr>
+    <tr><td>Crystal Serum Ultra described as both 7+ and 9 years</td><td>Verify against Gtechniq’s specification.</td></tr>
+    </tbody>
+  </table>
+  <div class="label mt8 a-label">For client confirmation</div>
+  <div class="col2 mt3 check a-up">
+    <div><div><span></span>Details of the founder’s origin story</div><div><span></span>Guarantee period: 2 or 3 years</div><div><span></span>Manufacturer diagnostic platforms in use</div><div><span></span>Job records supporting “zero repeat jobs” <span class="chg">New</span></div></div>
+    <div><div><span></span>Training partners and Gtechniq accreditation</div><div><span></span>Range Rover servicing offered today</div><div><span></span>Locations served: Goa, Ahmednagar, Mumbai</div><div><span></span>Supporting line approved as written <span class="chg">New</span></div></div>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>12</span></div>
+</section></div>
+
+<!-- ================= 14 PART TWO ================= -->
+<div class="sheet"><section class="page dark" data-name="Part two">
+  <div class="grain"></div>
+  <div style="position:absolute;left:21mm;right:21mm;top:168mm">
+    <div class="label a-label">Part two</div>
+    <h1 class="a-h" style="color:#fff;font-size:21pt;margin-top:3mm">Current website<br>content.</h1>
+    <div class="hair a-rule mt6" style="border-color:#333"></div>
+    <p class="a-up mt6" style="font-size:6.6pt;color:#fff;max-width:120mm">The full text of vomotorsport.com as it stands today, organised for reading: core pages, marque pages, detailing pages, the online booking list and the journal.</p>
+    <p class="a-up mt3" style="--d:420;font-size:6pt;color:#8f8f8f;max-width:120mm">Menus, buttons and image names are removed and the 23 booking listings are combined into one table. The wording itself is reproduced as published and has not been edited. Retrieved 27 November 2026. Included in full in the PDF edition of this book.</p>
+  </div>
+  <div class="foot"><span>VOM · Brand book</span><span>13</span></div>
+</section></div>
+
+<!-- ================= 15 BACK COVER ================= -->
+<div class="sheet"><section class="page dark backc" data-name="Back cover" style="padding:0">
+  <div class="ph dim" style="inset:0;opacity:.55"><i style="background-image:url(img/atelier.jpg);background-position:40% 50%"></i></div>
+  <svg class="dial" viewBox="0 0 600 600" style="left:-60mm;top:30mm;width:236mm;height:236mm;opacity:.65" aria-hidden="true">
+    <circle class="ring" cx="300" cy="300" r="255"/>
+    <circle class="ring2" cx="300" cy="300" r="205"/>
+    <g class="ticks" data-cx="300" data-cy="300" data-r="255" data-from="-85" data-to="52" data-n="70"></g>
+    <g class="gaugeneedle-idle" style="transform-origin:300px 300px"><line class="needle" x1="300" y1="300" x2="60" y2="410"/></g>
+    <circle class="hub" cx="300" cy="300" r="7"/>
+  </svg>
+  <div class="grain"></div>
+  <div style="position:absolute;right:21mm;bottom:34mm;text-align:right;color:#fff">
+    <img src="assets/mark-white.png" alt="VOM mark" style="height:13mm;display:inline-block">
+    <div class="disp" style="font-size:9pt;letter-spacing:.6em;margin:5mm -.6em 0 0">VOM</div>
+    <div class="label" style="margin-top:3mm">Velocity Optimized Motorsport · Pune · Est. 2006</div>
+    <div class="disp" style="font-size:7.4pt;margin-top:10mm;letter-spacing:.08em">Exactly as engineered.</div>
+    <div class="label" style="margin-top:2mm">Maintaining the German service standard.</div>
+  </div>
+  <div class="foot"><span>vomotorsport.com · +91 91759 18911</span><span>© 2026 VOM APAC Private Limited</span></div>
+</section></div>
+
+</main>
+
+<nav class="hud" aria-label="Pages">
+  <button type="button" id="prev" aria-label="Previous page">&#8592;</button>
+  <span class="pos" id="pos" aria-live="polite"><b>01</b> / 15</span>
+  <button type="button" id="next" aria-label="Next page">&#8594;</button>
+</nav>
+
+<script>
+(function(){
+  var ns='http://www.w3.org/2000/svg';
+  // instrument ticks
+  document.querySelectorAll('g.ticks').forEach(function(g){
+    var cx=+g.dataset.cx, cy=+g.dataset.cy, r=+g.dataset.r, a0=+g.dataset.from, a1=+g.dataset.to, n=+g.dataset.n;
+    for(var i=0;i<=n;i++){
+      var a=(a0+(a1-a0)*i/n)*Math.PI/180, big=i%10===0, mid=i%5===0;
+      var r2=big? r-26 : (mid? r-14 : r-8);
+      var l=document.createElementNS(ns,'line');
+      l.setAttribute('x1',cx+r*Math.cos(a)); l.setAttribute('y1',cy+r*Math.sin(a));
+      l.setAttribute('x2',cx+r2*Math.cos(a)); l.setAttribute('y2',cy+r2*Math.sin(a));
+      l.setAttribute('stroke-width', big?2:1); l.setAttribute('class','tk'); l.style.setProperty('--t',i);
+      g.appendChild(l);
+    }
+  });
+  // table row stagger index
+  document.querySelectorAll('tbody').forEach(function(tb){ [].forEach.call(tb.rows,function(r,i){ r.style.setProperty('--i',i); }); });
+
+  var isPrint=/[?&]print/.test(location.search) || matchMedia('print').matches;
+  var sheets=[].slice.call(document.querySelectorAll('.sheet'));
+  var pages=sheets.map(function(s){return s.firstElementChild;});
+
+  // scale A4 pages to the sheet width
+  function fit(){
+    if(isPrint) return;
+    sheets.forEach(function(s,i){
+      var w=s.clientWidth, pw=pages[i].offsetWidth||793.7;
+      pages[i].style.transform='scale('+(w/pw)+')';
+    });
+  }
+  fit(); addEventListener('resize',fit);
+  if('ResizeObserver' in window){ new ResizeObserver(fit).observe(document.body); }
+
+  var motion=document.documentElement.classList.contains('motion');
+
+  // reveal pages just before they enter the viewport
+  if(motion && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.firstElementChild.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px 12% 0px',threshold:0});
+    sheets.forEach(function(s){ io.observe(s); });
+  }
+
+  // counter roll: 0 repeat jobs counts down from 9
+  if(motion){
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var sheet=el.closest('.sheet'); var done=false;
+      var o=new IntersectionObserver(function(es){ es.forEach(function(e){
+        if(e.isIntersecting && !done){ done=true; var n=9;
+          var t=setInterval(function(){ el.textContent=n; n--; if(n<0){clearInterval(t); el.textContent=el.dataset.count;} },110); }
+      }); },{threshold:.35});
+      o.observe(sheet);
+    });
+  }
+
+  // gentle parallax on photographs
+  var pars=[].slice.call(document.querySelectorAll('[data-par]'));
+  var ticking=false;
+  function par(){
+    ticking=false; var vh=innerHeight;
+    pars.forEach(function(el){
+      var r=el.parentNode.getBoundingClientRect(); if(r.bottom<0||r.top>vh) return;
+      var p=((r.top+r.height/2)-vh/2)/vh; // -1..1
+      el.style.translate='0 '+(p*-4).toFixed(2)+'%';
+    });
+  }
+  if(motion){ addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(par);} },{passive:true}); par(); }
+
+  // page counter + keyboard navigation
+  var pos=document.getElementById('pos'), cur=0, total=sheets.length;
+  function pad(n){return (n<10?'0':'')+n;}
+  function update(){
+    var best=0,bd=1e9,mid=innerHeight*0.4;
+    sheets.forEach(function(s,i){ var r=s.getBoundingClientRect(); var d=Math.abs(r.top-mid+r.height*0.1); if(r.top<mid&&r.bottom>mid){d=0;} if(d<bd){bd=d;best=i;} });
+    if(best!==cur||!pos.dataset.init){ cur=best; pos.dataset.init=1; pos.innerHTML='<b>'+pad(cur+1)+'</b> / '+pad(total); }
+  }
+  addEventListener('scroll',function(){ requestAnimationFrame(update); },{passive:true}); update();
+  function go(d){ var i=Math.max(0,Math.min(total-1,cur+d)); sheets[i].scrollIntoView({behavior: motion?'smooth':'auto',block:'start'}); }
+  document.getElementById('prev').addEventListener('click',function(){go(-1);});
+  document.getElementById('next').addEventListener('click',function(){go(1);});
+  addEventListener('keydown',function(e){
+    if(e.target.closest && e.target.closest('input,textarea')) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key==='j'){e.preventDefault();go(1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'||e.key==='k'){e.preventDefault();go(-1);}
+  });
+})();
+</script>
