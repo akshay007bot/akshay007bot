@@ -1,0 +1,528 @@
+1
+00:00:00,200 --> 00:00:01,562
+Welcome to part five.
+
+2
+00:00:01,562 --> 00:00:03,119
+Now we start Google Ads.
+
+3
+00:00:03,119 --> 00:00:06,557
+We'll create the account, set up conversion tracking,
+
+4
+00:00:06,557 --> 00:00:10,904
+and build a complete Search campaign with keywords, ads and assets.
+
+5
+00:00:11,604 --> 00:00:13,817
+How is Google different from Meta?
+
+6
+00:00:13,817 --> 00:00:17,072
+On Meta, you show ads to people who are scrolling.
+
+7
+00:00:17,072 --> 00:00:19,090
+They are not searching for you.
+
+8
+00:00:19,090 --> 00:00:22,084
+On Google Search, people are actively looking.
+
+9
+00:00:22,084 --> 00:00:24,167
+Someone types buy kurtis online.
+
+10
+00:00:24,167 --> 00:00:25,794
+They already want to buy.
+
+11
+00:00:25,794 --> 00:00:27,161
+That's called intent.
+
+12
+00:00:27,861 --> 00:00:30,672
+Google Ads can show on many places.
+
+13
+00:00:30,672 --> 00:00:31,877
+Search results.
+
+14
+00:00:31,877 --> 00:00:35,089
+Shopping with product photos and prices.
+
+15
+00:00:35,089 --> 00:00:35,732
+YouTube.
+
+16
+00:00:35,732 --> 00:00:38,944
+Display banners on millions of websites.
+
+17
+00:00:38,944 --> 00:00:40,470
+Gmail and Discover.
+
+18
+00:00:40,470 --> 00:00:42,478
+And Maps for local shops.
+
+19
+00:00:43,178 --> 00:00:46,173
+How does Google decide which ad shows first?
+
+20
+00:00:46,173 --> 00:00:47,534
+It's called Ad Rank.
+
+21
+00:00:47,534 --> 00:00:50,937
+It depends on your bid, and on your Quality Score.
+
+22
+00:00:50,937 --> 00:00:55,905
+Quality Score has three parts: expected click-through rate, ad relevance,
+
+23
+00:00:55,905 --> 00:00:57,810
+and landing page experience.
+
+24
+00:00:57,810 --> 00:01:01,894
+A high quality ad can rank above a bigger bid, and pay less.
+
+25
+00:01:02,594 --> 00:01:06,734
+Go to ads dot google dot com and sign in with your Google account.
+
+26
+00:01:06,734 --> 00:01:10,059
+Enter your business name and website, and click Next.
+
+27
+00:01:10,759 --> 00:01:14,881
+Google offers to create a campaign right now with fewer options.
+
+28
+00:01:14,881 --> 00:01:18,358
+We want full control, so click Skip campaign creation.
+
+29
+00:01:18,358 --> 00:01:20,291
+We'll build it properly later.
+
+30
+00:01:20,991 --> 00:01:24,089
+Confirm your country, time zone and currency.
+
+31
+00:01:24,089 --> 00:01:27,119
+Choose India Standard Time and Indian Rupee.
+
+32
+00:01:27,119 --> 00:01:30,080
+Like on Meta, these can't be changed later.
+
+33
+00:01:30,080 --> 00:01:30,975
+Click Submit.
+
+34
+00:01:31,675 --> 00:01:32,654
+Now billing.
+
+35
+00:01:32,654 --> 00:01:36,245
+Automatic payments charge you after ads run.
+
+36
+00:01:36,245 --> 00:01:42,938
+Manual payments means prepay: you add money first, using UPI, net banking or card.
+
+37
+00:01:42,938 --> 00:01:45,386
+Manual is safer for beginners.
+
+38
+00:01:45,386 --> 00:01:48,487
+Add, for example, two thousand rupees.
+
+39
+00:01:48,487 --> 00:01:51,017
+Again, 18 percent GST is added.
+
+40
+00:01:51,717 --> 00:01:54,805
+Before any campaign, set up conversion tracking.
+
+41
+00:01:54,805 --> 00:01:58,408
+Otherwise Google doesn't know which clicks became sales.
+
+42
+00:01:58,408 --> 00:02:01,946
+Click Goals on the left, then Create conversion action.
+
+43
+00:02:02,646 --> 00:02:03,584
+Choose Website.
+
+44
+00:02:03,584 --> 00:02:08,591
+You could also import conversions from Google Analytics 4 if you already use it.
+
+45
+00:02:08,591 --> 00:02:10,657
+Enter your domain and click Scan.
+
+46
+00:02:11,357 --> 00:02:14,057
+Create the conversion action manually.
+
+47
+00:02:14,057 --> 00:02:15,123
+Goal: Purchase.
+
+48
+00:02:15,123 --> 00:02:16,757
+Name: Purchase website.
+
+49
+00:02:16,757 --> 00:02:22,228
+For value, choose Use different values, so every order sends its real amount.
+
+50
+00:02:22,228 --> 00:02:24,147
+That lets you measure ROAS.
+
+51
+00:02:24,147 --> 00:02:27,912
+For count, choose Every, because every order matters.
+
+52
+00:02:28,612 --> 00:02:30,379
+Now install the Google tag.
+
+53
+00:02:30,379 --> 00:02:35,157
+If your website is on Shopify, WordPress or Wix, use the platform option.
+
+54
+00:02:35,157 --> 00:02:38,887
+Otherwise use Google Tag Manager, or install it yourself.
+
+55
+00:02:38,887 --> 00:02:44,908
+Put the Google tag on every page, and the event snippet only on the order confirmation page,
+
+56
+00:02:44,908 --> 00:02:46,283
+with the order value.
+
+57
+00:02:46,983 --> 00:02:49,144
+Also turn on enhanced conversions.
+
+58
+00:02:49,144 --> 00:02:53,277
+It securely sends the customer's email or phone in a hashed form,
+
+59
+00:02:53,277 --> 00:02:55,248
+so Google can match more sales.
+
+60
+00:02:55,248 --> 00:02:55,947
+Click Done.
+
+61
+00:02:55,947 --> 00:03:01,669
+Now Purchase is the primary conversion, which means Google's bidding will optimise for it.
+
+62
+00:03:02,369 --> 00:03:03,292
+Now, keywords.
+
+63
+00:03:03,292 --> 00:03:05,269
+Each keyword has a match type.
+
+64
+00:03:05,269 --> 00:03:09,156
+Broad match shows your ad for related searches, the widest.
+
+65
+00:03:09,156 --> 00:03:13,703
+Phrase match, in quotes, shows when the search includes your meaning.
+
+66
+00:03:13,703 --> 00:03:17,985
+Exact match, in square brackets, shows only for the same meaning.
+
+67
+00:03:17,985 --> 00:03:22,664
+And negative keywords block searches you don't want, like free or jobs.
+
+68
+00:03:23,364 --> 00:03:25,200
+Let's create the campaign.
+
+69
+00:03:25,200 --> 00:03:27,177
+Click Create, then Campaign.
+
+70
+00:03:27,177 --> 00:03:29,225
+First, choose your objective.
+
+71
+00:03:29,225 --> 00:03:32,191
+Our goal is online sales, so choose Sales.
+
+72
+00:03:32,191 --> 00:03:36,146
+Google shows the conversion goal it will use: Purchases.
+
+73
+00:03:36,846 --> 00:03:43,738
+Now the campaign type: Search, Performance Max, Demand Gen, Display, Shopping, Video and App.
+
+74
+00:03:43,738 --> 00:03:46,628
+We'll see all of them in the next part.
+
+75
+00:03:46,628 --> 00:03:47,666
+Choose Search.
+
+76
+00:03:47,666 --> 00:03:50,778
+Enter your website, and name the campaign.
+
+77
+00:03:51,478 --> 00:03:52,678
+Step one, bidding.
+
+78
+00:03:52,678 --> 00:03:54,612
+What do you want to focus on?
+
+79
+00:03:54,612 --> 00:03:55,411
+Conversions.
+
+80
+00:03:55,411 --> 00:03:58,211
+This is the Maximise conversions strategy.
+
+81
+00:03:58,211 --> 00:04:01,078
+For a new campaign, don't set a target yet.
+
+82
+00:04:01,078 --> 00:04:06,211
+After about thirty conversions a month, you can add a target cost per action.
+
+83
+00:04:06,911 --> 00:04:08,116
+Campaign settings.
+
+84
+00:04:08,116 --> 00:04:10,591
+Networks: untick the Display Network.
+
+85
+00:04:10,591 --> 00:04:14,739
+In a Search campaign, display clicks are cheap but rarely buy.
+
+86
+00:04:14,739 --> 00:04:20,158
+Many experts also untick search partners at the start, to keep the traffic clean.
+
+87
+00:04:20,858 --> 00:04:24,319
+Locations: if you deliver all over India, keep India.
+
+88
+00:04:24,319 --> 00:04:28,955
+To target only some cities, choose Enter another location and add them.
+
+89
+00:04:28,955 --> 00:04:31,567
+Open Location options and keep Presence.
+
+90
+00:04:31,567 --> 00:04:36,659
+That means people actually in your location, not just people interested in it.
+
+91
+00:04:37,359 --> 00:04:42,280
+Languages: add the languages your customers use, like English and Hindi.
+
+92
+00:04:42,280 --> 00:04:45,765
+Audience segments can be added in Observation mode,
+
+93
+00:04:45,765 --> 00:04:49,797
+which only collects data and doesn't limit who sees the ad.
+
+94
+00:04:49,797 --> 00:04:51,779
+Keep broad match off for now.
+
+95
+00:04:52,479 --> 00:04:53,589
+Keywords and ads.
+
+96
+00:04:53,589 --> 00:04:55,352
+Name the ad group by theme.
+
+97
+00:04:55,352 --> 00:05:00,576
+One ad group should have closely related keywords, so the ad matches the search.
+
+98
+00:05:00,576 --> 00:05:05,343
+You can enter your website and products to get keyword ideas from Google.
+
+99
+00:05:06,043 --> 00:05:09,432
+Now add keywords, one per line, with match types.
+
+100
+00:05:09,432 --> 00:05:13,167
+Use phrase and exact for your most important searches.
+
+101
+00:05:13,167 --> 00:05:17,525
+Start with ten to twenty tightly related keywords per ad group.
+
+102
+00:05:18,225 --> 00:05:19,045
+Now the ad.
+
+103
+00:05:19,045 --> 00:05:21,354
+This is a responsive search ad.
+
+104
+00:05:21,354 --> 00:05:24,035
+Enter the final URL, the exact page.
+
+105
+00:05:24,035 --> 00:05:28,132
+Add a display path, which makes the link look relevant.
+
+106
+00:05:28,132 --> 00:05:31,484
+Then headlines, each up to thirty characters.
+
+107
+00:05:34,250 --> 00:05:38,382
+Google mixes your headlines and shows the best combinations.
+
+108
+00:05:38,382 --> 00:05:44,719
+Give it at least ten to fifteen, all different: your keyword, the offer, free shipping, COD,
+
+109
+00:05:44,719 --> 00:05:46,509
+returns, price, and trust.
+
+110
+00:05:46,509 --> 00:05:49,471
+Watch the ad strength on the right improve.
+
+111
+00:05:50,171 --> 00:05:53,223
+Add descriptions, up to ninety characters each.
+
+112
+00:05:53,223 --> 00:05:56,405
+Explain the offer and give a reason to click now.
+
+113
+00:05:58,616 --> 00:05:59,511
+Next, assets.
+
+114
+00:05:59,511 --> 00:06:05,639
+Sitelinks add extra links under your ad, like Festive sale, Cotton kurtis and Kurta sets.
+
+115
+00:06:05,639 --> 00:06:08,876
+Callouts add short benefits like Free shipping.
+
+116
+00:06:08,876 --> 00:06:12,594
+Assets make the ad bigger and usually increase clicks.
+
+117
+00:06:12,594 --> 00:06:14,591
+Now ad strength is Excellent.
+
+118
+00:06:15,291 --> 00:06:15,744
+Budget.
+
+119
+00:06:15,744 --> 00:06:17,686
+Set your average daily budget.
+
+120
+00:06:17,686 --> 00:06:20,857
+Let's use a custom budget of one thousand rupees.
+
+121
+00:06:20,857 --> 00:06:23,445
+Some days Google may spend up to double,
+
+122
+00:06:23,445 --> 00:06:28,817
+but in a month it never charges more than thirty point four times the daily budget.
+
+123
+00:06:29,517 --> 00:06:32,603
+Review everything, then click Publish campaign.
+
+124
+00:06:32,603 --> 00:06:36,018
+Google reviews ads, usually within one business day.
+
+125
+00:06:36,718 --> 00:06:37,626
+Two more tips.
+
+126
+00:06:37,626 --> 00:06:41,579
+Make a separate brand campaign for searches of your own name.
+
+127
+00:06:41,579 --> 00:06:44,820
+It's very cheap and protects you from competitors.
+
+128
+00:06:44,820 --> 00:06:49,551
+And in the first two weeks, check the search terms report every few days.
+
+129
+00:06:49,551 --> 00:06:52,078
+We'll do that in the optimisation part.
+
+130
+00:06:52,778 --> 00:06:56,834
+Your Google Ads account and first Search campaign are ready.
+
+131
+00:06:56,834 --> 00:07:02,647
+In part six, we'll build the other campaign types: Performance Max, Shopping, Display,
+
+132
+00:07:02,647 --> 00:07:04,946
+YouTube video, Demand Gen and App.
+

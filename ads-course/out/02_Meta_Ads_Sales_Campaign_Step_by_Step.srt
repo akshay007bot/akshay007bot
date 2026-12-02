@@ -1,0 +1,592 @@
+1
+00:00:00,200 --> 00:00:01,456
+Welcome to part two.
+
+2
+00:00:01,456 --> 00:00:06,229
+Today we build a complete Sales campaign in Meta Ads Manager, every setting,
+
+3
+00:00:06,229 --> 00:00:08,239
+from the first click to publish.
+
+4
+00:00:08,239 --> 00:00:12,761
+Our sample shop, Bloom Kurtis, wants online orders for its festive sale.
+
+5
+00:00:13,461 --> 00:00:15,766
+Before you start, keep these ready.
+
+6
+00:00:15,766 --> 00:00:18,532
+The pixel must be sending Purchase events.
+
+7
+00:00:18,532 --> 00:00:20,508
+A fast landing page on mobile.
+
+8
+00:00:20,508 --> 00:00:23,340
+Three to five ad creatives, ideally videos.
+
+9
+00:00:23,340 --> 00:00:27,357
+And a budget that can give you around fifty purchases a week.
+
+10
+00:00:27,357 --> 00:00:32,560
+A simple rule: daily budget should be at least five times the cost of one sale.
+
+11
+00:00:33,260 --> 00:00:34,494
+Open Ads Manager.
+
+12
+00:00:34,494 --> 00:00:37,398
+This is a new ad account, so it's empty.
+
+13
+00:00:37,398 --> 00:00:39,576
+Click the green Create button.
+
+14
+00:00:40,276 --> 00:00:42,986
+Meta asks for your campaign objective.
+
+15
+00:00:42,986 --> 00:00:45,411
+This is the most important choice,
+
+16
+00:00:45,411 --> 00:00:50,476
+because Meta will find people who are likely to do exactly this action.
+
+17
+00:00:50,476 --> 00:00:52,116
+Awareness is for reach.
+
+18
+00:00:52,116 --> 00:00:53,472
+Traffic for clicks.
+
+19
+00:00:53,472 --> 00:00:56,325
+Engagement for messages and video views.
+
+20
+00:00:56,325 --> 00:00:57,466
+Leads for forms.
+
+21
+00:00:57,466 --> 00:00:59,392
+App promotion for installs.
+
+22
+00:00:59,392 --> 00:01:01,104
+And Sales for purchases.
+
+23
+00:01:01,804 --> 00:01:04,484
+We want online orders, so choose Sales.
+
+24
+00:01:04,484 --> 00:01:07,783
+Keep buying type as Auction, and click Continue.
+
+25
+00:01:08,483 --> 00:01:09,971
+This is the editor.
+
+26
+00:01:09,971 --> 00:01:14,827
+On the left you see the three levels: campaign, ad set and ad.
+
+27
+00:01:14,827 --> 00:01:16,941
+We start at campaign level.
+
+28
+00:01:16,941 --> 00:01:18,351
+Give a clear name.
+
+29
+00:01:18,351 --> 00:01:22,032
+A good habit: shop, offer, objective and month.
+
+30
+00:01:22,732 --> 00:01:29,640
+Special ad categories: you must declare this only if your ads are about loans or credit cards,
+
+31
+00:01:29,640 --> 00:01:31,624
+jobs, housing, or politics.
+
+32
+00:01:31,624 --> 00:01:34,123
+These have extra targeting limits.
+
+33
+00:01:34,123 --> 00:01:36,768
+For a clothing shop, leave it empty.
+
+34
+00:01:37,468 --> 00:01:39,715
+Next you see Advantage plus campaign.
+
+35
+00:01:39,715 --> 00:01:43,904
+It means Meta's automation is on for budget, audience and placements.
+
+36
+00:01:43,904 --> 00:01:46,454
+For most small businesses this works well.
+
+37
+00:01:46,454 --> 00:01:49,914
+We will still look at each setting, so you understand it.
+
+38
+00:01:50,614 --> 00:01:51,643
+Now the budget.
+
+39
+00:01:51,643 --> 00:01:56,033
+Advantage plus campaign budget, also called CBO, is switched on.
+
+40
+00:01:56,033 --> 00:01:59,531
+It means you set one budget for the whole campaign,
+
+41
+00:01:59,531 --> 00:02:03,234
+and Meta moves money to the ad set that performs best.
+
+42
+00:02:03,934 --> 00:02:09,153
+You can choose a daily budget, the average you spend each day, or a lifetime budget,
+
+43
+00:02:09,153 --> 00:02:11,203
+the total for the whole campaign.
+
+44
+00:02:11,203 --> 00:02:12,880
+Daily is easier to control.
+
+45
+00:02:12,880 --> 00:02:15,800
+Let's keep Daily, and type one thousand rupees.
+
+46
+00:02:16,500 --> 00:02:18,133
+Next, the bid strategy.
+
+47
+00:02:18,133 --> 00:02:22,038
+Highest volume gets the most purchases for your budget.
+
+48
+00:02:22,038 --> 00:02:23,174
+Use it to start.
+
+49
+00:02:23,174 --> 00:02:27,364
+Cost per result goal keeps your average cost near a target.
+
+50
+00:02:27,364 --> 00:02:31,411
+ROAS goal aims for a return, like three times your spend.
+
+51
+00:02:31,411 --> 00:02:33,328
+And bid cap is for experts.
+
+52
+00:02:33,328 --> 00:02:34,890
+Choose Highest volume.
+
+53
+00:02:35,590 --> 00:02:37,465
+Leave A B test off for now.
+
+54
+00:02:37,465 --> 00:02:40,589
+We'll learn testing in the optimisation part.
+
+55
+00:02:40,589 --> 00:02:42,742
+Click Next to go to the ad set.
+
+56
+00:02:43,442 --> 00:02:45,159
+Now the ad set level.
+
+57
+00:02:45,159 --> 00:02:47,938
+This is about who, where and when.
+
+58
+00:02:47,938 --> 00:02:53,333
+Name it by the audience, for example Broad, India, women 22 to 45.
+
+59
+00:02:54,033 --> 00:02:57,939
+Conversion location: where do you want the sale to happen?
+
+60
+00:02:57,939 --> 00:03:00,969
+Website, app, WhatsApp chat, or a phone call.
+
+61
+00:03:00,969 --> 00:03:04,134
+Our shop sells on its website, so keep Website.
+
+62
+00:03:04,834 --> 00:03:07,903
+Performance goal tells Meta what to optimise for.
+
+63
+00:03:07,903 --> 00:03:11,159
+Maximise number of conversions gets the most orders.
+
+64
+00:03:11,159 --> 00:03:13,852
+Maximise value finds people who spend more,
+
+65
+00:03:13,852 --> 00:03:17,609
+which is good when your products have very different prices.
+
+66
+00:03:17,609 --> 00:03:19,300
+Keep number of conversions.
+
+67
+00:03:20,000 --> 00:03:24,322
+Now choose the dataset, which is our pixel, and the conversion event.
+
+68
+00:03:24,322 --> 00:03:25,325
+Select Purchase.
+
+69
+00:03:25,325 --> 00:03:29,584
+If your shop is new and has fewer than about fifty purchases a week,
+
+70
+00:03:29,584 --> 00:03:33,468
+you can start with Add to cart, then switch to Purchase later.
+
+71
+00:03:34,168 --> 00:03:36,326
+Cost per result goal is optional.
+
+72
+00:03:36,326 --> 00:03:39,857
+Leave it empty at the start, so Meta can learn freely.
+
+73
+00:03:40,557 --> 00:03:41,896
+Budget and schedule.
+
+74
+00:03:41,896 --> 00:03:44,843
+The budget is already set at campaign level.
+
+75
+00:03:44,843 --> 00:03:46,183
+Choose a start date.
+
+76
+00:03:46,183 --> 00:03:50,603
+Our festive sale ends on the seventeenth, so tick Set an end date.
+
+77
+00:03:50,603 --> 00:03:53,885
+For an always-on campaign, you can leave it open.
+
+78
+00:03:54,585 --> 00:03:57,132
+Audience controls are hard limits.
+
+79
+00:03:57,132 --> 00:03:59,605
+Location: India is already added.
+
+80
+00:03:59,605 --> 00:04:04,849
+If you deliver only to some cities, remove India and add those cities.
+
+81
+00:04:04,849 --> 00:04:06,648
+Minimum age is eighteen.
+
+82
+00:04:07,348 --> 00:04:09,687
+Here you can exclude custom audiences.
+
+83
+00:04:09,687 --> 00:04:13,566
+A smart move: exclude people who bought in the last seven days,
+
+84
+00:04:13,566 --> 00:04:16,705
+so you don't pay to show them the same offer again.
+
+85
+00:04:17,405 --> 00:04:19,570
+Advantage plus audience is on.
+
+86
+00:04:19,570 --> 00:04:22,023
+Meta's AI finds buyers on its own.
+
+87
+00:04:22,023 --> 00:04:25,920
+The fields here are only suggestions, a starting hint.
+
+88
+00:04:25,920 --> 00:04:29,816
+Let's suggest age twenty-two to forty-five, and women.
+
+89
+00:04:30,516 --> 00:04:36,399
+Detailed targeting lets you add interests and behaviours, like ethnic wear or online shopping.
+
+90
+00:04:36,399 --> 00:04:37,463
+Tip: start broad.
+
+91
+00:04:37,463 --> 00:04:43,032
+When the pixel has data, broad targeting often gives cheaper sales than narrow interests.
+
+92
+00:04:43,732 --> 00:04:45,964
+Placements: where the ads appear.
+
+93
+00:04:45,964 --> 00:04:48,738
+Advantage plus placements is recommended.
+
+94
+00:04:48,738 --> 00:04:54,893
+Meta shows your ad across Facebook, Instagram, Messenger, Threads and the Audience Network,
+
+95
+00:04:54,893 --> 00:04:56,991
+and spends more where it works.
+
+96
+00:04:57,691 --> 00:05:00,454
+With manual placements you choose yourself.
+
+97
+00:05:00,454 --> 00:05:05,210
+For example, for a fashion brand you may keep only Facebook and Instagram,
+
+98
+00:05:05,210 --> 00:05:09,452
+and turn off Audience Network, which can bring low-quality clicks.
+
+99
+00:05:09,452 --> 00:05:12,601
+For beginners, Advantage plus placements is fine.
+
+100
+00:05:12,601 --> 00:05:13,886
+Let's go back to it.
+
+101
+00:05:14,586 --> 00:05:19,648
+On the right, check the audience definition and the estimated daily results.
+
+102
+00:05:19,648 --> 00:05:21,313
+These are only estimates.
+
+103
+00:05:21,313 --> 00:05:23,178
+Click Next to create the ad.
+
+104
+00:05:23,878 --> 00:05:24,540
+Ad level.
+
+105
+00:05:24,540 --> 00:05:26,675
+This is what people will see.
+
+106
+00:05:26,675 --> 00:05:31,165
+Name the ad by its creative, for example Reel, Diwali try-on.
+
+107
+00:05:31,165 --> 00:05:35,876
+Under Identity, choose your Facebook Page and Instagram account.
+
+108
+00:05:35,876 --> 00:05:37,938
+The ad will show from these.
+
+109
+00:05:38,638 --> 00:05:40,548
+Ad setup: choose Create ad.
+
+110
+00:05:40,548 --> 00:05:41,681
+Then the format.
+
+111
+00:05:41,681 --> 00:05:44,936
+Single image or video is one picture or video.
+
+112
+00:05:44,936 --> 00:05:50,174
+Carousel shows two to ten cards people can swipe, great for many products.
+
+113
+00:05:50,174 --> 00:05:54,137
+Collection opens a full screen shop from your catalogue.
+
+114
+00:05:54,837 --> 00:05:56,321
+Destination: Website.
+
+115
+00:05:56,321 --> 00:06:02,256
+Paste the page where people can buy, ideally the sale page, not just your home page.
+
+116
+00:06:02,956 --> 00:06:04,416
+Now add your creative.
+
+117
+00:06:04,416 --> 00:06:07,469
+Click Add media and choose the image or video.
+
+118
+00:06:07,469 --> 00:06:12,248
+Use square for feeds and vertical nine by sixteen for Reels and Stories.
+
+119
+00:06:12,248 --> 00:06:13,908
+Select it and click Done.
+
+120
+00:06:13,908 --> 00:06:16,098
+The preview on the right updates.
+
+121
+00:06:16,798 --> 00:06:19,676
+Primary text is the text above the image.
+
+122
+00:06:19,676 --> 00:06:23,185
+Start with the hook, the offer, in the first line,
+
+123
+00:06:23,185 --> 00:06:27,046
+because only about 125 characters show before See more.
+
+124
+00:06:27,046 --> 00:06:29,081
+Then add a reason to act now.
+
+125
+00:06:29,781 --> 00:06:33,423
+Headline: short and clear, around forty characters.
+
+126
+00:06:33,423 --> 00:06:35,136
+Description is optional.
+
+127
+00:06:35,136 --> 00:06:37,349
+Then the call to action button.
+
+128
+00:06:37,349 --> 00:06:40,776
+For an online shop, Shop now is the best choice.
+
+129
+00:06:41,476 --> 00:06:44,610
+Always check the preview in different placements.
+
+130
+00:06:44,610 --> 00:06:47,296
+Here is how it looks in Instagram Stories.
+
+131
+00:06:47,296 --> 00:06:53,179
+If text is cut or the image looks bad in vertical placements, add a nine by sixteen version.
+
+132
+00:06:53,879 --> 00:06:55,096
+Finally, Tracking.
+
+133
+00:06:55,096 --> 00:06:57,596
+Website events are on with our pixel.
+
+134
+00:06:57,596 --> 00:07:02,598
+Add U T M parameters, so you can also see these sales in Google Analytics.
+
+135
+00:07:03,298 --> 00:07:04,716
+Everything is ready.
+
+136
+00:07:04,716 --> 00:07:05,708
+Click Publish.
+
+137
+00:07:05,708 --> 00:07:11,379
+Meta now reviews your ad, usually within a few hours, maximum twenty-four hours.
+
+138
+00:07:12,079 --> 00:07:15,327
+Back in Ads Manager, your campaign shows In review.
+
+139
+00:07:15,327 --> 00:07:19,277
+When it is approved, it changes to Active and starts spending.
+
+140
+00:07:19,977 --> 00:07:23,746
+After it goes live, the ad set enters the Learning phase.
+
+141
+00:07:23,746 --> 00:07:25,399
+Meta is testing who buys.
+
+142
+00:07:25,399 --> 00:07:28,506
+Results jump up and down in the first few days.
+
+143
+00:07:28,506 --> 00:07:32,275
+It needs around fifty results in a week to exit learning.
+
+144
+00:07:32,275 --> 00:07:35,978
+So don't edit anything for the first three to five days.
+
+145
+00:07:35,978 --> 00:07:37,763
+Big edits restart learning.
+
+146
+00:07:38,463 --> 00:07:40,666
+That's a complete Sales campaign.
+
+147
+00:07:40,666 --> 00:07:46,272
+In part three, we'll see how the other objectives are different: Awareness, Traffic,
+
+148
+00:07:46,272 --> 00:07:50,944
+Engagement with WhatsApp, Leads with instant forms, and App promotion.
+

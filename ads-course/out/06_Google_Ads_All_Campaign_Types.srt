@@ -1,0 +1,368 @@
+1
+00:00:00,200 --> 00:00:01,649
+Welcome to part six.
+
+2
+00:00:01,649 --> 00:00:03,969
+Google has seven campaign types.
+
+3
+00:00:03,969 --> 00:00:06,071
+We built Search in part five.
+
+4
+00:00:06,071 --> 00:00:12,668
+Now let's set up Performance Max, Shopping, Display, Video for YouTube, Demand Gen and App,
+
+5
+00:00:12,668 --> 00:00:14,770
+and see when to use each one.
+
+6
+00:00:15,470 --> 00:00:17,501
+Here's when to use each type.
+
+7
+00:00:17,501 --> 00:00:20,582
+Search for people looking for you right now.
+
+8
+00:00:20,582 --> 00:00:24,994
+Performance Max to sell across all of Google with one campaign.
+
+9
+00:00:24,994 --> 00:00:28,356
+Shopping for product ads with photos and prices.
+
+10
+00:00:28,356 --> 00:00:31,157
+Display for cheap reach and remarketing.
+
+11
+00:00:31,157 --> 00:00:32,418
+Video for YouTube.
+
+12
+00:00:32,418 --> 00:00:35,849
+Demand Gen for YouTube, Gmail and Discover feeds.
+
+13
+00:00:35,849 --> 00:00:37,320
+And App for installs.
+
+14
+00:00:38,020 --> 00:00:39,999
+Performance Max, or P Max.
+
+15
+00:00:39,999 --> 00:00:47,001
+One campaign shows your ads on Search, Shopping, YouTube, Display, Gmail, Discover and Maps.
+
+16
+00:00:47,001 --> 00:00:48,980
+Google's AI decides where.
+
+17
+00:00:48,980 --> 00:00:53,090
+Create a campaign, choose Sales, then Performance Max.
+
+18
+00:00:53,790 --> 00:00:59,080
+For bidding, P Max works best with conversion value, if you send order values.
+
+19
+00:00:59,080 --> 00:01:01,589
+Then you can later add a target ROAS.
+
+20
+00:01:01,589 --> 00:01:03,217
+Choose Conversion value.
+
+21
+00:01:03,917 --> 00:01:06,594
+In settings, notice Final URL expansion.
+
+22
+00:01:06,594 --> 00:01:10,743
+When it's on, Google can send people to any page of your site.
+
+23
+00:01:10,743 --> 00:01:16,700
+If some pages shouldn't get ads, like a careers page, turn it off or exclude those pages.
+
+24
+00:01:17,400 --> 00:01:18,832
+Now the asset group.
+
+25
+00:01:18,832 --> 00:01:22,912
+This is where you give Google all your creative material.
+
+26
+00:01:22,912 --> 00:01:27,280
+Add the final URL and images: square, landscape and portrait.
+
+27
+00:01:27,980 --> 00:01:31,098
+Add your logo, and if possible, your own videos.
+
+28
+00:01:31,098 --> 00:01:36,229
+If you don't add a video, Google may create one automatically from your images,
+
+29
+00:01:36,229 --> 00:01:38,243
+and it's usually not very good.
+
+30
+00:01:38,943 --> 00:01:44,517
+Then the text: short headlines, long headlines, descriptions and your business name.
+
+31
+00:01:44,517 --> 00:01:46,176
+Fill as many as possible.
+
+32
+00:01:46,176 --> 00:01:48,498
+Watch the ad strength on the right.
+
+33
+00:01:59,738 --> 00:02:02,060
+Very important: the audience signal.
+
+34
+00:02:02,060 --> 00:02:04,641
+Tell Google who your best customers are.
+
+35
+00:02:04,641 --> 00:02:08,512
+Add your data, like your customer list and website visitors.
+
+36
+00:02:08,512 --> 00:02:12,512
+Add a custom segment of people who searched for kurtis online.
+
+37
+00:02:12,512 --> 00:02:13,673
+And search themes.
+
+38
+00:02:13,673 --> 00:02:17,931
+Google uses these as a starting point, and then finds more people.
+
+39
+00:02:18,631 --> 00:02:21,359
+P Max needs good conversion tracking and time.
+
+40
+00:02:21,359 --> 00:02:23,494
+Give it at least two to three weeks,
+
+41
+00:02:23,494 --> 00:02:27,706
+and a budget of at least three times your target cost per sale per day.
+
+42
+00:02:27,706 --> 00:02:32,807
+Keep your brand Search campaign running separately, and add brand exclusions to P Max.
+
+43
+00:02:33,507 --> 00:02:37,970
+Shopping ads show your product photo, price and shop name right on Google.
+
+44
+00:02:37,970 --> 00:02:41,528
+First you need Google Merchant Center, with a product feed.
+
+45
+00:02:41,528 --> 00:02:44,906
+Shopify and WooCommerce can sync products automatically.
+
+46
+00:02:44,906 --> 00:02:50,213
+Create a campaign, choose Sales, then Shopping, and select your Merchant Center account.
+
+47
+00:02:50,913 --> 00:02:55,628
+Choose a bidding focus, then in Products, decide which products to advertise.
+
+48
+00:02:55,628 --> 00:03:01,138
+You can exclude low-margin items, like dupattas here, and split groups to bid differently.
+
+49
+00:03:01,138 --> 00:03:04,567
+Today, Google recommends Performance Max for most shops,
+
+50
+00:03:04,567 --> 00:03:07,016
+with Standard Shopping for more control.
+
+51
+00:03:07,716 --> 00:03:12,471
+Display ads are image banners on more than three million websites and apps.
+
+52
+00:03:12,471 --> 00:03:17,606
+They are cheap, but people are not searching, so use them mainly for remarketing.
+
+53
+00:03:17,606 --> 00:03:20,522
+Create a campaign, choose Sales, then Display.
+
+54
+00:03:21,222 --> 00:03:27,371
+At targeting, add your data: all website visitors, and people who added to cart but didn't buy.
+
+55
+00:03:27,371 --> 00:03:32,354
+You can add in-market segments, people actively shopping for women's apparel.
+
+56
+00:03:32,354 --> 00:03:35,978
+Optimised targeting lets Google find similar people too.
+
+57
+00:03:36,678 --> 00:03:39,161
+Now create a responsive display ad.
+
+58
+00:03:39,161 --> 00:03:43,700
+Add images, a short headline, a long headline and a description.
+
+59
+00:03:43,700 --> 00:03:46,466
+Google resizes it to fit every website.
+
+60
+00:03:51,488 --> 00:03:53,722
+Video campaigns run on YouTube.
+
+61
+00:03:53,722 --> 00:03:58,478
+Create a campaign, choose Awareness and consideration, then Video.
+
+62
+00:04:02,253 --> 00:04:06,238
+For views, use maximum C P V, which means cost per view.
+
+63
+00:04:06,238 --> 00:04:07,945
+For reach, target C P M.
+
+64
+00:04:07,945 --> 00:04:13,921
+For sales from YouTube, choose Sales as the objective, and use Maximise conversions.
+
+65
+00:04:14,621 --> 00:04:20,188
+Targeting works like Display: your data, in-market segments, demographics, and content,
+
+66
+00:04:20,188 --> 00:04:23,515
+like specific YouTube channels your customers watch.
+
+67
+00:04:24,215 --> 00:04:26,234
+Paste your YouTube video link.
+
+68
+00:04:26,234 --> 00:04:30,608
+Your video must be uploaded on YouTube first, it can be unlisted.
+
+69
+00:04:30,608 --> 00:04:32,156
+Then choose the format.
+
+70
+00:04:32,856 --> 00:04:38,364
+Skippable in-stream plays before other videos and can be skipped after five seconds.
+
+71
+00:04:38,364 --> 00:04:40,462
+In-feed shows in search results.
+
+72
+00:04:40,462 --> 00:04:42,035
+Shorts ads are vertical.
+
+73
+00:04:42,035 --> 00:04:45,248
+And bumpers are six seconds and can't be skipped.
+
+74
+00:04:45,248 --> 00:04:49,969
+Show your brand and offer in the first five seconds, before people skip.
+
+75
+00:04:50,669 --> 00:04:55,150
+Add the final URL, a call to action like Shop now, and a headline.
+
+76
+00:04:55,150 --> 00:04:58,274
+The preview shows how the ad looks on YouTube.
+
+77
+00:04:58,989 --> 00:05:05,514
+Demand Gen shows image and video ads in YouTube, including Shorts, Gmail and the Discover feed.
+
+78
+00:05:05,514 --> 00:05:07,849
+It's the most similar to Meta ads.
+
+79
+00:05:07,849 --> 00:05:11,214
+Create a campaign, choose Sales, then Demand Gen.
+
+80
+00:05:11,914 --> 00:05:15,008
+The special feature here is lookalike segments.
+
+81
+00:05:15,008 --> 00:05:19,880
+Upload your customer list, and Google finds people similar to your buyers.
+
+82
+00:05:19,880 --> 00:05:24,291
+Then add attractive images or short videos, just like on Instagram.
+
+83
+00:05:24,991 --> 00:05:27,822
+Finally, App campaigns, if you have an app.
+
+84
+00:05:27,822 --> 00:05:33,617
+Choose App promotion, then App, and search for your app on Google Play or the App Store.
+
+85
+00:05:36,086 --> 00:05:41,331
+Choose App installs to get new users, or App engagement to bring old users back.
+
+86
+00:05:41,331 --> 00:05:43,823
+You only give text, images and videos.
+
+87
+00:05:43,823 --> 00:05:48,740
+Google builds the ads automatically for Search, Play, YouTube and Discover.
+
+88
+00:05:49,440 --> 00:05:51,704
+That's every Google campaign type.
+
+89
+00:05:51,704 --> 00:05:57,629
+A simple plan for a small online shop: start with a Search campaign and a brand campaign.
+
+90
+00:05:57,629 --> 00:06:02,289
+When you have thirty or more conversions a month, add Performance Max.
+
+91
+00:06:02,289 --> 00:06:05,085
+Use Display or Demand Gen for remarketing.
+
+92
+00:06:05,085 --> 00:06:08,214
+In part seven, we'll optimise Google campaigns.
+

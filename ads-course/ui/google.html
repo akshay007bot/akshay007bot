@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Google Ads replica</title>
+<link rel="stylesheet" href="google.css">
+<script src="common.js"></script><script src="art.js"></script>
+</head><body>
+
+<template id="top-t"><div class="gtop"><div class="glogo"><i></i><b>Google</b> Ads</div>
+  <div class="gsearch">🔍 Search for a page or campaign</div>
+  <div class="acct"><b>Bloom Kurtis</b><span>482-117-9034</span></div><div class="gav">A</div></div></template>
+<template id="nav-t"><div class="gnav">
+  <div class="gni create" id="nav-create"><div class="ic">+</div>Create</div>
+  <div class="gni" data-n="camps" id="nav-camps"><div class="ic">📣</div>Campaigns</div>
+  <div class="gni" data-n="goals" id="nav-goals"><div class="ic">🏆</div>Goals</div>
+  <div class="gni" data-n="tools"><div class="ic">🛠</div>Tools</div>
+  <div class="gni" data-n="bill"><div class="ic">💳</div>Billing</div>
+  <div class="gni" data-n="admin"><div class="ic">⚙️</div>Admin</div></div></template>
+
+<!-- ============ ACCOUNT CREATION ============ -->
+<div class="screen" id="s-gstart">
+  <div class="top-slot"></div>
+  <div class="gbody full" style="display:flex;justify-content:center;padding-top:40px">
+    <div style="width:820px">
+      <div data-show="gs=1" class="gcard" style="padding:34px" id="gs1">
+        <div class="muted" style="font-size:13px;font-weight:600">STEP 1 OF 3</div>
+        <div class="ptitle" style="font-size:28px;margin:8px 0 6px">Welcome to Google Ads</div>
+        <p class="muted" style="font-size:15px;margin-bottom:18px">Tell us about your business to get started.</p>
+        <label class="gl">Business name</label><input class="ginp" id="g-biz" placeholder="Business name">
+        <label class="gl">Website</label><input class="ginp" id="g-web" placeholder="Your website URL">
+        <div class="row" style="margin-top:24px"><div class="sp"></div><span class="gbtn p big" id="g-next1" onclick="S.gs=2;refresh()">Next</span></div>
+      </div>
+      <div data-show="gs=2" class="gcard" style="padding:34px" id="gs2">
+        <div class="muted" style="font-size:13px;font-weight:600">STEP 2 OF 3</div>
+        <div class="ptitle" style="font-size:28px;margin:8px 0 6px">Create your first campaign</div>
+        <p class="muted" style="font-size:15px;margin-bottom:18px">Google can guide you through a simple campaign now, or you can set up your account first.</p>
+        <div class="tiles" style="grid-template-columns:1fr 1fr"><div class="tile"><div class="ic">🪄</div><b>Guided campaign</b><span>Quick setup with fewer options.</span></div><div class="tile"><div class="ic">🧰</div><b>Full control</b><span>Set up the account first, then build campaigns with every setting.</span></div></div>
+        <div class="row" style="margin-top:24px"><span class="link" id="g-skip" onclick="S.gs=3;refresh()">Skip campaign creation</span><div class="sp"></div><span class="gbtn p big">Next</span></div>
+      </div>
+      <div data-show="gs=3" class="gcard" style="padding:34px" id="gs3">
+        <div class="muted" style="font-size:13px;font-weight:600">STEP 3 OF 3</div>
+        <div class="ptitle" style="font-size:28px;margin:8px 0 6px">Confirm your business information</div>
+        <p class="muted" style="font-size:15px;margin-bottom:8px">These can't be changed after you submit.</p>
+        <label class="gl">Billing country</label><div class="dd full"><span class="val">India</span></div>
+        <label class="gl">Time zone</label><div class="dd full" id="g-tz" onclick="openDD(this,event)"><span class="val">(GMT+00:00) London</span><div class="menu"><div class="opt-i" id="g-tz-ist" onclick="choose(event,this)">(GMT+05:30) India Standard Time</div></div></div>
+        <label class="gl">Currency</label><div class="dd full" id="g-cur" onclick="openDD(this,event)"><span class="val">US Dollar (USD $)</span><div class="menu"><div class="opt-i" id="g-cur-inr" onclick="choose(event,this)">Indian Rupee (INR ₹)</div></div></div>
+        <div class="row" style="margin-top:24px"><div class="sp"></div><span class="gbtn p big" id="g-submit" onclick="S.gs=4;refresh()">Submit</span></div>
+      </div>
+      <div data-show="gs=4" class="gcard" style="padding:34px" id="gs4">
+        <div class="ptitle" style="font-size:28px;margin:0 0 6px">Set up billing</div>
+        <p class="muted" style="font-size:15px;margin-bottom:8px">Payments profile: Bloom Kurtis · Business · India</p>
+        <label class="gl">Payment setting</label>
+        <div class="rad" id="g-pay-auto" data-g="gpay" data-v="auto" onclick="pick(this)"><div><b>Automatic payments</b><small>You're charged after your ads run (card, or UPI Autopay).</small></div></div>
+        <div class="rad" id="g-pay-man" data-g="gpay" data-v="man" onclick="pick(this)"><div><b>Manual payments (prepay)</b><small>Add money first. Ads stop when the balance runs out. Pay by UPI, net banking or card.</small></div></div>
+        <label class="gl">Payment method</label>
+        <div class="row" style="gap:10px"><span class="gbtn">💳 Card</span><span class="gbtn" id="g-upi" onclick="this.style.borderColor='#1a73e8';this.style.background='#e8f0fe'">UPI</span><span class="gbtn">🏦 Net banking</span></div>
+        <label class="gl">Amount to add</label><input class="ginp" id="g-amt" placeholder="₹" style="width:280px">
+        <div class="info">18% GST is added to payments in India. You can download GST invoices from Billing › Documents.</div>
+        <div class="row" style="margin-top:24px"><div class="sp"></div><span class="gbtn p big" id="g-bill" onclick="go('gm');gp('ov')">Submit</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONVERSIONS (Goals) ============ -->
+<div class="screen" id="s-gconv">
+  <div class="top-slot"></div><div class="nav-slot" data-on="goals"></div>
+  <div class="gsub"><div class="h">Goals</div><div class="it">Summary</div><div class="h">Conversions</div><div class="it on">Summary</div><div class="it">Settings</div><div class="it">Uploads</div><div class="h">Measurement</div><div class="it">Google tag</div></div>
+  <div class="gbody">
+    <div data-show="!cv|cv=0">
+      <div class="ptitle">Conversions summary <span class="sp"></span><span class="gbtn p" id="cv-new" onclick="S.cv=1;refresh()">+ Create conversion action</span></div>
+      <div class="gcard" style="padding:0">
+        <table class="gt"><tr><th>Conversion action</th><th>Goal & action optimisation</th><th>Status</th><th>Source</th><th class="n">All conv.</th></tr>
+          <tr data-show="!cvDone"><td colspan="5" class="muted" style="padding:40px;text-align:center">No conversion actions yet. Without them, Google can't optimise for sales.</td></tr>
+          <tr id="cv-row" data-show="cvDone"><td><b style="color:#1a73e8">Purchase – website</b></td><td>Purchase · <span class="tag">Primary</span></td><td><span class="dot"></span>Recording conversions</td><td>Website (Google tag)</td><td class="n">94</td></tr>
+          <tr data-show="cvDone"><td><b style="color:#1a73e8">Add to cart</b></td><td>Add to cart · <span class="tag y">Secondary</span></td><td><span class="dot"></span>Recording conversions</td><td>Website (Google tag)</td><td class="n">812</td></tr>
+        </table></div>
+    </div>
+    <div data-show="cv=1" class="gcard" id="cv1"><h3 style="font-size:20px">Start tracking conversions</h3><p class="desc">Where do you want to track conversions?</p>
+      <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+        <div class="tile" id="cv-web" data-g="cvsrc" data-v="web" onclick="pick(this);S.cv=2;refresh()"><div class="ic">🌐</div><b>Website</b><span>Purchases, sign-ups and other actions on your site</span></div>
+        <div class="tile" data-g="cvsrc" data-v="app" onclick="pick(this)"><div class="ic">📱</div><b>App</b><span>Installs and in-app actions</span></div>
+        <div class="tile" data-g="cvsrc" data-v="call" onclick="pick(this)"><div class="ic">📞</div><b>Phone calls</b><span>Calls from ads or your website</span></div>
+        <div class="tile" id="cv-ga4" data-g="cvsrc" data-v="imp" onclick="pick(this)"><div class="ic">📥</div><b>Import</b><span>Google Analytics 4, CRM, offline sales</span></div></div></div>
+    <div data-show="cv=2" id="cv2">
+      <div class="gcard"><h3>Website domain</h3><div class="row"><input class="ginp" id="cv-domain" placeholder="example.com" style="width:420px"><span class="gbtn" id="cv-scan" onclick="S.scanned=true;refresh()">Scan</span></div>
+        <div data-show="scanned" class="warn" style="margin-top:12px">Google tag not detected on bloomkurtis.in. You'll install it in the next step.</div></div>
+      <div class="gcard" id="cv-manual"><h3>Create conversion actions manually using code</h3>
+        <label class="gl">Goal and action optimisation</label>
+        <div class="dd" id="cv-cat" onclick="openDD(this,event)" style="width:420px"><span class="val">Select a goal</span><div class="menu">
+          <div class="opt-i" id="cat-purchase" onclick="choose(event,this)">Purchase</div><div class="opt-i" onclick="choose(event,this)">Add to cart</div><div class="opt-i" onclick="choose(event,this)">Begin checkout</div><div class="opt-i" onclick="choose(event,this)">Submit lead form</div><div class="opt-i" onclick="choose(event,this)">Contact</div><div class="opt-i" onclick="choose(event,this)">Phone call lead</div></div></div>
+        <label class="gl">Conversion name</label><input class="ginp" id="cv-name" style="width:420px">
+        <label class="gl">Value</label>
+        <div class="rad" data-g="cvval" data-v="same" onclick="pick(this)">Use the same value for each conversion</div>
+        <div class="rad" id="cv-val-dyn" data-g="cvval" data-v="dyn" onclick="pick(this)"><div>Use different values for each conversion<small>Best for shops: send the real order amount with each purchase.</small></div></div>
+        <div class="rad" data-g="cvval" data-v="none" onclick="pick(this)">Don't use a value</div>
+        <label class="gl">Count</label>
+        <div class="rad" id="cv-every" data-g="cvcnt" data-v="every" onclick="pick(this)"><div>Every<small>Recommended for purchases: every order counts.</small></div></div>
+        <div class="rad" data-g="cvcnt" data-v="one" onclick="pick(this)"><div>One<small>Recommended for leads: one per click.</small></div></div>
+        <div class="row" style="margin-top:14px"><div class="sp"></div><span class="gbtn p" id="cv-done" onclick="S.cv=3;refresh()">Done</span></div>
+      </div></div>
+    <div data-show="cv=3" id="cv3" class="gcard"><h3 style="font-size:20px">Set up the Google tag</h3><p class="desc">The Google tag sends conversions from bloomkurtis.in to Google Ads.</p>
+      <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+        <div class="tile" id="tag-platform" data-g="tagm" data-v="plat" onclick="pick(this)"><div class="ic">🛍</div><b>Website platform</b><span>Shopify, WordPress (WooCommerce), Wix. Connect in a few clicks.</span></div>
+        <div class="tile" id="tag-gtm" data-g="tagm" data-v="gtm" onclick="pick(this)"><div class="ic">🏷</div><b>Google Tag Manager</b><span>Add the tag and events in GTM.</span></div>
+        <div class="tile" id="tag-self" data-g="tagm" data-v="self" onclick="pick(this)"><div class="ic">⌨️</div><b>Install it yourself</b><span>Copy the code into every page.</span></div></div>
+      <div data-show="tagm=self" style="margin-top:14px"><pre class="code" id="tag-code">&lt;!-- Google tag (gtag.js): in &lt;head&gt; of EVERY page --&gt;
+&lt;script async src="https://www.googletagmanager.com/gtag/js?id=AW-11223344"&gt;&lt;/script&gt;
+&lt;script&gt; window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date()); gtag('config', 'AW-11223344'); &lt;/script&gt;
+
+&lt;!-- Event snippet: ONLY on the order-confirmation page --&gt;
+&lt;script&gt; gtag('event', 'conversion', {'send_to': 'AW-11223344/Pq7x', 'value': 1299.0, 'currency': 'INR', 'transaction_id': 'ORD-10452'}); &lt;/script&gt;</pre></div>
+      <div class="info">Tip: turn on <b>Enhanced conversions</b> too. It sends hashed email/phone from the order, so Google can match more conversions.</div>
+      <div class="row" style="margin-top:14px"><div class="sp"></div><span class="gbtn p" id="cv-finish" onclick="S.cv=0;S.cvDone=true;refresh()">Done</span></div></div>
+  </div>
+</div>
+
+<!-- ============ MANAGEMENT (overview, campaigns, keywords, search terms, recs) ============ -->
+<div class="screen" id="s-gm">
+  <div class="top-slot"></div><div class="nav-slot" data-on="camps"></div>
+  <div class="gsub">
+    <div class="it" id="gs-ov" onclick="gp('ov')">Overview</div><div class="it" id="gs-recs" onclick="gp('recs')">Recommendations</div><div class="it">Insights & reports</div>
+    <div class="h">Campaigns</div><div class="it" id="gs-camps" onclick="gp('camps')">Campaigns</div><div class="it">Ad groups</div><div class="it" id="gs-ads" onclick="gp('ads')">Ads</div><div class="it">Assets</div>
+    <div class="h">Audiences, keywords and content</div><div class="it" id="gs-kw" onclick="gp('kw')">Search keywords</div><div class="it" id="gs-st" onclick="gp('st')">Search terms</div><div class="it" id="gs-neg" onclick="gp('neg')">Negative keywords</div><div class="it">Audiences</div>
+    <div class="h">Settings</div><div class="it" id="gs-set" onclick="gp('set')">Campaign settings</div><div class="it">Change history</div>
+  </div>
+  <div class="gbody">
+    <!-- overview -->
+    <div data-show="gpg=ov"><div class="ptitle">Overview <span class="sp"></span><span class="dd" style="min-width:0">Last 30 days</span></div>
+      <div class="gcard" id="ov-card" style="padding:0"><div style="display:flex">
+        <div style="flex:1;padding:16px 20px;background:#1a73e8;color:#fff"><div style="font-size:13px">Clicks</div><div style="font-size:28px" id="ov-clicks">5,175</div></div>
+        <div style="flex:1;padding:16px 20px;background:#d93025;color:#fff"><div style="font-size:13px">Impressions</div><div style="font-size:28px">3,50,530</div></div>
+        <div style="flex:1;padding:16px 20px;background:#f9ab00;color:#fff"><div style="font-size:13px">Conversions</div><div style="font-size:28px">184</div></div>
+        <div style="flex:1;padding:16px 20px;background:#188038;color:#fff"><div style="font-size:13px">Cost</div><div style="font-size:28px">₹55,942</div></div></div>
+        <div class="chart" style="margin:16px 20px"><svg viewBox="0 0 1000 180" preserveAspectRatio="none"><polyline fill="none" stroke="#1a73e8" stroke-width="3" points="0,140 70,120 140,128 210,100 280,96 350,110 420,80 490,86 560,70 630,64 700,72 770,50 840,46 910,40 1000,30"/><polyline fill="none" stroke="#f9ab00" stroke-width="3" points="0,160 70,150 140,152 210,140 280,132 350,138 420,120 490,118 560,110 630,100 700,104 770,90 840,84 910,80 1000,70"/></svg></div></div>
+      <div class="gcard" data-show="empty"><h3>No campaigns yet</h3><p class="desc">Create your first campaign to start showing ads on Google Search, YouTube, Gmail, Discover and Maps.</p><span class="gbtn p" id="ov-new" onclick="newCampaign()">+ New campaign</span></div>
+    </div>
+    <!-- campaigns -->
+    <div data-show="gpg=camps"><div class="ptitle">Campaigns</div>
+      <div class="gcard" style="padding:0" id="camp-card">
+        <div class="tbar"><span class="gbtn p" id="gc-new" onclick="newCampaign()" style="border-radius:50%;width:42px;height:42px;justify-content:center;padding:0;font-size:24px">+</span><span class="gbtn t">⊟ Add filter</span><div class="sp"></div>
+          <div class="dd" id="seg-dd" style="min-width:0;border:0" onclick="openDD(this,event)">⇵ Segment<span class="val hide">None</span><div class="menu" style="left:auto;right:0"><div class="opt-i" onclick="choose(event,this)" data-v="None">None</div><div class="opt-i" id="seg-device" onclick="choose(event,this)">Device</div><div class="opt-i" onclick="choose(event,this)">Day of the week</div><div class="opt-i" onclick="choose(event,this)">Hour of day</div><div class="opt-i" onclick="choose(event,this)">Network (with search partners)</div></div></div>
+          <span class="gbtn t">▥ Columns</span><span class="gbtn t">⤓ Download</span></div>
+        <table class="gt" id="gc-table"></table></div>
+    </div>
+    <!-- ads -->
+    <div data-show="gpg=ads"><div class="ptitle">Ads</div>
+      <div class="gcard" style="padding:0"><table class="gt" id="ads-table">
+        <tr><th>Ad</th><th>Campaign</th><th>Ad strength</th><th class="n">Impr.</th><th class="n">CTR</th><th class="n">Conversions</th><th class="n">Cost / conv.</th></tr>
+        <tr id="ad-r0"><td><span style="color:#1a0dab">Kurtis for Women – Flat 40% Off | Free Shipping…</span><div class="muted small">Responsive search ad · bloomkurtis.in/kurtis/festive</div></td><td>Search – Kurtis – Generic</td><td><span class="tag g">Excellent</span></td><td class="n">10,240</td><td class="n">6.9%</td><td class="n">27</td><td class="n">₹301.20</td></tr>
+        <tr id="ad-r1"><td><span style="color:#1a0dab">Designer Kurtis Online – Shop Bloom Kurtis…</span><div class="muted small">Responsive search ad · bloomkurtis.in/kurtis</div></td><td>Search – Kurtis – Generic</td><td id="ad-str-poor"><span class="tag r">Poor</span> <span class="link small">Edit</span></td><td class="n">8,180</td><td class="n">4.9%</td><td class="n">14</td><td class="n">₹398.60</td></tr>
+      </table></div></div>
+    <!-- keywords -->
+    <div data-show="gpg=kw"><div class="ptitle">Search keywords</div>
+      <div class="gcard" style="padding:0;position:relative"><table class="gt" id="kw-table">
+        <tr><th>Keyword</th><th>Match type</th><th>Status</th><th>Quality Score</th><th class="n">Clicks</th><th class="n">CTR</th><th class="n">Avg. CPC</th><th class="n">Conv.</th><th class="n">Cost / conv.</th></tr>
+        <tr id="kw-0"><td>"kurtis for women"</td><td>Phrase match</td><td><span class="dot"></span>Eligible</td><td><span class="qs"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span> 7/10</td><td class="n">412</td><td class="n">6.8%</td><td class="n">₹11.20</td><td class="n">18</td><td class="n">₹256.36</td></tr>
+        <tr id="kw-1"><td>[buy kurtis online]</td><td>Exact match</td><td><span class="dot"></span>Eligible</td><td><span class="qs"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span> 8/10</td><td class="n">221</td><td class="n">9.1%</td><td class="n">₹13.50</td><td class="n">12</td><td class="n">₹248.63</td></tr>
+        <tr id="kw-2"><td>cotton kurti</td><td>Broad match</td><td><span class="dot"></span>Eligible</td><td><span class="qs y"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i></span> 5/10</td><td class="n">301</td><td class="n">3.9%</td><td class="n">₹10.10</td><td class="n">5</td><td class="n">₹608.02</td></tr>
+        <tr id="kw-3"><td>"designer kurtis"</td><td>Phrase match</td><td><span class="dot"></span>Eligible</td><td><span class="qs"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></span> 6/10</td><td class="n">98</td><td class="n">4.2%</td><td class="n">₹15.80</td><td class="n">4</td><td class="n">₹387.10</td></tr>
+        <tr id="kw-4"><td>"anarkali kurti"</td><td>Phrase match</td><td><span class="dot y"></span>Eligible (Limited)<div class="muted small">Low Quality Score</div></td><td id="qs-low"><span class="qs r"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> 3/10</td><td class="n">73</td><td class="n">2.1%</td><td class="n">₹19.00</td><td class="n">0</td><td class="n">—</td></tr>
+      </table>
+      <div class="gcard hide" id="qs-pop" style="position:absolute;left:560px;top:250px;width:420px;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:9">
+        <h3>Quality Score: 3/10</h3><div class="desc">How relevant your ad and landing page are to people who search this keyword.</div>
+        <div class="row" style="padding:8px 0;border-bottom:1px solid #eceff1"><span>Expected CTR</span><div class="sp"></div><span class="tag y">Average</span></div>
+        <div class="row" style="padding:8px 0;border-bottom:1px solid #eceff1"><span>Ad relevance</span><div class="sp"></div><span class="tag r">Below average</span></div>
+        <div class="row" style="padding:8px 0"><span>Landing page experience</span><div class="sp"></div><span class="tag r">Below average</span></div></div>
+      </div></div>
+    <!-- search terms -->
+    <div data-show="gpg=st"><div class="ptitle">Search terms</div>
+      <div class="gcard" style="padding:0">
+        <div class="tbar" style="background:#e8f0fe" data-show="stSel"><b id="st-count">3 selected</b><span class="gbtn t" id="st-add">Add as keyword</span><span class="gbtn t" id="st-neg" onclick="show('m-neg')">⊖ Add as negative keyword</span></div>
+        <div class="tbar" data-show="!stSel"><span class="gbtn t">⊟ Add filter</span><div class="sp"></div><span class="muted small">Showing search terms that got clicks · Last 30 days</span></div>
+        <table class="gt" id="st-table"></table></div></div>
+    <!-- negatives -->
+    <div data-show="gpg=neg"><div class="ptitle">Negative keywords</div>
+      <div class="gcard" style="padding:0"><table class="gt" id="neg-table"><tr><th>Negative keyword</th><th>Match type</th><th>Level</th><th>Added to</th></tr></table></div>
+      <div class="info">Negative keywords stop your ads showing for searches you don't want. Add them every week from the Search terms report.</div></div>
+    <!-- recommendations -->
+    <div data-show="gpg=recs"><div class="ptitle">Recommendations</div>
+      <div class="gcard" id="opt-score" style="display:flex;gap:30px;align-items:center"><div><div class="muted small">Optimisation score</div><div class="scoreb" id="opt-val">74.2%</div></div><div style="flex:1"><div class="bar"><i id="opt-bar" style="width:74.2%"></i></div><p class="desc" style="margin-top:8px">Shows how well Google thinks your account is set up. It's a guide, not a goal. Some suggestions mainly help Google spend more.</p></div></div>
+      <div class="gcard" style="padding:4px 22px">
+        <div class="rec" id="rec-rsa"><div class="ri">✍️</div><div style="flex:1"><b>Improve your responsive search ads</b><div class="muted small">Add more unique headlines to 1 ad with "Poor" ad strength</div></div><span class="tag">+6.1%</span><span class="gbtn t">View</span></div>
+        <div class="rec" id="rec-sl"><div class="ri">🔗</div><div style="flex:1"><b>Add sitelink assets</b><div class="muted small">Show more links under your ad. Ads with 4+ sitelinks get more clicks</div></div><span class="tag">+3.2%</span><span class="gbtn" id="rec-sl-apply" onclick="applyRec(this,3.2)">Apply</span></div>
+        <div class="rec" id="rec-tcpa"><div class="ri">🎯</div><div style="flex:1"><b>Use Target CPA bidding</b><div class="muted small">Get more conversions at a similar cost: Target ₹330</div></div><span class="tag">+4.0%</span><span class="gbtn t">View</span></div>
+        <div class="rec" id="rec-broad"><div class="ri">🔍</div><div style="flex:1"><b>Add broad match keywords</b><div class="muted small">Reach more searches related to your keywords</div></div><span class="tag">+3.4%</span><span class="gbtn t" id="rec-broad-dismiss" onclick="this.closest('.rec').style.opacity=.35">Dismiss</span></div>
+        <div class="rec" id="rec-bud"><div class="ri">💰</div><div style="flex:1"><b>Raise your budget</b><div class="muted small">Your campaign is limited by budget on some days</div></div><span class="tag">+2.5%</span><span class="gbtn t">View</span></div>
+        <div class="rec" id="rec-auto" style="border:0"><div class="ri">⚙️</div><div style="flex:1"><b>Auto-apply recommendations</b><div class="muted small">Let Google apply chosen recommendations automatically</div></div><span class="tag r">Keep OFF</span></div>
+      </div></div>
+    <!-- settings / bidding -->
+    <div data-show="gpg=set"><div class="ptitle">Campaign settings · Search – Kurtis – Generic</div>
+      <div class="gcard" id="set-bid"><h3>Bidding</h3>
+        <div class="row" style="padding:8px 0"><span class="muted" style="width:220px">Current bid strategy</span><b>Maximise conversions</b></div>
+        <div class="cb" id="set-tcpa-cb" onclick="tog(this)">Set a target cost per action (optional)</div>
+        <div data-show="set_tcpa_cb" style="margin-left:30px"><label class="gl">Target CPA</label><input class="ginp" id="set-tcpa" style="width:220px" placeholder="₹"><div class="info">Set it close to your current cost per conversion (last 30 days: ₹334). Too low and your ads stop showing.</div></div>
+        <div class="row" style="margin-top:14px"><div class="sp"></div><span class="gbtn t">Cancel</span><span class="gbtn p" id="set-save" onclick="this.textContent='Saved ✓'">Save</span></div></div>
+      <div class="gcard" id="set-sched"><h3>Ad schedule</h3><div class="row"><span class="chip">Mon–Sun · 07:00–23:59</span><span class="muted small">No ads between midnight and 7 AM, when your sales are lowest</span></div></div>
+      <div class="gcard" id="set-loc"><h3>Locations</h3><div class="row"><span class="chip">India</span><span class="chip">−20% bid: Tablets</span></div></div>
+    </div>
+  </div>
+  <div class="overlay hide" id="m-neg"><div class="modal" style="width:640px"><div class="mhd">Add as negative keyword</div>
+    <div class="mbd"><label class="gl" style="margin-top:0">Add to</label>
+      <div class="rad" data-g="negl" data-v="ag" onclick="pick(this)">Ad group: Kurtis for women</div>
+      <div class="rad sel" id="neg-camp" data-g="negl" data-v="camp" onclick="pick(this)">Campaign: Search – Kurtis – Generic</div>
+      <div class="rad" id="neg-list" data-g="negl" data-v="list" onclick="pick(this)">Negative keyword list: "Never show" (all campaigns)</div>
+      <label class="gl">Negative keywords</label><textarea class="ginp" id="neg-box" style="height:110px"></textarea>
+      <div class="info">Use single words like <b>free</b>, <b>jobs</b>, <b>stitching</b> to block every search that contains them.</div></div>
+    <div class="mft"><span class="gbtn t" onclick="show('m-neg',false)">Cancel</span><span class="gbtn p" id="neg-save" onclick="saveNeg()">Save</span></div></div></div>
+</div>
+
+<!-- ============ NEW CAMPAIGN WIZARD ============ -->
+<div class="screen" id="s-gwiz">
+  <div class="top-slot"></div>
+  <!-- stage 1 -->
+  <div data-show="wz=1" class="gbody full" id="wz1-scroll" style="padding:24px 0 100px">
+    <div style="width:1180px;margin:0 auto">
+      <div class="ptitle"><span style="font-size:26px">✕</span> New campaign</div>
+      <div class="gcard" id="wz-obj"><h3 style="font-size:19px">Choose your objective</h3><p class="desc">Select an objective to tailor your experience to the goals and settings that will work best for your campaign</p>
+        <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+          <div class="tile" id="go-sales" data-g="go" data-v="sales" onclick="pick(this)"><div class="ic">🏷</div><b>Sales</b><span>Drive sales online, in app, by phone or in store</span></div>
+          <div class="tile" id="go-leads" data-g="go" data-v="leads" onclick="pick(this)"><div class="ic">👥</div><b>Leads</b><span>Get leads and other conversions by encouraging customers to take action</span></div>
+          <div class="tile" id="go-traffic" data-g="go" data-v="traffic" onclick="pick(this)"><div class="ic">✨</div><b>Website traffic</b><span>Get the right people to visit your website</span></div>
+          <div class="tile" id="go-app" data-g="go" data-v="app" onclick="pick(this)"><div class="ic">📱</div><b>App promotion</b><span>Get more installs, engagement and pre-registration for your app</span></div>
+          <div class="tile" id="go-aware" data-g="go" data-v="aware" onclick="pick(this)"><div class="ic">🔊</div><b>Awareness and consideration</b><span>Reach a broad audience and build interest in your products or brand</span></div>
+          <div class="tile" id="go-local" data-g="go" data-v="local" onclick="pick(this)"><div class="ic">📍</div><b>Local store visits and promotions</b><span>Drive visits to local stores, including restaurants and dealerships</span></div>
+          <div class="tile" id="go-none" data-g="go" data-v="none" onclick="pick(this)"><div class="ic">⚙️</div><b>Create a campaign without guidance</b><span>You'll choose a campaign next</span></div></div></div>
+      <div class="gcard" id="wz-goals" data-show="go=sales|go=leads"><h3>Use these conversion goals to improve <span data-text="goName" style="margin-left:4px">Sales</span></h3><p class="desc">Conversion goals labelled as account default will use data from all of your campaigns to improve your bid strategy.</p>
+        <table class="gt"><tr><th>Conversion goals</th><th>Conversion source</th><th>Conversion actions</th></tr><tr><td><b>Purchases</b> <span class="muted small">(account default)</span></td><td>Website</td><td>1 action</td></tr><tr data-show="go=leads"><td><b>Submit lead forms</b></td><td>Website</td><td>1 action</td></tr></table></div>
+      <div class="gcard" id="wz-type"><h3 style="font-size:19px">Select a campaign type</h3>
+        <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+          <div class="tile" id="gt-search" data-g="ct" data-v="search" onclick="pick(this)"><div class="ic">🔍</div><b>Search</b><span>Get in front of high-intent customers at the right time on Google Search</span></div>
+          <div class="tile" id="gt-pmax" data-g="ct" data-v="pmax" onclick="pick(this)"><div class="ic">⚡</div><b>Performance Max</b><span>Reach audiences across all of Google with a single campaign</span></div>
+          <div class="tile" id="gt-dg" data-g="ct" data-v="dg" onclick="pick(this)"><div class="ic">✳️</div><b>Demand Gen</b><span>Run ads on YouTube, Gmail, Discover and more</span></div>
+          <div class="tile" id="gt-display" data-g="ct" data-v="display" onclick="pick(this)"><div class="ic">🖼</div><b>Display</b><span>Reach customers across 3 million sites and apps with engaging creative</span></div>
+          <div class="tile" id="gt-shopping" data-g="ct" data-v="shopping" onclick="pick(this)"><div class="ic">🛒</div><b>Shopping</b><span>Showcase your products to shoppers as they explore what to buy</span></div>
+          <div class="tile" id="gt-video" data-g="ct" data-v="video" onclick="pick(this)"><div class="ic">▶️</div><b>Video</b><span>Reach viewers on YouTube and get conversions</span></div>
+          <div class="tile" id="gt-app" data-g="ct" data-v="app" onclick="pick(this)"><div class="ic">📲</div><b>App</b><span>Drive app installs and engagement</span></div></div></div>
+      <div class="gcard" id="wz-reach" data-show="ct"><h3>Select the ways you'd like to reach your goal</h3>
+        <div data-show="!ct=app&!ct=shopping"><div class="cb on">Website visits</div><input class="ginp" id="gw-url" placeholder="Your business's website" style="width:520px;margin:6px 0 6px 30px">
+          <div data-show="ct=search"><div class="cb">Phone calls</div></div></div>
+        <div data-show="ct=shopping"><label class="gl" style="margin-top:0">Merchant Center account</label><div class="dd" id="gw-mc" onclick="openDD(this,event)" style="width:520px"><span class="val">Select an account</span><div class="menu"><div class="opt-i" id="mc-bloom" onclick="choose(event,this)" data-v="Bloom Kurtis (5471209)">Bloom Kurtis (5471209)<small>1,240 approved products · India</small></div></div></div>
+          <div class="info">Your products, prices and photos come from a product feed in Google Merchant Center (merchants.google.com). Shopify and WooCommerce can sync it for you.</div></div>
+        <div data-show="ct=app"><label class="gl" style="margin-top:0">Select your mobile app's platform</label><div class="row"><span class="rad sel" style="margin-right:20px">Android</span><span class="rad">iOS</span></div>
+          <label class="gl">Look up your app</label><input class="ginp" id="gw-app" placeholder="Enter the app name, package name or publisher" style="width:520px"></div>
+        <label class="gl">Campaign name</label><input class="ginp" id="gw-name" data-bind="campName" style="width:520px"></div>
+      <div class="row"><div class="sp"></div><span class="gbtn t">Cancel</span><span class="gbtn p big" id="gw-cont" onclick="wzStart()">Continue</span></div>
+    </div></div>
+
+  <!-- stage 2 -->
+  <div data-show="wz=2" class="wz">
+    <div class="wz-side" id="wz-steps"></div>
+    <div class="wz-main" id="wz-main">
+      <div class="muted small" style="margin-bottom:6px"><span data-text="ctName">Search</span> campaign · <span data-text="campName"></span></div>
+
+      <!-- BIDDING -->
+      <div data-show="ws=bidding">
+        <div class="ptitle">Bidding</div>
+        <div class="gcard" id="bid-card"><div data-show="!ct=video">
+          <label class="gl" style="margin-top:0">What do you want to focus on?</label>
+          <div class="dd" id="bid-focus" onclick="openDD(this,event)" style="width:360px"><span class="val">Conversions</span><div class="menu">
+            <div class="opt-i" onclick="choose(event,this)"><b>Conversions</b><small>Maximise conversions: get the most sales or leads for your budget.</small></div>
+            <div class="opt-i" id="bf-value" onclick="choose(event,this)"><b>Conversion value</b><small>Maximise conversion value: more revenue, not just more orders.</small></div>
+            <div class="opt-i" data-show="ct=search" onclick="choose(event,this)"><b>Clicks</b><small>Maximise clicks: more visitors (not recommended for sales).</small></div>
+            <div class="opt-i" data-show="ct=search" onclick="choose(event,this)"><b>Impression share</b><small>Show at the top of the page (for brand protection).</small></div></div></div>
+          <div class="cb" id="bid-tcpa-cb" onclick="tog(this)" style="margin-top:12px;display:flex">Set a target cost per action (optional)</div>
+          <div data-show="bid_tcpa_cb" style="margin-left:30px"><input class="ginp" id="bid-tcpa" placeholder="₹" style="width:200px"></div>
+          <div class="cb" style="margin-top:6px;display:flex" data-show="ct=pmax|ct=search">Only bid for new customers<small>Customer acquisition: optimise to win new customers</small></div>
+          <div class="info" id="bid-info">New campaign? Start with <b>Maximise conversions</b> without a target. After 30+ conversions in a month, add a target CPA, or switch to conversion value with a target ROAS.</div></div>
+          <div data-show="ct=video"><label class="gl" style="margin-top:0">Bid strategy</label><div class="dd" id="bid-video" onclick="openDD(this,event)" style="width:360px"><span class="val">Maximum CPV</span><div class="menu"><div class="opt-i" onclick="choose(event,this)"><b>Maximum CPV</b><small>Pay for views (30 s or full video, or a click).</small></div><div class="opt-i" onclick="choose(event,this)"><b>Target CPM</b><small>Pay per 1,000 impressions, for reach.</small></div><div class="opt-i" onclick="choose(event,this)"><b>Maximise conversions</b><small>For video action campaigns that drive sales.</small></div></div></div></div>
+        </div></div>
+
+      <!-- SETTINGS -->
+      <div data-show="ws=settings">
+        <div class="ptitle">Campaign settings</div>
+        <div class="gcard" id="set-net" data-show="ct=search"><h3>Networks</h3>
+          <div class="cb on" id="net-sp" onclick="tog(this)"><div><b>Search Network</b><small>Include Google search partners: ads can appear on other sites that partner with Google</small></div></div><br>
+          <div class="cb on" id="net-disp" onclick="tog(this)"><div><b>Display Network</b><small>Expand your reach by showing ads to relevant customers as they browse sites, videos and apps</small></div></div>
+          <div class="warn">Untick Display Network in a Search campaign. Display clicks are cheaper but rarely buy, and they mix up your Search results.</div></div>
+        <div class="gcard" id="set-loc2"><h3>Locations</h3><p class="desc">Select locations for this campaign</p>
+          <div class="rad" data-g="loc" data-v="all" onclick="pick(this)">All countries and territories</div>
+          <div class="rad sel" id="loc-in" data-g="loc" data-v="in" onclick="pick(this)">India</div>
+          <div class="rad" id="loc-other" data-g="loc" data-v="other" onclick="pick(this)">Enter another location</div>
+          <div data-show="loc=other" style="margin-left:32px"><input class="ginp" id="loc-inp" placeholder="Enter a location to target or exclude" style="width:520px"><div id="loc-chips" style="margin-top:8px"></div></div>
+          <div style="margin-top:6px"><span class="link" id="loc-opt-l" onclick="S.locopt=!S.locopt;refresh()">Location options ▾</span></div>
+          <div data-show="locopt" style="margin-left:4px;margin-top:8px"><b>Include</b>
+            <div class="rad sel" id="lo-presence" data-g="lopt" data-v="p" onclick="pick(this)"><div>Presence: People in or regularly in your included locations <span class="tag g">Recommended</span></div></div>
+            <div class="rad" data-g="lopt" data-v="i" onclick="pick(this)"><div>Presence or interest: People in, regularly in or who've shown interest in your included locations</div></div></div></div>
+        <div class="gcard" id="set-lang"><h3>Languages</h3><p class="desc">Select the languages your customers speak.</p><div style="border:1px solid #80868b;border-radius:4px;padding:8px"><span class="chip">English</span><span class="chip" id="lang-hi">Hindi</span><span id="lang-more"></span></div></div>
+        <div class="gcard" data-show="ct=pmax" id="set-fue"><h3>URL options</h3><div class="row"><span class="sw on" id="fue" onclick="tog(this)"></span><div><b>Final URL expansion</b><div class="muted small">Google may send people to more relevant pages on your site. Turn off if only some pages should get traffic.</div></div></div></div>
+        <div class="gcard" data-show="ct=video" id="set-vnet"><h3>Networks</h3><div class="cb on">YouTube search results</div><br><div class="cb on">YouTube videos</div><br><div class="cb on">Video partners on the Display Network</div></div>
+        <div class="gcard" data-show="ct=search" id="set-aud"><h3>Audience segments</h3><p class="desc">Add audiences in <b>Observation</b> mode to see how they perform without limiting reach.</p><span class="chip">In-market: Women's Apparel</span><span class="chip">Your data: All visitors (30 days)</span></div>
+        <div class="gcard" data-show="ct=search" id="set-broad"><div class="row"><span class="sw" id="sw-broad" onclick="tog(this)"></span><div><b>Broad match keywords</b><div class="muted small">Use broad match for all keywords in this campaign. Works best with Smart Bidding and lots of conversion data.</div></div></div></div>
+        <div class="gcard" id="set-more"><h3>More settings</h3><div class="row" style="padding:6px 0"><span class="muted" style="width:200px">Start and end dates</span><span>Start: 3 Dec 2026 · End: Not set</span></div><div class="row" style="padding:6px 0"><span class="muted" style="width:200px">Ad schedule</span><span>All day</span></div><div class="row" style="padding:6px 0"><span class="muted" style="width:200px">Campaign URL options</span><span>No options set</span></div></div>
+      </div>
+
+      <!-- SEARCH: KEYWORDS & ADS -->
+      <div data-show="ws=kw">
+        <div class="ptitle">Keywords and ads</div>
+        <div class="gcard" id="ag-card"><h3>Ad group name</h3><input class="ginp" id="ag-name" value="Ad group 1" style="width:420px"></div>
+        <div class="gcard" id="kw-card"><h3>Keywords</h3><p class="desc">Keywords are words or phrases used to match your ads with the terms people are searching for.</p>
+          <div style="display:flex;gap:18px"><div style="flex:1"><label class="gl" style="margin-top:0">Get keyword suggestions (optional)</label><input class="ginp" id="kw-site" placeholder="Enter a related webpage"><input class="ginp" id="kw-prod" placeholder="Enter products or services to advertise" style="margin-top:8px"><span class="gbtn" id="kw-gen" style="margin-top:8px" onclick="S.kwgen=true;refresh()">Get keywords</span>
+            <div data-show="kwgen" style="margin-top:10px"><span class="chip" style="border-color:#1a73e8">+ kurtis for women</span><span class="chip">+ cotton kurti</span><span class="chip">+ designer kurtis</span><span class="chip">+ kurti online shopping</span><span class="chip">+ anarkali kurti</span></div></div>
+            <div style="flex:1"><label class="gl" style="margin-top:0">Enter keywords</label><textarea class="ginp" id="kw-box" style="height:190px" placeholder="Enter or paste keywords, one per line"></textarea></div></div>
+          <div class="info" id="kw-match"><b>Match types:</b> &nbsp; <b>broad</b> kurti → widest, related searches · &nbsp; <b>"phrase"</b> → search must include the meaning · &nbsp; <b>[exact]</b> → same meaning only</div></div>
+        <div class="gcard" id="ad-card"><h3>Ads</h3>
+          <label class="gl">Final URL</label><input class="ginp" id="ad-furl" data-bind="furl" placeholder="https://">
+          <label class="gl">Display path</label><div class="row"><span class="muted">bloomkurtis.in /</span><input class="ginp" id="ad-p1" data-bind="p1" style="width:150px"><span>/</span><input class="ginp" id="ad-p2" data-bind="p2" style="width:150px"></div>
+          <label class="gl">Headlines <span class="muted small" id="h-count">0/15</span></label>
+          <div id="hl-box"><input class="ginp hl" id="h1" data-bind="h1" placeholder="Headline" style="margin-bottom:6px"><input class="ginp hl" id="h2" data-bind="h2" placeholder="Headline" style="margin-bottom:6px"><input class="ginp hl" id="h3" data-bind="h3" placeholder="Headline" style="margin-bottom:6px"><input class="ginp hl" id="h4" placeholder="Headline" style="margin-bottom:6px"><input class="ginp hl" id="h5" placeholder="Headline" style="margin-bottom:6px"><input class="ginp hl" id="h6" placeholder="Headline" style="margin-bottom:6px"></div>
+          <span class="link" id="h-more" onclick="moreHeadlines()">+ Headline</span>
+          <label class="gl">Descriptions <span class="muted small">(up to 4)</span></label><input class="ginp" id="d1" data-bind="d1" placeholder="Description" style="margin-bottom:6px"><input class="ginp" id="d2" data-bind="d2" placeholder="Description"></div>
+        <div class="gcard" id="asset-card"><h3>Assets</h3><p class="desc">Assets add extra information to your ads, making them bigger and more useful.</p>
+          <div class="row" style="padding:10px 0;border-bottom:1px solid #eceff1"><b style="width:160px">Sitelinks</b><span id="sl-list" class="muted">None</span><div class="sp"></div><span class="link" id="sl-add" onclick="addSitelinks()">+ Sitelinks</span></div>
+          <div class="row" style="padding:10px 0;border-bottom:1px solid #eceff1"><b style="width:160px">Callouts</b><span id="co-list" class="muted">None</span><div class="sp"></div><span class="link" id="co-add" onclick="addCallouts()">+ Callouts</span></div>
+          <div class="row" style="padding:10px 0;border-bottom:1px solid #eceff1"><b style="width:160px">Calls</b><span class="muted">None</span><div class="sp"></div><span class="link">+ Calls</span></div>
+          <div class="row" style="padding:10px 0"><b style="width:160px">Images</b><span class="muted">None</span><div class="sp"></div><span class="link">+ Images</span></div></div>
+      </div>
+
+      <!-- PMAX ASSET GROUP -->
+      <div data-show="ws=assets">
+        <div class="ptitle">Asset group</div>
+        <div class="gcard" id="pm-card1"><label class="gl" style="margin-top:0">Asset group name</label><input class="ginp" id="pm-name" value="Asset group 1" style="width:420px">
+          <label class="gl">Final URL</label><input class="ginp" id="pm-url" placeholder="https://" style="width:520px"></div>
+        <div class="gcard" id="pm-media"><h3>Images <span class="muted small" id="pm-imgc">0/20</span></h3><div class="assets" id="pm-imgs"><span class="gbtn" id="pm-addimg" onclick="pmImages()">+ Images</span></div>
+          <h3 style="margin-top:16px">Logos</h3><div class="assets"><div class="a" style="width:60px;height:60px;display:flex;align-items:center;justify-content:center;background:#c2185b;color:#fff;font-weight:800;font-size:22px">B</div></div>
+          <h3 style="margin-top:16px">Videos <span class="muted small">(optional)</span></h3><span class="gbtn" id="pm-vid">+ Videos</span><div class="muted small" style="margin-top:6px">If you don't add a video, Google may create one from your images. Better to upload your own.</div></div>
+        <div class="gcard" id="pm-text"><h3>Headlines <span class="muted small">(3–15, max 30 characters)</span></h3><input class="ginp" id="pm-h1" placeholder="Headline" style="margin-bottom:6px"><input class="ginp" id="pm-h2" placeholder="Headline" style="margin-bottom:6px"><input class="ginp" id="pm-h3" placeholder="Headline">
+          <h3 style="margin-top:14px">Long headlines <span class="muted small">(1–5, max 90)</span></h3><input class="ginp" id="pm-lh" placeholder="Long headline">
+          <h3 style="margin-top:14px">Descriptions <span class="muted small">(2–5)</span></h3><input class="ginp" id="pm-d1" placeholder="Description" style="margin-bottom:6px"><input class="ginp" id="pm-d2" placeholder="Description">
+          <div class="row" style="margin-top:12px"><div style="flex:1"><label class="gl">Business name</label><input class="ginp" id="pm-bn" placeholder="Business name"></div><div style="flex:1"><label class="gl">Call to action</label><div class="dd full"><span class="val">Automated</span></div></div></div></div>
+        <div class="gcard" id="pm-signal"><h3>Audience signal <span class="muted small">(optional but important)</span></h3><p class="desc">Tell Google who your best customers are. It's a starting hint; Google will find more people beyond it.</p>
+          <div class="row" style="padding:8px 0;border-bottom:1px solid #eceff1"><b style="width:180px">Your data</b><span id="pm-yd" class="muted">None</span><div class="sp"></div><span class="link" id="pm-yd-add" onclick="$('#pm-yd').innerHTML='<span class=chip>Purchasers (customer list)</span><span class=chip>All visitors (30 days)</span>'">+ Add</span></div>
+          <div class="row" style="padding:8px 0;border-bottom:1px solid #eceff1"><b style="width:180px">Custom segments</b><span id="pm-cs" class="muted">None</span><div class="sp"></div><span class="link" id="pm-cs-add" onclick="$('#pm-cs').innerHTML='<span class=chip>Searched for: buy kurtis online, cotton kurti, ethnic wear</span>'">+ Add</span></div>
+          <div class="row" style="padding:8px 0"><b style="width:180px">Search themes</b><span id="pm-st" class="muted">None</span><div class="sp"></div><span class="link" id="pm-st-add" onclick="$('#pm-st').innerHTML='<span class=chip>kurtis for women</span><span class=chip>festive kurta sets</span><span class=chip>cotton kurti online</span>'">+ Add</span></div></div>
+      </div>
+
+      <!-- DISPLAY / DG / VIDEO targeting -->
+      <div data-show="ws=target">
+        <div class="ptitle">Targeting</div>
+        <div class="gcard" id="tg-opt" data-show="ct=display"><div class="row"><span class="sw on" id="sw-opttg" onclick="tog(this)"></span><div><b>Optimised targeting</b><div class="muted small">Google uses your segments as a signal and finds similar people who are likely to convert.</div></div></div></div>
+        <div class="gcard" id="tg-aud"><h3>Audience segments</h3><p class="desc">Who do you want to reach?</p>
+          <div class="row" style="padding:8px 0;border-bottom:1px solid #eceff1"><b style="width:200px">Your data</b><span id="tg-yd" class="muted">None</span><div class="sp"></div><span class="link" id="tg-yd-add" onclick="$('#tg-yd').innerHTML='<span class=chip>All visitors (30 days)</span><span class=chip>Cart abandoners (14 days)</span>'">+ Add</span></div>
+          <div class="row" style="padding:8px 0;border-bottom:1px solid #eceff1"><b style="width:200px">In-market</b><span id="tg-im" class="muted">None</span><div class="sp"></div><span class="link" id="tg-im-add" onclick="$('#tg-im').innerHTML='<span class=chip>Apparel & Accessories › Women\'s Apparel</span>'">+ Add</span></div>
+          <div class="row" style="padding:8px 0" data-show="ct=dg"><b style="width:200px">Lookalike segment</b><span id="tg-lal" class="muted">None</span><div class="sp"></div><span class="link" id="tg-lal-add" onclick="$('#tg-lal').innerHTML='<span class=chip>Purchasers · Balanced (5%) · India</span>'">+ Add</span></div></div>
+        <div class="gcard" id="tg-demo"><h3>Demographics</h3><div class="row"><span class="muted" style="width:90px">Gender</span><span class="cb on">Female</span><span class="cb">Male</span><span class="cb on">Unknown</span></div><div class="row"><span class="muted" style="width:90px">Age</span><span class="cb">18–24</span><span class="cb on">25–34</span><span class="cb on">35–44</span><span class="cb on">45–54</span><span class="cb">55–64</span></div></div>
+        <div class="gcard" id="tg-content" data-show="ct=display|ct=video"><h3>Content <span class="muted small">(optional)</span></h3><p class="desc">Where should ads appear? Keywords, topics or specific placements (websites, YouTube channels).</p><span class="chip">Topic: Fashion & Style</span><span class="chip">Placement: youtube.com/@stylewithriya</span></div>
+      </div>
+
+      <!-- ADS: display / DG / video -->
+      <div data-show="ws=ads">
+        <div class="ptitle" data-show="ct=video">Create your video ad</div><div class="ptitle" data-show="!ct=video">Ads</div>
+        <div data-show="ct=video">
+          <div class="gcard" id="yt-card"><h3>Your YouTube video</h3><input class="ginp" id="yt-url" placeholder="Search for a video or paste the URL from YouTube">
+            <div data-show="ytok" class="row" style="margin-top:12px;border:1px solid #dadce0;border-radius:8px;padding:10px"><div data-art="a" data-h="72" data-s=".3" style="width:128px;border-radius:6px;overflow:hidden"></div><div><b>Bloom Kurtis Festive Collection 2026 | Try-on</b><div class="muted small">0:28 · Bloom Kurtis</div></div></div></div>
+          <div class="gcard" id="yt-fmt"><h3>Video ad formats</h3>
+            <div class="rad sel" id="vf-skip" data-g="vf" data-v="skip" onclick="pick(this)"><div><b>Skippable in-stream ad</b><small>Plays before, during or after other videos. Viewers can skip after 5 seconds. Pay when they watch 30 s or click.</small></div></div>
+            <div class="rad" id="vf-feed" data-g="vf" data-v="feed" onclick="pick(this)"><div><b>In-feed video ad</b><small>Shows in YouTube search results and next to related videos. Pay when they click to watch.</small></div></div>
+            <div class="rad" id="vf-shorts" data-g="vf" data-v="shorts" onclick="pick(this)"><div><b>YouTube Shorts ad</b><small>Vertical 9:16 between Shorts.</small></div></div>
+            <div class="rad" id="vf-bump" data-g="vf" data-v="bump" onclick="pick(this)"><div><b>Bumper ad (6 s)</b><small>Can't be skipped. Good for reach and remembering.</small></div></div></div>
+          <div class="gcard" id="yt-txt"><label class="gl" style="margin-top:0">Final URL</label><input class="ginp" id="yt-furl" placeholder="https://"><div class="row"><div style="flex:1"><label class="gl">Call to action</label><input class="ginp" id="yt-cta" data-bind="ytcta" placeholder="Shop now"></div><div style="flex:1"><label class="gl">Headline</label><input class="ginp" id="yt-hl" data-bind="ythl" placeholder="Headline"></div></div></div>
+        </div>
+        <div data-show="!ct=video">
+          <div class="gcard" id="rda-card"><h3 data-show="ct=display">Responsive display ad</h3><h3 data-show="ct=dg">Single image ad</h3>
+            <label class="gl">Final URL</label><input class="ginp" id="rda-url" placeholder="https://">
+            <label class="gl">Images</label><div class="assets" id="rda-imgs"><span class="gbtn" id="rda-addimg" onclick="rdaImages()">+ Images</span></div>
+            <label class="gl">Headline</label><input class="ginp" id="rda-h" data-bind="rdah" placeholder="Headline">
+            <label class="gl">Long headline</label><input class="ginp" id="rda-lh" placeholder="Long headline">
+            <label class="gl">Description</label><input class="ginp" id="rda-d" data-bind="rdad" placeholder="Description">
+            <div class="row"><div style="flex:1"><label class="gl">Business name</label><input class="ginp" value="Bloom Kurtis"></div><div style="flex:1"><label class="gl">Call to action</label><div class="dd full"><span class="val">Shop now</span></div></div></div></div>
+        </div>
+      </div>
+
+      <!-- SHOPPING: PRODUCTS -->
+      <div data-show="ws=products">
+        <div class="ptitle">Products</div>
+        <div class="gcard" id="sh-card"><h3>Listing groups</h3><p class="desc">Choose which products to advertise. Split into groups to bid differently.</p>
+          <table class="gt"><tr><th>Product group</th><th class="n">Products</th><th>Status</th></tr><tr><td><b>All products</b></td><td class="n">1,240</td><td><span class="dot"></span>Included</td></tr>
+            <tr><td style="padding-left:34px">Category: Kurtis</td><td class="n">820</td><td><span class="dot"></span>Included</td></tr><tr><td style="padding-left:34px">Category: Kurta sets</td><td class="n">310</td><td><span class="dot"></span>Included</td></tr><tr id="sh-excl"><td style="padding-left:34px">Category: Dupattas (low margin)</td><td class="n">110</td><td><span class="dot grey"></span>Excluded</td></tr></table>
+          <div class="info">Shopping ads show your photo, price and shop name. Keep feed titles descriptive, e.g. "Women's Cotton Kurti – Blue Floral – Straight Fit".</div></div>
+      </div>
+
+      <!-- APP -->
+      <div data-show="ws=appset">
+        <div class="ptitle">App campaign settings</div>
+        <div class="gcard" id="app-card"><h3>Campaign subtype</h3>
+          <div class="rad sel" data-g="asub" data-v="inst" onclick="pick(this)"><div><b>App installs</b><small>Get new users to install your app.</small></div></div>
+          <div class="rad" data-g="asub" data-v="eng" onclick="pick(this)"><div><b>App engagement</b><small>Bring existing users back to take actions.</small></div></div>
+          <div class="rad" data-g="asub" data-v="pre" onclick="pick(this)"><div><b>App pre-registration (Android)</b><small>Get sign-ups before launch.</small></div></div>
+          <label class="gl">Bidding: what to focus on</label><div class="dd" style="width:360px"><span class="val">Install volume</span></div>
+          <label class="gl">Text ideas (4)</label><input class="ginp" id="app-t1" placeholder="Headline"><div class="info">Google builds ads from your text, images and videos and shows them on Search, Play, YouTube, Discover and partner apps.</div></div>
+      </div>
+
+      <!-- BUDGET -->
+      <div data-show="ws=budget">
+        <div class="ptitle">Budget</div>
+        <div class="gcard" id="bud-card"><h3>Set your average daily budget for this campaign</h3>
+          <div class="rad" data-g="bud" data-v="r1" onclick="pick(this)"><div><b>₹1,450</b> <span class="tag g">Recommended</span><small>Estimated 340–520 clicks per week</small></div></div>
+          <div class="rad" data-g="bud" data-v="r2" onclick="pick(this)"><div><b>₹900</b><small>Estimated 210–330 clicks per week</small></div></div>
+          <div class="rad" id="bud-custom" data-g="bud" data-v="c" onclick="pick(this)"><div><b>Set custom budget</b></div></div>
+          <div data-show="bud=c" style="margin-left:32px"><input class="ginp" id="bud-inp" placeholder="₹" style="width:220px"></div>
+          <div class="info">On some days you may spend up to 2× your daily budget, but in a month you'll never pay more than 30.4 × daily budget (₹1,000 → max ₹30,400).</div></div>
+      </div>
+
+      <!-- REVIEW -->
+      <div data-show="ws=review">
+        <div class="ptitle">Review your campaign</div>
+        <div class="gcard" id="rev-card"><div class="row" style="padding:10px 0;border-bottom:1px solid #eceff1"><span class="muted" style="width:220px">Campaign type</span><b data-text="ctName">Search</b></div>
+          <div class="row" style="padding:10px 0;border-bottom:1px solid #eceff1"><span class="muted" style="width:220px">Campaign name</span><b data-text="campName"></b></div>
+          <div class="row" style="padding:10px 0;border-bottom:1px solid #eceff1"><span class="muted" style="width:220px">Bidding</span><b>Maximise conversions</b></div>
+          <div class="row" style="padding:10px 0;border-bottom:1px solid #eceff1"><span class="muted" style="width:220px">Locations</span><b>India</b></div>
+          <div class="row" style="padding:10px 0"><span class="muted" style="width:220px">Budget</span><b>₹1,000/day</b></div>
+          <div class="info" style="background:#e6f4ea;color:#137333">✓ Your campaign is ready to publish. No issues found.</div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="wz-right" id="wz-right">
+      <div data-show="ws=kw" id="pv-search"><b style="font-size:15px">Preview</b><div class="muted small" style="margin:4px 0 12px">Mobile · Google Search</div>
+        <div class="sad"><div class="spn">Sponsored</div><div class="url"><span class="fav">B</span><div><b style="font-weight:400">Bloom Kurtis</b><div class="muted small">bloomkurtis.in/<span data-text="p1">kurtis</span>/<span data-text="p2">festive</span></div></div></div>
+          <div class="hl"><span data-text="h1">Headline 1</span> | <span data-text="h2">Headline 2</span> | <span data-text="h3">Headline 3</span></div>
+          <div class="ds"><span data-text="d1">Description 1.</span> <span data-text="d2"></span></div>
+          <div class="sl" id="pv-sl"></div></div>
+        <div class="gcard" style="margin-top:16px" id="ad-strength"><b>Ad strength</b><div class="strength" style="margin-top:10px"><div class="donut" id="str-donut" style="--p:10;--c:#ea4335"></div><div><b id="str-label" style="font-size:18px;color:#ea4335">Incomplete</b><div class="muted small" id="str-tip">Add headlines and descriptions</div></div></div>
+          <div class="muted small" style="margin-top:10px;line-height:1.6">✓ Add more headlines (aim for 10–15)<br>✓ Include popular keywords<br>✓ Make headlines unique</div></div></div>
+      <div data-show="ws=assets" id="pv-pmax"><b style="font-size:15px">Preview</b><div class="muted small" style="margin:4px 0 12px">Your ads can show on all Google channels</div>
+        <div class="yt" style="margin-bottom:12px"><div data-show="pmimg" data-art="a" data-h="150" data-s=".6"></div><div style="padding:8px 12px;font-size:12px">YouTube · <span id="pv-pm-h">Headline</span></div></div>
+        <div class="sad" style="margin-bottom:12px"><div class="spn">Sponsored · Search</div><div class="hl" style="font-size:16px">Festive Kurtis – Flat 40% Off</div></div>
+        <div class="gcard"><div class="muted small">Gmail · Discover · Maps · Display</div></div>
+        <div class="gcard"><b>Ad strength</b><div class="strength" style="margin-top:8px"><div class="donut" id="pm-donut" style="--p:15;--c:#ea4335"></div><b id="pm-str" style="color:#ea4335">Poor</b></div></div></div>
+      <div data-show="ws=ads&!ct=video" id="pv-display"><b style="font-size:15px">Preview</b><div class="gcard" style="padding:0;overflow:hidden;margin-top:12px"><div data-show="rdaimg" data-art="b" data-h="190" data-s=".7"></div><div style="padding:12px"><b data-text="rdah">Headline</b><div class="muted small" data-text="rdad">Description</div><span class="gbtn p" style="margin-top:10px;padding:6px 14px">Shop now</span></div></div></div>
+      <div data-show="ws=ads&ct=video" id="pv-video"><b style="font-size:15px">Preview · YouTube</b><div class="yt" style="margin-top:12px;position:relative"><div data-art="a" data-h="190" data-s=".7"></div>
+        <div style="position:absolute;right:0;bottom:46px;background:rgba(0,0,0,.75);padding:8px 14px;font-size:13px">Skip ad ▷|</div>
+        <div style="padding:10px 12px;display:flex;align-items:center;gap:8px"><div style="flex:1"><b style="font-size:13px" data-text="ythl">Headline</b><div style="font-size:11px;color:#aaa">Sponsored · bloomkurtis.in</div></div><span style="background:#3ea6ff;color:#000;border-radius:16px;padding:6px 12px;font-weight:700;font-size:12px" data-text="ytcta">Shop now</span></div></div></div>
+      <div data-show="!ws=kw&!ws=assets&!ws=ads" class="gcard"><b>Campaign summary</b><div class="muted small" style="margin-top:10px;line-height:1.8">Type: <span data-text="ctName"></span><br>Objective: <span data-text="goName"></span><br>Name: <span data-text="campName"></span></div></div>
+    </div>
+    <div class="wz-foot"><span class="gbtn t">Cancel</span><span class="gbtn" id="wz-back" onclick="wzMove(-1)">Back</span><span class="gbtn p" id="wz-next" data-show="!ws=review" onclick="wzMove(1)">Next</span><span class="gbtn p" id="g-publish" data-show="ws=review" onclick="show('m-gpub')">Publish campaign</span></div>
+  </div>
+  <div class="overlay hide" id="m-gpub"><div class="modal" style="width:520px;text-align:center"><div class="mbd" style="padding:36px"><div style="font-size:50px">🎉</div><div style="font-size:22px;margin:10px 0">Your campaign is published</div><p class="muted">Ads are reviewed before they run, usually within one business day.</p></div>
+    <div class="mft" style="justify-content:center"><span class="gbtn p" id="gpub-ok" onclick="afterPublish()">Go to campaign</span></div></div></div>
+</div>
+
+<script>
+document.querySelectorAll('.top-slot').forEach(s => s.replaceWith(document.getElementById('top-t').content.cloneNode(true)));
+document.querySelectorAll('.nav-slot').forEach(s => { const n = document.getElementById('nav-t').content.cloneNode(true); const o = n.querySelector(`[data-n="${s.dataset.on}"]`); if (o) o.classList.add('on'); s.replaceWith(n); });
+document.querySelectorAll('#nav-create').forEach(e => e.onclick = () => newCampaign());
+document.querySelectorAll('#nav-goals').forEach(e => e.onclick = () => go('gconv'));
+document.querySelectorAll('#nav-camps').forEach(e => e.onclick = () => { go('gm'); gp('camps'); });
+S.gs = 1; S.cv = 0; S.wz = 1;
+const CTN = { search: 'Search', pmax: 'Performance Max', dg: 'Demand Gen', display: 'Display', shopping: 'Shopping', video: 'Video', app: 'App' };
+const GON = { sales: 'Sales', leads: 'Leads', traffic: 'Website traffic', app: 'App promotion', aware: 'Awareness and consideration', local: 'Local store visits', none: 'No objective' };
+const STEPS = {
+  search: [['bidding', 'Bidding'], ['settings', 'Campaign settings'], ['kw', 'Keywords and ads'], ['budget', 'Budget'], ['review', 'Review']],
+  pmax: [['bidding', 'Bidding'], ['settings', 'Campaign settings'], ['assets', 'Asset group'], ['budget', 'Budget'], ['review', 'Review']],
+  display: [['bidding', 'Bidding'], ['settings', 'Campaign settings'], ['target', 'Targeting'], ['ads', 'Ads'], ['budget', 'Budget'], ['review', 'Review']],
+  dg: [['bidding', 'Bidding'], ['settings', 'Campaign settings'], ['target', 'Targeting'], ['ads', 'Ads'], ['budget', 'Budget'], ['review', 'Review']],
+  video: [['bidding', 'Bidding'], ['settings', 'Campaign settings'], ['target', 'Targeting'], ['ads', 'Video ad'], ['budget', 'Budget'], ['review', 'Review']],
+  shopping: [['bidding', 'Bidding'], ['settings', 'Campaign settings'], ['products', 'Products'], ['budget', 'Budget'], ['review', 'Review']],
+  app: [['appset', 'App settings'], ['settings', 'Locations & languages'], ['budget', 'Budget'], ['review', 'Review']],
+};
+hooks.push(() => { S.ctName = CTN[S.ct] || ''; S.goName = GON[S.go] || ''; });
+function newCampaign() { go('gwiz'); S.wz = 1; refresh(); }
+function wzStart() { S.wz = 2; S.wsi = 0; wzRender(); }
+function wzRender() {
+  const st = STEPS[S.ct || 'search'];
+  S.ws = st[S.wsi][0];
+  $('#wz-steps').innerHTML = st.map((s, i) => `<div class="ws ${i === S.wsi ? 'on' : i < S.wsi ? 'done' : ''}" id="wst-${s[0]}"><i>${i < S.wsi ? '✓' : i + 1}</i>${s[1]}</div>`).join('');
+  $('#wz-main').scrollTop = 0;
+  refresh();
+}
+function wzMove(d) { const st = STEPS[S.ct || 'search']; S.wsi = Math.max(0, Math.min(st.length - 1, S.wsi + d)); wzRender(); }
+function wzJump(name) { const st = STEPS[S.ct || 'search']; S.wsi = st.findIndex(s => s[0] === name); wzRender(); }
+// headline counting & ad strength
+function adStrength() {
+  const n = $$('#hl-box input').filter(i => i.value.trim()).length;
+  const d = ['#d1', '#d2'].filter(s => $(s).value.trim()).length;
+  $('#h-count').textContent = `${n}/15`;
+  let p = 10, lab = 'Incomplete', c = '#ea4335', tip = 'Add headlines and descriptions';
+  if (n >= 3 && d >= 2) { p = 35; lab = 'Poor'; tip = 'Add more headlines'; }
+  if (n >= 6 && d >= 2) { p = 60; lab = 'Average'; c = '#f9ab00'; tip = 'Add more unique headlines'; }
+  if (n >= 9 && d >= 2) { p = 80; lab = 'Good'; c = '#1a73e8'; tip = 'Add sitelinks to improve'; }
+  if (n >= 11 && d >= 2 && S.sl) { p = 100; lab = 'Excellent'; c = '#34a853'; tip = 'Great job!'; }
+  const dn = $('#str-donut'); dn.style.setProperty('--p', p); dn.style.setProperty('--c', c);
+  $('#str-label').textContent = lab; $('#str-label').style.color = c; $('#str-tip').textContent = tip;
+}
+document.addEventListener('input', e => { if (e.target.closest('#ad-card')) adStrength(); if (e.target.id === 'pm-h1') { $('#pv-pm-h').textContent = e.target.value; pmStrength(); } if (e.target.closest('#pm-text')) pmStrength(); });
+function moreHeadlines() {
+  const box = $('#hl-box'); const k = box.children.length;
+  for (let i = 1; i <= 6; i++) { const el = document.createElement('input'); el.className = 'ginp hl'; el.id = 'h' + (k + i); el.placeholder = 'Headline'; el.style.marginBottom = '6px'; box.appendChild(el); }
+}
+function fillHeadlines(list) { list.forEach((t, i) => { const el = $('#h' + (i + 1)); if (el) { el.value = t; } }); S.h1 = list[0]; S.h2 = list[1]; S.h3 = list[2]; refresh(); adStrength(); }
+function addSitelinks() { S.sl = true; $('#sl-list').innerHTML = '<span class="chip">Festive Sale</span><span class="chip">Cotton Kurtis</span><span class="chip">Kurta Sets</span><span class="chip">Bulk Orders</span>'; $('#pv-sl').innerHTML = '<span>Festive Sale</span><span>Cotton Kurtis</span><span>Kurta Sets</span><span>Bulk Orders</span>'; adStrength(); }
+function addCallouts() { $('#co-list').innerHTML = '<span class="chip">Free Shipping</span><span class="chip">COD Available</span><span class="chip">Easy 7-Day Returns</span>'; }
+function pmImages() { S.pmimg = true; $('#pm-imgs').innerHTML = ['a', 'b', 'c', 'd', 'e'].map(k => `<div class="a">${artHTML(k, 80, .3)}</div>`).join('') + '<span class="gbtn">+ Images</span>'; $('#pm-imgc').textContent = '5/20'; pmStrength(); refresh(); }
+function pmStrength() {
+  let s = 0; if (S.pmimg) s++; ['#pm-h1', '#pm-h2', '#pm-h3', '#pm-lh', '#pm-d1', '#pm-d2', '#pm-bn'].forEach(q => { if ($(q).value) s++; });
+  const lab = s >= 7 ? ['Good', '#1a73e8', 80] : s >= 4 ? ['Average', '#f9ab00', 55] : ['Poor', '#ea4335', 20];
+  $('#pm-str').textContent = lab[0]; $('#pm-str').style.color = lab[1]; const d = $('#pm-donut'); d.style.setProperty('--p', lab[2]); d.style.setProperty('--c', lab[1]);
+}
+function rdaImages() { S.rdaimg = true; $('#rda-imgs').innerHTML = ['b', 'a', 'c'].map(k => `<div class="a">${artHTML(k, 80, .3)}</div>`).join('') + '<span class="gbtn">+ Images</span>'; refresh(); }
+function afterPublish() { show('m-gpub', false); NEWC = { name: S.campName, type: S.ctName }; go('gm'); gp('camps'); }
+// ---------- management ----------
+let NEWC = null;
+const GC = [
+  ['Search – Kurtis – Generic', '₹1,000.00/day', 'Eligible', 'Search', '74.2%', '18,420', '1,105', '6.00%', '₹12.40', '₹13,702', '41.00', '₹334.20', '3.61'],
+  ['Search – Brand (Bloom Kurtis)', '₹200.00/day', 'Eligible', 'Search', '91.0%', '2,310', '640', '27.71%', '₹3.10', '₹1,984', '38.00', '₹52.21', '22.90'],
+  ['PMax – All products', '₹1,500.00/day', 'Eligible (Learning)', 'Performance Max', '82.5%', '2,41,800', '3,020', '1.25%', '₹9.80', '₹29,596', '96.00', '₹308.29', '4.10'],
+  ['YouTube – Festive video', '₹500.00/day', 'Paused', 'Video', '68.0%', '88,000', '410', '0.47%', '₹26.00', '₹10,660', '9.00', '₹1,184.44', '0.92'],
+];
+const DEV = [['Mobile phones', '14,210', '890', '6.26%', '₹11.80', '₹10,502', '29.00', '₹362.14'], ['Computers', '3,610', '190', '5.26%', '₹14.90', '₹2,831', '11.00', '₹257.36'], ['Tablets', '600', '25', '4.17%', '₹14.76', '₹369', '1.00', '₹369.00']];
+function gp(p) {
+  S.gpg = p;
+  $$('#s-gm .gsub .it').forEach(e => e.classList.toggle('on', e.id === 'gs-' + p));
+  if (p === 'camps') renderGC();
+  if (p === 'st') renderST();
+  if (p === 'neg') renderNeg();
+  refresh();
+}
+function renderGC() {
+  const rows = S.empty ? [] : GC.slice();
+  if (NEWC) rows.unshift([NEWC.name, '₹1,000.00/day', 'Eligible (Under review)', NEWC.type, '—', '0', '0', '—', '—', '₹0', '0.00', '—', '—']);
+  const seg = S.seg_dd === 'Device';
+  let h = `<tr><th></th><th>Campaign</th><th>Budget</th><th>Status</th><th>Optimisation score</th><th>Campaign type</th><th class="n">Impr.</th><th class="n">Clicks</th><th class="n">CTR</th><th class="n">Avg. CPC</th><th class="n">Cost</th><th class="n">Conversions</th><th class="n">Cost / conv.</th><th class="n">Conv. value / cost</th></tr>`;
+  rows.forEach((r, i) => {
+    const dot = r[2].startsWith('Paused') ? 'grey' : r[2].includes('review') || r[2].includes('Learning') ? 'y' : '';
+    h += `<tr id="gc-${i}"><td><span class="dot ${dot}"></span></td><td><a>${r[0]}</a></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[4]}</td><td>${r[3]}</td>` + r.slice(5).map(v => `<td class="n">${v}</td>`).join('') + '</tr>';
+    if (seg && i === 0 && !NEWC) DEV.forEach(d => { h += `<tr><td></td><td class="muted" style="padding-left:30px">${d[0]}</td><td></td><td></td><td></td><td></td><td class="n">${d[1]}</td><td class="n">${d[2]}</td><td class="n">${d[3]}</td><td class="n">${d[4]}</td><td class="n">${d[5]}</td><td class="n">${d[6]}</td><td class="n">${d[7]}</td><td></td></tr>`; });
+  });
+  if (!rows.length) h += '<tr><td colspan="14" class="muted" style="text-align:center;padding:60px">No campaigns yet. Click + to create one.</td></tr>';
+  $('#gc-table').innerHTML = h;
+}
+hooks.push(() => { if (S.gpg === 'camps' && S.screen === 'gm' && hooks.segK !== S.seg_dd) { hooks.segK = S.seg_dd; renderGC(); } });
+const ST = [
+  ['kurtis for women online', 'Phrase match (close variant)', 'Added', '96', '₹1,075', '6.00'],
+  ['cotton kurti set with dupatta', 'Broad match', 'None', '58', '₹590', '3.00'],
+  ['kurti stitching near me', 'Broad match', 'None', '41', '₹414', '0.00'],
+  ['free kurti design images', 'Broad match', 'None', '37', '₹373', '0.00'],
+  ['kurti jobs in bangalore', 'Broad match', 'None', '22', '₹222', '0.00'],
+  ['bloom kurtis', 'Phrase match', 'None', '30', '₹93', '5.00'],
+  ['kurti wholesale market delhi', 'Broad match', 'None', '18', '₹183', '0.00'],
+];
+let STSEL = new Set(), NEGS = [];
+function renderST() {
+  let h = '<tr><th style="width:40px"></th><th>Search term</th><th>Match type</th><th>Added / Excluded</th><th class="n">Clicks</th><th class="n">Cost</th><th class="n">Conversions</th></tr>';
+  ST.forEach((r, i) => { h += `<tr id="st-${i}" class="${STSEL.has(i) ? 'sel' : ''}"><td><span class="cb ${STSEL.has(i) ? 'on' : ''}" id="stc-${i}" onclick="stTog(${i})"></span></td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[5]}</td></tr>`; });
+  $('#st-table').innerHTML = h; S.stSel = STSEL.size > 0; $('#st-count').textContent = `${STSEL.size} selected`;
+}
+function stTog(i) { STSEL.has(i) ? STSEL.delete(i) : STSEL.add(i); renderST(); refresh(); }
+function saveNeg() {
+  const words = $('#neg-box').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const lvl = S.negl === 'list' ? 'Negative keyword list' : 'Campaign';
+  words.forEach(w => NEGS.push([w, 'Broad match', lvl, S.negl === 'list' ? '"Never show" (all campaigns)' : 'Search – Kurtis – Generic']));
+  STSEL.forEach(i => ST[i][2] = 'Excluded'); STSEL.clear();
+  show('m-neg', false); renderST(); refresh();
+}
+function renderNeg() { $('#neg-table').innerHTML = '<tr><th>Negative keyword</th><th>Match type</th><th>Level</th><th>Added to</th></tr>' + NEGS.map(n => `<tr><td><b>${n[0]}</b></td><td>${n[1]}</td><td>${n[2]}</td><td>${n[3]}</td></tr>`).join(''); }
+function applyRec(btn, v) { btn.textContent = 'Applied ✓'; btn.closest('.rec').style.opacity = .5; const nv = (parseFloat($('#opt-val').textContent) + v).toFixed(1); $('#opt-val').textContent = nv + '%'; $('#opt-bar').style.width = nv + '%'; }
+window.addEventListener('DOMContentLoaded', () => { renderGC(); });
+</script>
+</body></html>
