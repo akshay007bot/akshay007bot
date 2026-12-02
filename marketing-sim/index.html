@@ -1,0 +1,434 @@
+<title>Marketing Sim Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a learning game that feels like a real ad-platform console
+   IDEA the campaign manager of a small D2C coffee brand: plan a week, launch, read the report
+   PICTURE weekly spend-vs-revenue chart across the 8-week season plus the live funnel
+   COLOUR white ground, cobalt #1240e0 strip and marks, black ink, pale #eef2ff zones, green/red for profit/loss
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT cobalt strip with KPIs and tabs; laptop: controls left, results right; phone: results, then controls, sticky launch bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf6);--mut:light-dark(#545b6e,#9aa3bb);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d6dcef,#243056);--co:light-dark(#1240e0,#5a7cff);--co2:light-dark(#9fb3f7,#2f4596);--strip:#1240e0;--good:light-dark(#0a8a52,#3ecf8e);--bad:light-dark(#d1263b,#ff6b7d);--warn:light-dark(#b25e00,#ffb347);--card:light-dark(#fff,#0f1528)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:22px;margin:0 0 10px;line-height:1.15}
+h3{font-size:17px;margin:0 0 6px}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--strip);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:0}
+.top p{margin:6px 0 0;color:#dbe3ff;max-width:60ch}
+.hd{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5em,1fr));gap:2px;flex:1 1 560px;max-width:680px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kpi{background:rgba(255,255,255,.1);padding:8px 12px}
+.kpi b{display:block;font:600 22px/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:#cfd9ff}
+nav{display:flex;gap:4px;margin-top:20px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:#dbe3ff;font:600 15px Inter,sans-serif;padding:12px 16px;cursor:pointer;border-radius:8px 8px 0 0;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav button:hover{color:#fff}
+.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"ctl res"}.ctl{grid-area:ctl}.res{grid-area:res}}
+.panel{background:var(--zone);border-radius:12px;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+.card h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3 small{font:500 14px Inter,sans-serif;color:var(--co);white-space:nowrap}
+.hint{font-size:13px;color:var(--mut);margin:2px 0 8px}
+input[type=range]{width:100%;accent-color:var(--co);height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.seg button{font:500 14px Inter,sans-serif;padding:8px 12px;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.seg button:focus-visible,nav button:focus-visible,.btn:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px}
+.news{border-left:4px solid var(--warn);background:var(--card);padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:4px}
+.news b{display:block}
+.launch{position:sticky;bottom:0;background:var(--zone);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:12px;z-index:3}
+.btn{font:600 16px Inter,sans-serif;background:var(--co);color:#fff;border:0;border-radius:10px;padding:12px 20px;min-height:48px;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--co);border:1px solid var(--line)}
+.tot{font-size:14px;color:var(--mut)}.tot b{color:var(--ink);font-size:16px}
+.fig{position:relative;height:300px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.funnel{display:grid;gap:6px;margin-top:8px}
+.frow{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.fbar{height:26px;background:var(--co);border-radius:4px;transition:width .5s}
+.frow em{font-style:normal;color:var(--mut);white-space:nowrap;font-size:13px}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td{font-variant-numeric:tabular-nums}
+.g{color:var(--good)}.r{color:var(--bad)}
+.coach{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.coach li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--co);border-radius:0 8px 8px 0;padding:10px 12px;font-size:15px}
+.coach li.bad{border-left-color:var(--bad)}.coach li.good{border-left-color:var(--good)}.coach li.warn{border-left-color:var(--warn)}
+.coach a{color:var(--co);font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline}
+.learn{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.learn{grid-template-columns:260px minmax(0,1fr)}}
+.mods{display:flex;flex-direction:column;gap:4px}
+@media(max-width:859px){.mods{flex-direction:row;overflow-x:auto;padding-bottom:6px}.mods button{white-space:nowrap}}
+.mods button{text-align:left;font:500 15px Inter,sans-serif;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.mods button[aria-current=true]{background:var(--zone);color:var(--co);font-weight:600}
+.mod{max-width:780px}
+.mod ul{padding-left:20px}.mod li{margin:4px 0}
+.formula{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:8px;margin:12px 0}
+.formula div{background:var(--zone);border-radius:8px;padding:10px 12px;font-size:14px}
+.formula b{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px}
+.try{background:var(--zone);border-left:4px solid var(--co);padding:10px 14px;border-radius:0 8px 8px 0}
+.quiz{max-width:760px}
+.opt{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;padding:12px 14px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;min-height:48px}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.prog{height:6px;background:var(--zone);border-radius:3px;margin:10px 0 16px}.prog div{height:100%;background:var(--co);border-radius:3px}
+.final{background:var(--strip);color:#fff;border-radius:12px;padding:18px;margin-top:12px}
+.final .gr{font:700 64px/1 "Space Grotesk",sans-serif}
+.note{font-size:13px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mut)}.stack td:first-child{font-weight:600}}
+@media(prefers-reduced-motion:reduce){.fbar{transition:none}}
+</style>
+
+<header class="band top"><div class="wrap">
+  <div class="hd">
+    <div><h1>Marketing Sim Lab</h1><p>Run 8 weeks of marketing for Brewly, a D2C coffee brand. Plan, launch, read the numbers, get coached.</p></div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <nav role="tablist">
+    <button role="tab" id="t-sim" aria-selected="true" data-tab="sim">Simulator</button>
+    <button role="tab" id="t-learn" aria-selected="false" data-tab="learn">Learn</button>
+    <button role="tab" id="t-quiz" aria-selected="false" data-tab="quiz">Quiz</button>
+  </nav>
+</div></header>
+
+<main>
+<section class="band" id="sim"><div class="wrap grid">
+  <div class="res">
+    <div class="panel">
+      <div class="hd" style="align-items:baseline"><h2 id="chartTitle">Weekly spend vs revenue</h2>
+        <div class="legend"><span><i style="background:var(--co2)"></i>Spend</span><span><i style="background:var(--co)"></i>Revenue</span><span><i style="background:var(--good)"></i>Profit</span><span><i style="background:var(--warn);border-radius:50%"></i>Market event</span></div></div>
+      <div class="fig" id="chart"></div>
+    </div>
+    <div id="finalBox"></div>
+    <div class="two" style="margin-top:16px">
+      <div><h3 id="fTitle">Last week's funnel</h3><div class="funnel" id="funnel"></div></div>
+      <div><h3>Where revenue came from</h3><div class="funnel" id="mix"></div></div>
+    </div>
+    <h2 style="margin-top:24px">Coach's notes</h2>
+    <ul class="coach" id="coach"></ul>
+    <h2 style="margin-top:24px" id="repTitle">Channel report</h2>
+    <div class="scroll"><table class="stack" id="report"></table></div>
+    <p class="note">Brewly sells a ₹1,200 coffee bundle; product cost is ₹540, so every order leaves ₹660 before marketing. All brands, numbers and events are simulated; benchmark ranges are rough industry figures.</p>
+  </div>
+
+  <div class="ctl">
+    <div id="news"></div>
+    <div class="panel">
+      <h2 id="planTitle">Plan week 3</h2>
+      <div id="controls"></div>
+      <div class="launch">
+        <button class="btn" id="run">Launch week</button>
+        <span class="tot" id="tot"></span>
+        <button class="btn ghost" id="reset" style="margin-left:auto">New game</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="learn" hidden><div class="wrap learn">
+  <div class="mods" id="mods"></div>
+  <article class="mod" id="mod"></article>
+</div></section>
+
+<section class="band" id="quiz" hidden><div class="wrap quiz" id="quizBox"></div></section>
+</main>
+
+<script>
+{
+const AOV=1200,COGS=540,BASECVR=.03,START_CASH=1000000,WEEKS=8;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const kfmt=n=>n>=1e5?'₹'+(n/1e5).toFixed(2)+'L':n>=1e3?'₹'+(n/1e3).toFixed(1)+'k':'₹'+Math.round(n);
+const num=n=>Math.round(n).toLocaleString('en-IN');
+const pct=(n,d=1)=>(n*100).toFixed(d)+'%';
+const sat=(s,k)=>k*(1-Math.exp(-s/k));
+const rng=seed=>{let s=seed%2147483647||7;return()=>{s=s*16807%2147483647;return 0.92+((s-1)/2147483646)*0.16}};
+
+const EVENTS={
+ 3:{t:'A competitor starts bidding on your keywords',d:'Search CPCs are up 35% this week. Exact-match and strong landing pages hold up best.',cpc:1.35},
+ 5:{t:'Phone privacy update hits Meta tracking',d:'Meta CPMs rise 20% and retargeting audiences shrink by 40%.',cpm:1.2,rt:.6},
+ 7:{t:'Diwali gifting week',d:'Buyers are in a gifting mood: conversion +40%. Auctions are crowded too: CPM and CPC +30%.',cvr:1.4,cpm:1.3,cpc:1.3},
+ 8:{t:'Post-festival slump',d:'Demand dips 15% after the festival. Owned channels (email, SEO) hold up better than paid.',cvr:.85}
+};
+const MATCH={broad:{cpc:.8,ctr:.02,cv:.55,l:'Broad'},phrase:{cpc:1,ctr:.045,cv:.9,l:'Phrase'},exact:{cpc:1.4,ctr:.075,cv:1.25,l:'Exact'}};
+const AUD={broad:{ctr:.008,cv:.6,k:150000,l:'Broad'},interest:{ctr:.011,cv:.8,k:90000,l:'Interests'},lookalike:{ctr:.013,cv:1,k:70000,l:'Lookalike'}};
+const CRE={static:{m:1,l:'Static image'},carousel:{m:1.2,l:'Carousel'},ugc:{m:1.55,l:'UGC video'}};
+const TIER={nano:{r:15,e:.06,k:25000,l:'Nano (1–10k)'},micro:{r:18,e:.035,k:60000,l:'Micro (10–100k)'},macro:{r:12,e:.018,k:200000,l:'Macro (1M+)'}};
+const OFFER={none:{cv:1,aov:1,ship:0,l:'Full price'},ten:{cv:1.25,aov:.9,ship:0,l:'10% off'},ship:{cv:1.15,aov:1,ship:80,l:'Free shipping'}};
+
+const defPlan=()=>({search:30000,match:'phrase',meta:30000,aud:'interest',cre:'static',refresh:false,rt:10000,infl:0,tier:'micro',seo:15000,posts:5,sends:1,seg:'all',cro:0,offer:'none'});
+const newState=()=>({week:1,cash:START_CASH,A:10,pendA:{},F:2000,L:3000,C:400,lp:1,aw:5,age:0,visitors:6000,hist:[]});
+
+function simulate(S,P){
+  const w=S.week,ev=EVENTS[w]||{},R=rng(w*7919+13),o=OFFER[P.offer];
+  const aov=AOV*o.aov,cvr=BASECVR*S.lp*o.cv*(ev.cvr||1),awb=1+S.aw/250,ch=[];
+  const add=(id,name,spend,impr,clicks,orders,lag)=>ch.push({id,name,spend,impr,clicks,orders,rev:orders*aov,lag});
+  // Google Search
+  {const m=MATCH[P.match],cpc=12*m.cpc*(ev.cpc||1),eff=sat(P.search,70000),cl=eff/cpc*R();add('search','Google Search',P.search,cl/m.ctr,cl,cl*cvr*m.cv*awb)}
+  // Meta prospecting
+  const age=P.refresh?0:S.age,prod=P.refresh?15000:0;
+  {const a=AUD[P.aud],cpm=160*(ev.cpm||1),eff=sat(P.meta,a.k),im=eff/cpm*1000,cl=im*a.ctr*CRE[P.cre].m*Math.pow(.82,age)*R();add('meta','Meta prospecting',P.meta+prod,im,cl,cl*cvr*a.cv*.85)}
+  // Meta retargeting
+  const pool=Math.max(2000,S.visitors*3)*(ev.rt||1);
+  {const cpm=160*(ev.cpm||1),eff=sat(P.rt,pool),im=eff/cpm*1000,cl=im*.02*R();add('rt','Meta retargeting',P.rt,im,cl,cl*cvr*2.2*.85)}
+  // Influencers
+  const t=TIER[P.tier],reach=sat(P.infl,t.k)*t.r;
+  {const cl=reach*t.e*.12*R();add('infl','Influencers',P.infl,reach,cl,cl*cvr)}
+  // SEO (lagged)
+  {const ses=(400+Math.pow(S.A,1.5)*12)*R();add('seo','SEO / organic',P.seo,ses*12,ses,ses*cvr*.9*awb,true)}
+  // Organic social
+  const q=P.posts<=7?1:Math.max(.4,1-(P.posts-7)*.08),sreach=S.F*.1*Math.min(P.posts,10)*q;
+  {const cl=sreach*.012*R();add('social','Organic social',P.posts*1500,sreach,cl,cl*cvr*.7)}
+  // Email
+  const spam=P.seg==='all'&&P.sends>=4?.75:1,aud=P.seg==='all'?S.L:S.L*.35,open=(P.seg==='all'?.2:.42)*spam;
+  {const cl=aud*open*.1*P.sends*R(),rep=S.C*.015*Math.min(P.sends,3)*(P.seg==='all'?1:1.2);add('email','Email',aud*P.sends*.3,aud*P.sends,cl,cl*.12+rep)}
+  // Direct / brand
+  {const ses=S.aw*40*R();add('direct','Direct & brand search',0,0,ses,ses*cvr*1.3,true)}
+  if(P.cro>0)ch.push({id:'cro',name:'CRO testing',spend:P.cro,impr:0,clicks:0,orders:0,rev:0,lag:true});
+
+  const T=ch.reduce((a,c)=>({spend:a.spend+c.spend,impr:a.impr+c.impr,clicks:a.clicks+c.clicks,orders:a.orders+c.orders,rev:a.rev+c.rev}),{spend:0,impr:0,clicks:0,orders:0,rev:0});
+  T.cogs=T.orders*COGS;T.ship=T.orders*o.ship;T.gross=T.rev-T.cogs-T.ship;T.profit=T.gross-T.spend;T.roas=T.spend?T.rev/T.spend:0;
+  const perOrder=aov-COGS-o.ship;T.be=aov/perOrder;T.cvr=cvr;
+  // update state
+  const N=JSON.parse(JSON.stringify(S));
+  N.cash=S.cash+T.profit;
+  N.pendA[w+2]=(N.pendA[w+2]||0)+12*(1-Math.exp(-P.seo/40000));
+  const g=N.pendA[w+1]||0;N.A=Math.min(100,S.A+g*(1-S.A/100));
+  N.F=S.F+P.posts*30*q+reach*.002;
+  N.L=Math.max(0,S.L*(1-(P.seg==='all'?.002:.001)*P.sends*P.sends))+T.clicks*.03;
+  N.C=S.C+T.orders;
+  N.lp=Math.min(1.7,S.lp+.25*(1-Math.exp(-P.cro/30000))*(1.7-S.lp)/.7);
+  N.aw=Math.min(100,S.aw*.92+ch[1].impr/150000+reach/60000+sreach/20000);
+  N.age=age+1;N.visitors=T.clicks;N.week=w+1;
+  N.hist.push({w,P:{...P},ch,T,ev:ev.t||'',lpBefore:S.lp,lpAfter:N.lp,A:S.A,age,pool});
+  return N;
+}
+
+function coach(h){
+  const out=[],{P,ch,T}=h,c=id=>ch.find(x=>x.id===id);
+  const tip=(tone,text,mod)=>out.push({tone,text,mod});
+  T.profit>=0?tip('good',`Profitable week: ${inr(T.profit)} after product cost and ads. Blended ROAS ${T.roas.toFixed(2)}× vs your break-even of ${T.be.toFixed(2)}×.`,0)
+   :tip('bad',`Lost ${inr(-T.profit)} this week. Blended ROAS ${T.roas.toFixed(2)}× is below break-even ${T.be.toFixed(2)}× (price ÷ profit per order before ads).`,0);
+  if(h.ev)tip('warn',`Market news: ${h.ev}. Check which channels it hurt and shift budget.`,9);
+  const s=c('search');if(P.search>0){const ctr=s.clicks/s.impr;
+    if(P.match==='broad')tip('warn',`Search CTR is ${pct(ctr)} on broad match: you're paying for loose searches like "coffee machine repair". Try phrase or exact match.`,2);
+    if(P.search>0&&sat(P.search,70000)/P.search<.65)tip('warn',`Search is saturating: only ${pct(sat(P.search,70000)/P.search,0)} of your last rupees bought full-value clicks. The next ₹10k buys less than the first ₹10k did.`,0);}
+  const m=c('meta');if(P.meta>0){const ctr=m.clicks/m.impr;
+    if(h.age>=3)tip('bad',`Creative fatigue: your Meta ad is ${h.age} weeks old and CTR has dropped to ${pct(ctr,2)}. Tick "refresh creative" (₹15k).`,3);
+    else if(ctr<.009)tip('warn',`Meta CTR ${pct(ctr,2)} is below the usual 0.9–1.5%. UGC-style video usually beats static images on the feed.`,3);
+    const r=m.rev/m.spend;if(r<T.be)tip('warn',`Meta prospecting ROAS ${r.toFixed(2)}× looks weak, but it fills your retargeting pool and builds awareness. Judge it on blended results, not only last-click.`,8);}
+  const rt=c('rt');if(P.rt>0){const r=rt.rev/rt.spend;
+    if(r>4)tip('warn',`Retargeting shows ${r.toFixed(1)}× ROAS. Many of these people would have bought anyway, so its true (incremental) value is lower. It can't grow bigger than the traffic you bring in.`,8);
+    if(P.rt>h.pool*.9)tip('warn','Your retargeting budget is larger than your audience pool. Frequency is climbing and extra spend is wasted.',3);}
+  if(P.infl>0){const i=c('infl');tip(i.rev/i.spend>=T.be?'good':'warn',`Influencers: ${num(i.impr)} reach, ${num(i.orders)} tracked orders. They also lift awareness, which shows up later in direct and brand search.`,6)}
+  if(P.seo>0&&h.w<=4)tip('','SEO spend pays back with a lag of 2+ weeks. Your organic traffic will keep compounding after you stop paying for it.',1);
+  if(P.seo===0&&h.w>=2)tip('warn','No SEO investment this week. Paid traffic stops the day you stop paying; organic is the asset that keeps working.',1);
+  if(P.sends>=4&&P.seg==='all')tip('bad','4+ emails to the whole list: opens drop (spam filters) and unsubscribes jump. Send fewer, or only to engaged subscribers.',5);
+  if(P.sends===0)tip('warn','No emails sent. Email to existing customers is your cheapest source of repeat orders.',5);
+  if(h.lpAfter>h.lpBefore+.01)tip('good',`CRO tests lifted your landing-page conversion by ${pct(h.lpAfter/h.lpBefore-1,0)}. That lift multiplies every channel from next week.`,7);
+  if(P.offer==='ten')tip('warn',`10% off raises conversion but cuts profit per order from ₹660 to ₹540, so your break-even ROAS rises to ${T.be.toFixed(2)}×.`,0);
+  if(P.posts>10)tip('warn',`${P.posts} posts a week is diluting quality; reach per post falls. 4–7 strong posts beats 14 rushed ones.`,4);
+  const rank={bad:0,warn:1,'':2,good:3};
+  return out.sort((a,b)=>rank[a.tone]-rank[b.tone]).slice(0,6);
+}
+
+let S,P,tab='sim',mod=0,qi=0,qs=0,qa=null;
+try{const d=JSON.parse(localStorage.getItem('msl')||'null');if(d&&d.S&&d.P){S=d.S;P=d.P}}catch(e){}
+if(!S){S=newState();P=defPlan();S=simulate(S,P);const p2={...P,aud:'interest',cre:'carousel'};S=simulate(S,p2);P={...p2}}
+const save=()=>{try{localStorage.setItem('msl',JSON.stringify({S,P}))}catch(e){}};
+
+const CH=[
+ {k:'search',n:'Google Search ads',h:'Captures people already searching "buy instant coffee online".',max:150000,opts:[['match',MATCH,'Keyword match type']]},
+ {k:'meta',n:'Meta prospecting',h:'Instagram & Facebook ads to people who have never heard of you.',max:150000,opts:[['aud',AUD,'Audience'],['cre',CRE,'Creative']],refresh:true},
+ {k:'rt',n:'Meta retargeting',h:'Ads to people who visited the site but did not buy.',max:60000},
+ {k:'infl',n:'Influencer marketing',h:'Paid posts by creators. Builds trust and awareness.',max:150000,opts:[['tier',TIER,'Creator tier']]},
+ {k:'seo',n:'SEO & content',h:'Blog posts, product pages, backlinks. Slow but compounding.',max:80000},
+ {k:'cro',n:'CRO / A-B testing',h:'Improve the landing page so every visitor converts better.',max:60000},
+];
+function seg(key,obj){return `<div class="seg">${Object.entries(obj).map(([v,o])=>`<button type="button" data-k="${key}" data-v="${v}" aria-pressed="${P[key]===v}">${o.l}</button>`).join('')}</div>`}
+function renderControls(){
+  const over=S.week>WEEKS;
+  document.getElementById('planTitle').textContent=over?'Season complete':`Plan week ${S.week} of ${WEEKS}`;
+  const ev=EVENTS[S.week];
+  document.getElementById('news').innerHTML=ev&&!over?`<div class="news"><b>This week: ${ev.t}</b>${ev.d}</div>`:'';
+  let h=CH.map(c=>`<div class="card"><h3>${c.n}<small id="v-${c.k}">${inr(P[c.k])}/wk</small></h3><p class="hint">${c.h}</p>
+   <input type="range" id="r-${c.k}" min="0" max="${c.max}" step="5000" value="${P[c.k]}" aria-label="${c.n} weekly budget">
+   ${(c.opts||[]).map(([k,o,l])=>`<p class="hint" style="margin-top:8px">${l}</p>${seg(k,o)}`).join('')}
+   ${c.refresh?`<label class="chk"><input type="checkbox" id="refresh" ${P.refresh?'checked':''}> Refresh creative (₹15,000 production) · current ad is ${S.age} wk old</label>`:''}</div>`).join('');
+  h+=`<div class="card"><h3>Organic social<small id="v-posts">${P.posts} posts/wk</small></h3><p class="hint">Reels and posts on your own account. ₹1,500 per post for a freelancer. ${num(S.F)} followers.</p>
+   <input type="range" id="r-posts" min="0" max="14" step="1" value="${P.posts}" aria-label="Posts per week"></div>
+   <div class="card"><h3>Email<small id="v-sends">${P.sends} sends/wk</small></h3><p class="hint">${num(S.L)} subscribers, ${num(S.C)} past customers. ₹0.30 per email.</p>
+   <input type="range" id="r-sends" min="0" max="5" step="1" value="${P.sends}" aria-label="Email sends per week">${seg('seg',{all:{l:'Whole list'},engaged:{l:'Engaged only'}})}</div>
+   <div class="card"><h3>Offer<small>${OFFER[P.offer].l}</small></h3><p class="hint">Applies to every order this week.</p>${seg('offer',OFFER)}</div>`;
+  document.getElementById('controls').innerHTML=h;
+  document.getElementById('run').disabled=over;
+  document.getElementById('run').textContent=over?'Season over':`Launch week ${S.week} →`;
+  total();
+}
+function planSpend(){return P.search+P.meta+(P.refresh?15000:0)+P.rt+P.infl+P.seo+P.cro+P.posts*1500+(P.seg==='all'?S.L:S.L*.35)*P.sends*.3}
+function total(){const t=planSpend();document.getElementById('tot').innerHTML=`Spend <b>${inr(t)}</b> · cash ${inr(S.cash)}${t>S.cash?' <span class="r">over budget</span>':''}`;document.getElementById('run').disabled=S.week>WEEKS||t>S.cash}
+
+document.getElementById('controls').addEventListener('input',e=>{const t=e.target;
+  if(t.id==='refresh'){P.refresh=t.checked}
+  else if(t.id.startsWith('r-')){const k=t.id.slice(2);P[k]=+t.value;const v=document.getElementById('v-'+k);
+    v.textContent=k==='posts'?`${P[k]} posts/wk`:k==='sends'?`${P[k]} sends/wk`:inr(P[k])+'/wk'}
+  total();save()});
+document.getElementById('controls').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;P[b.dataset.k]=b.dataset.v;renderControls();save()});
+document.getElementById('run').onclick=()=>{S=simulate(S,P);P.refresh=false;save();renderAll()};
+let armed=false;
+document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Click again to restart';setTimeout(()=>{armed=false;e.target.textContent='New game'},3000);return}
+  armed=false;e.target.textContent='New game';S=newState();P=defPlan();save();renderAll()};
+
+function renderKPIs(){
+  const H=S.hist,rev=H.reduce((a,h)=>a+h.T.rev,0),sp=H.reduce((a,h)=>a+h.T.spend,0),pr=H.reduce((a,h)=>a+h.T.profit,0);
+  document.getElementById('kpis').innerHTML=[[`${Math.min(S.week,WEEKS)}/${WEEKS}`,'Week'],[kfmt(S.cash),'Cash'],[kfmt(rev),'Revenue'],[(pr<0?'−':'')+kfmt(Math.abs(pr)),'Net profit'],[sp?(rev/sp).toFixed(2)+'×':'—','Blended ROAS']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+const chartEl=document.getElementById('chart');
+function drawChart(){
+  const W=chartEl.clientWidth,Hh=chartEl.clientHeight,ml=52,mr=8,mt=16,mb=28,H=S.hist;
+  const mx=Math.max(100000,...H.map(h=>Math.max(h.T.rev,h.T.spend)))*1.1,mn=Math.min(0,...H.map(h=>h.T.profit))*1.1;
+  const y=v=>mt+(mx-v)/(mx-mn)*(Hh-mt-mb),bw=(W-ml-mr)/WEEKS,x=i=>ml+i*bw;
+  const step=mx>6e5?2e5:mx>3e5?1e5:5e4;let g='';
+  for(let v=Math.ceil(mn/step)*step;v<=mx;v+=step)g+=`<line x1="${ml}" x2="${W-mr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v===0?'stroke-width="1.5" stroke="var(--mut)"':''}/><text x="${ml-6}" y="${y(v)+4}" text-anchor="end">${kfmt(v)}</text>`;
+  const b=Math.min(22,bw*.32);
+  for(let i=0;i<WEEKS;i++){const h=H[i],cx=x(i)+bw/2;
+    g+=`<text x="${cx}" y="${Hh-8}" text-anchor="middle">${W<480?'':'Wk '}${i+1}</text>`;
+    if(!h){g+=`<rect x="${cx-b-1}" y="${y(mx*.25)}" width="${b*2+2}" height="${y(0)-y(mx*.25)}" fill="none" stroke="var(--line)" stroke-dasharray="4 4" rx="3"/>`;continue}
+    g+=`<rect x="${cx-b-1}" y="${y(h.T.spend)}" width="${b}" height="${y(0)-y(h.T.spend)}" fill="var(--co2)" rx="2"/><rect x="${cx+1}" y="${y(h.T.rev)}" width="${b}" height="${y(0)-y(h.T.rev)}" fill="var(--co)" rx="2"/>`;
+    if(EVENTS[i+1])g+=`<circle cx="${x(i)+6}" cy="${mt+2}" r="4" fill="var(--warn)"/>`;
+  }
+  const pts=H.map((h,i)=>[x(i)+bw/2,y(h.T.profit)]);
+  if(pts.length>1)g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--good)" stroke-width="2.5"/>`;
+  pts.forEach((p,i)=>{const v=H[i].T.profit;g+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${v<0?'var(--bad)':'var(--good)'}" stroke="var(--bg)" stroke-width="2"/>`});
+  const L=H[H.length-1];if(L){const p=pts[pts.length-1];g+=`<text x="${Math.min(p[0],W-80)}" y="${p[1]-10}" text-anchor="middle" style="fill:var(--ink);font-weight:600">${(L.T.profit<0?'−':'+')+kfmt(Math.abs(L.T.profit))}</text>`}
+  chartEl.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Weekly spend, revenue and profit">${g}</svg>`;
+}
+const ro=new ResizeObserver(drawChart);ro.observe(chartEl);
+
+function renderResults(){
+  const H=S.hist,L=H[H.length-1];drawChart();
+  const pr=H.reduce((a,h)=>a+h.T.profit,0);
+  document.getElementById('chartTitle').textContent=!L?'Weekly spend vs revenue':pr>=0?`Up ${kfmt(pr)} after ${H.length} week${H.length>1?'s':''}`:`Down ${kfmt(-pr)} after ${H.length} week${H.length>1?'s':''}`;
+  if(!L){['funnel','mix','coach','report'].forEach(id=>document.getElementById(id).innerHTML='');document.getElementById('coach').innerHTML='<li>Set your budgets on the plan panel and launch week 1. Your report and coaching appear here.</li>';document.getElementById('finalBox').innerHTML='';return}
+  const T=L.T;document.getElementById('fTitle').textContent=`Week ${L.w} funnel`;document.getElementById('repTitle').textContent=`Week ${L.w} channel report`;
+  const st=[['Impressions',T.impr,''],['Site visits',T.clicks,pct(T.clicks/T.impr,2)+' click'],['Orders',T.orders,pct(T.orders/T.clicks,2)+' convert']];
+  const mxl=Math.log10(T.impr);
+  document.getElementById('funnel').innerHTML=st.map(([n,v,r])=>`<div class="frow"><span>${n}</span><div class="fbar" style="width:${Math.max(4,Math.log10(Math.max(v,1))/mxl*100)}%"></div><em><b>${num(v)}</b> ${r}</em></div>`).join('')+`<p class="note">Bars on a log scale. Cost per order ${inr(T.spend/Math.max(T.orders,1))}.</p>`;
+  const ord=[...L.ch].filter(c=>c.rev>0).sort((a,b)=>b.rev-a.rev),mr=ord[0]?ord[0].rev:1;
+  document.getElementById('mix').innerHTML=ord.map(c=>`<div class="frow"><span>${c.name.replace('Meta ','Meta ').replace(' & brand search','')}</span><div class="fbar" style="width:${c.rev/mr*100}%;background:${c.lag?'var(--good)':'var(--co)'}"></div><em>${kfmt(c.rev)}</em></div>`).join('')+'<p class="note">Green: owned / organic channels that keep working without ad spend.</p>';
+  document.getElementById('coach').innerHTML=coach(L).map(t=>`<li class="${t.tone}">${t.text} <a data-mod="${t.mod}">Learn: ${MODS[t.mod].t} →</a></li>`).join('');
+  const rows=L.ch.map(c=>{const roas=c.spend?c.rev/c.spend:0,cls=c.spend?(roas>=T.be?'g':'r'):'';
+    return `<tr><td data-l="Channel">${c.name}</td><td data-l="Spend">${kfmt(c.spend)}</td><td data-l="Impr.">${c.impr?num(c.impr):'—'}</td><td data-l="Visits">${num(c.clicks)}</td><td data-l="CTR">${c.impr?pct(c.clicks/c.impr,2):'—'}</td><td data-l="CPC">${c.clicks&&c.spend?inr(c.spend/c.clicks):'—'}</td><td data-l="Orders">${num(c.orders)}</td><td data-l="CPA">${c.orders>=1&&c.spend?inr(c.spend/c.orders):'—'}</td><td data-l="Revenue">${kfmt(c.rev)}</td><td data-l="ROAS" class="${cls}">${c.spend?roas.toFixed(2)+'×':'free'}</td></tr>`}).join('');
+  document.getElementById('report').innerHTML=`<thead><tr><th>Channel</th><th>Spend</th><th>Impr.</th><th>Visits</th><th>CTR</th><th>CPC</th><th>Orders</th><th>CPA</th><th>Revenue</th><th>ROAS</th></tr></thead><tbody>${rows}<tr style="font-weight:600"><td data-l="Total">Total</td><td data-l="Spend">${kfmt(T.spend)}</td><td data-l="Impr.">${num(T.impr)}</td><td data-l="Visits">${num(T.clicks)}</td><td data-l="CTR">${pct(T.clicks/T.impr,2)}</td><td data-l="CPC">${inr(T.spend/T.clicks)}</td><td data-l="Orders">${num(T.orders)}</td><td data-l="CPA">${inr(T.spend/T.orders)}</td><td data-l="Revenue">${kfmt(T.rev)}</td><td data-l="ROAS" class="${T.roas>=T.be?'g':'r'}">${T.roas.toFixed(2)}×</td></tr></tbody>`;
+  let f='';
+  if(S.week>WEEKS){const rev=H.reduce((a,h)=>a+h.T.rev,0),sp=H.reduce((a,h)=>a+h.T.spend,0);
+    const gr=pr>=500000?'A':pr>=250000?'B':pr>=50000?'C':'D';
+    f=`<div class="final"><div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div class="gr">${gr}</div><div><h2 style="color:#fff">Season result: ${pr<0?'−':''}${inr(Math.abs(pr))} net profit</h2>
+     <div>Revenue ${inr(rev)} on ${inr(sp)} spend · ${num(S.C-400)} new customers · SEO authority ${Math.round(S.A)}/100 · ${num(S.L)} email subscribers</div></div></div>
+     <p style="margin:12px 0 0;color:#dbe3ff">A ≥ ₹5L · B ≥ ₹2.5L · C ≥ ₹50k. Assets you built (SEO, list, landing page) keep paying after week 8. Press "New game" and try a different strategy.</p></div>`}
+  document.getElementById('finalBox').innerHTML=f;
+}
+
+const MODS=[
+ {t:'Funnel & metrics',s:'Every channel is judged by the same few numbers. Learn them once and every ad platform makes sense.',
+  f:[['CTR','Clicks ÷ Impressions'],['CPC','Spend ÷ Clicks'],['CPM','Spend ÷ Impressions × 1,000'],['Conversion rate','Orders ÷ Visits'],['CPA / CAC','Spend ÷ New customers'],['ROAS','Revenue ÷ Ad spend'],['Break-even ROAS','Price ÷ Profit per order before ads'],['LTV','Avg order × Orders per customer × Margin']],
+  p:['The funnel: Awareness → Consideration → Conversion → Retention → Advocacy (also called TOFU / MOFU / BOFU).','ROAS alone lies: a 3× ROAS loses money if your margin is 25% (break-even 4×). Always compute your break-even.','LTV : CAC of 3 : 1 or better is the usual target for a healthy business.','Diminishing returns: each channel gets more expensive as you scale. Scale until the marginal (last-rupee) return hits break-even.','Blended metrics (total revenue ÷ total spend) are more honest than per-channel ROAS, because channels help each other.'],
+  try:'In the simulator, Brewly\'s break-even ROAS is 1.82× at full price. Watch it change when you run 10% off.'},
+ {t:'SEO',s:'Search Engine Optimisation earns free traffic from Google by being the best answer for a search.',
+  f:[['On-page','Titles, headings, content, internal links'],['Technical','Speed, mobile, indexing, schema'],['Off-page','Backlinks, brand mentions, reviews'],['Local SEO','Google Business Profile, reviews, NAP']],
+  p:['Start with keyword research: search volume, difficulty and search intent (informational, commercial, transactional, navigational).','Write for intent: "best instant coffee" wants a comparison, "buy brewly coffee" wants a product page.','E-E-A-T: show Experience, Expertise, Authority and Trust (real authors, reviews, sources).','Results take 3–6 months but compound; good articles keep ranking for years.','Tools to learn: Google Search Console, GA4, Ahrefs or Semrush, Screaming Frog.'],
+  try:'Invest in SEO from week 1 and watch "SEO / organic" grow in weeks 4–8 even if you cut its budget.'},
+ {t:'Google Ads (SEM)',s:'Pay-per-click ads on Google search. You capture demand that already exists.',
+  f:[['Ad Rank','Bid × Quality Score (+ extensions)'],['Quality Score','Expected CTR, ad relevance, landing page'],['Match types','Broad, phrase, exact'],['Negative keywords','Block searches you don\'t want']],
+  p:['Broad match reaches more people but wastes money on irrelevant searches; exact costs more per click but converts best.','A higher Quality Score lowers your CPC: relevance beats bigger bids.','Structure: campaign → ad groups (tight keyword themes) → responsive search ads.','Bidding: start with Maximise Clicks or manual CPC, move to Target CPA / ROAS once you have ~30+ conversions a month.','Typical search CTR is about 3–6%; e-commerce conversion about 2–4%.'],
+  try:'Run week 3 (competitor event) once on broad and once on exact match in two games and compare CPA.'},
+ {t:'Meta & paid social',s:'Instagram and Facebook ads create demand by interrupting people with something interesting.',
+  f:[['Prospecting','Cold audiences: broad, interests, lookalikes'],['Retargeting','Site visitors, cart abandoners, engagers'],['Frequency','Impressions ÷ Reach'],['Creative fatigue','CTR falls as the same ad repeats']],
+  p:['Creative is the biggest lever: hook in the first 2 seconds, show the product in use, UGC style often wins.','Refresh creatives every 2–4 weeks before CTR decays.','Lookalikes of your best customers are usually the strongest cold audience.','Retargeting has huge ROAS but is limited by how much traffic prospecting brings in; never run it alone.','Install the Meta Pixel and Conversions API so the algorithm can optimise.','Typical feed CTR about 0.9–1.5%, CPM in India about ₹100–250.'],
+  try:'Keep the same static ad for 4 weeks, then switch to UGC with a refresh and watch CTR recover.'},
+ {t:'Content & organic social',s:'Content builds trust and gives every other channel something to share.',
+  f:[['Content pillars','3–5 themes you always post about'],['Engagement rate','(Likes+Comments+Saves+Shares) ÷ Reach'],['Hook','The first line or first 2 seconds'],['Repurposing','One idea → reel, carousel, blog, email']],
+  p:['Pick platforms where your audience is: Instagram/Reels for D2C lifestyle, LinkedIn for B2B, YouTube for search-driven how-tos.','Consistency beats volume: 4–7 good posts a week beats 14 weak ones.','Use a content calendar and batch-create.','Saves and shares signal value to algorithms more than likes.','Tools: Canva, CapCut, Meta Business Suite, Buffer.'],
+  try:'Push organic posts to 14/week and read what the coach says about quality.'},
+ {t:'Email marketing',s:'You own your list. Email is usually the highest-ROI channel because sending is nearly free.',
+  f:[['Open rate','Opens ÷ Delivered (about 20–40%)'],['Click rate','Clicks ÷ Delivered (about 1–4%)'],['Unsubscribe rate','Keep under 0.5% per send'],['Flows','Welcome, abandoned cart, post-purchase, win-back']],
+  p:['Grow the list with a lead magnet or popup offer on your site.','Automated flows (welcome, abandoned cart) often earn more than one-off campaigns.','Segment: engaged subscribers get more emails, inactive ones get a re-engagement series or are removed.','Over-mailing the whole list hurts deliverability and lands you in spam.','Tools: Klaviyo, Mailchimp, Brevo.'],
+  try:'Compare 4 sends to the whole list vs 3 sends to engaged only.'},
+ {t:'Influencer marketing',s:'Borrow a creator\'s trust and audience.',
+  f:[['Nano','1k–10k followers, highest engagement'],['Micro','10k–100k, best balance'],['Macro','100k–1M+, reach and awareness'],['Tracking','Unique coupon codes and UTM links']],
+  p:['Engagement rate and audience fit matter more than follower count.','Give creators a brief, not a script; their voice is what works.','Ask for usage rights so you can run their content as ads (whitelisting).','Much of the impact is indirect: brand searches and direct visits rise after a campaign.'],
+  try:'Run a macro campaign and watch "Direct & brand search" rise the following weeks.'},
+ {t:'CRO & landing pages',s:'Conversion Rate Optimisation makes every visitor more valuable, which makes every channel cheaper.',
+  f:[['A/B test','Show two versions, keep the winner'],['Lift','(New CVR − Old CVR) ÷ Old CVR'],['Sample size','Enough visitors for significance'],['Above the fold','Value, proof, price, button in first screen']],
+  p:['Doubling conversion rate halves your CPA on every channel at once.','Test big things first: offer, headline, hero image, social proof, checkout steps.','Use heatmaps and session recordings (Microsoft Clarity, Hotjar) to find friction.','Page speed matters: every extra second loses conversions, especially on mobile.'],
+  try:'Spend on CRO in weeks 1–2 and compare your ROAS in weeks 3–8 with a game where you didn\'t.'},
+ {t:'Analytics & attribution',s:'Know which marketing actually caused sales.',
+  f:[['UTM tags','utm_source, utm_medium, utm_campaign'],['GA4','Events, conversions, explorations'],['Last-click','All credit to the final touch'],['Incrementality','Sales that would not have happened otherwise']],
+  p:['Tag every link with UTMs so GA4 knows where traffic came from.','Last-click attribution over-credits retargeting and brand search and under-credits awareness channels.','Data-driven attribution, holdout tests and marketing mix models give a fairer picture.','Build a weekly dashboard: spend, revenue, CAC, ROAS, new vs returning customers.','Tools: GA4, Google Tag Manager, Looker Studio.'],
+  try:'Cut Meta prospecting to zero for a week and see what happens to retargeting next week.'},
+ {t:'Strategy & budgeting',s:'Tactics only work inside a plan.',
+  f:[['STP','Segment, Target, Position'],['4 Ps','Product, Price, Place, Promotion'],['70/20/10','Proven / promising / experimental budget'],['SMART goals','Specific, measurable, achievable, relevant, time-bound']],
+  p:['Write a one-line positioning: "For [audience] who [need], Brewly is the [category] that [benefit] unlike [alternative]."','Balance demand capture (search, retargeting) with demand creation (social, influencers, content).','React to the market: competitor bids, platform changes and seasons (Diwali, sale days) move costs.','Review weekly, shift budget toward channels whose marginal return beats break-even.','Build owned assets (SEO, email list, community) so growth doesn\'t stop when ads stop.'],
+  try:'Play a full season with a written plan first, then compare it against your instinct run.'}
+];
+function renderLearn(){
+  document.getElementById('mods').innerHTML=MODS.map((m,i)=>`<button data-i="${i}" aria-current="${i===mod}">${i+1}. ${m.t}</button>`).join('');
+  const m=MODS[mod];
+  document.getElementById('mod').innerHTML=`<h2 style="font-size:32px">${m.t}</h2><p style="font-size:18px">${m.s}</p>
+   <div class="formula">${m.f.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')}</div>
+   <h3>Key ideas</h3><ul>${m.p.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <p class="try"><b>Try it in the simulator:</b> ${m.try}</p>
+   <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">${mod>0?`<button class="btn ghost" data-go="${mod-1}">← ${MODS[mod-1].t}</button>`:''}${mod<MODS.length-1?`<button class="btn" data-go="${mod+1}">${MODS[mod+1].t} →</button>`:''}</div>`;
+}
+document.getElementById('mods').onclick=e=>{const b=e.target.closest('button');if(b){mod=+b.dataset.i;renderLearn()}};
+document.getElementById('mod').onclick=e=>{const b=e.target.closest('[data-go]');if(b){mod=+b.dataset.go;renderLearn();window.scrollTo(0,0)}};
+document.getElementById('coach').onclick=e=>{const a=e.target.closest('[data-mod]');if(a){mod=+a.dataset.mod;show('learn')}};
+
+const Q=[
+ ['You spend ₹20,000 and get 400 clicks and 10 sales of ₹1,500. What is your ROAS?',['0.75×','1.33×','0.75%','2×'],0,'ROAS = revenue ÷ spend = ₹15,000 ÷ ₹20,000 = 0.75×. You earn 75 paise per rupee spent.'],
+ ['Your product sells for ₹1,000 and costs ₹750 to make and ship. What ROAS do you need to break even?',['1.33×','2×','4×','7.5×'],2,'Profit per order before ads is ₹250. Break-even ROAS = ₹1,000 ÷ ₹250 = 4×.'],
+ ['Which metric best tells you if an ad\'s creative is grabbing attention?',['CPA','CTR','LTV','Bounce rate'],1,'Click-through rate shows how often people who see the ad click it. Falling CTR is the classic sign of creative fatigue.'],
+ ['Retargeting shows 8× ROAS and prospecting 1.2×. What should you do?',['Move all budget to retargeting','Keep both; retargeting depends on prospecting traffic','Cut prospecting','Pause both'],1,'Retargeting can only reach people prospecting brought in, and last-click inflates its credit. Kill prospecting and retargeting dries up.'],
+ ['Which keyword match type gives the most control and highest relevance?',['Broad','Phrase','Exact','Dynamic'],2,'Exact match only shows for that search (and close variants). Higher CPC, but best intent and conversion.'],
+ ['What does "search intent" mean in SEO?',['How many people search a term','The goal behind a search','Your keyword density','A Google penalty'],1,'Intent is what the searcher wants: to learn, compare, buy or find a site. Match your page type to it.'],
+ ['Your email open rate drops after you start sending 5 emails a week to everyone. Most likely cause?',['Bad subject lines only','Deliverability damage from over-mailing','The list is too small','UTMs are missing'],1,'Many sends to unengaged people trigger spam complaints and filters, pulling opens down for everyone.'],
+ ['Which ratio is a common sign of a healthy D2C business?',['LTV : CAC of 3 : 1','CTR of 10%','ROAS of 1×','CPM under ₹50'],0,'If a customer is worth 3× what it costs to acquire them, you can afford to grow.'],
+ ['A landing page test lifts conversion from 2% to 3%. What happens to your cost per acquisition on every channel?',['Rises 50%','Falls by a third','Stays the same','Halves'],1,'CPA = spend ÷ orders. 50% more orders for the same spend cuts CPA to 2/3, a 33% drop.'],
+ ['What is a UTM parameter for?',['Speeding up the site','Telling analytics where a visit came from','Blocking bots','Ranking higher on Google'],1,'Tags like utm_source=instagram&utm_campaign=diwali let GA4 attribute traffic and sales.'],
+ ['Which creator tier usually has the highest engagement rate?',['Macro','Mega celebrity','Micro','Nano'],3,'Smaller creators have closer communities and higher engagement, but are harder to scale.'],
+ ['Last-click attribution tends to over-credit which channels?',['Brand search and retargeting','Influencers','Video awareness ads','Podcasts'],0,'They\'re usually the final touch before purchase, even when other channels created the demand.']
+];
+function renderQuiz(){
+  const box=document.getElementById('quizBox');
+  if(qi>=Q.length){box.innerHTML=`<h2 style="font-size:32px">You scored ${qs} / ${Q.length}</h2><p>${qs>=10?'Strong fundamentals. Now prove it in the simulator.':qs>=7?'Good base. Re-read the modules for the ones you missed.':'Work through the Learn modules, then try again.'}</p><button class="btn" id="qr">Retake quiz</button>`;document.getElementById('qr').onclick=()=>{qi=0;qs=0;qa=null;renderQuiz()};return}
+  const [q,o,a,ex]=Q[qi];
+  box.innerHTML=`<p class="note">Question ${qi+1} of ${Q.length} · score ${qs}</p><div class="prog"><div style="width:${qi/Q.length*100}%"></div></div><h2 style="font-size:26px">${q}</h2>
+   ${o.map((t,i)=>`<button class="opt ${qa===null?'':i===a?'ok':i===qa?'no':''}" data-i="${i}" ${qa!==null?'disabled':''}>${t}</button>`).join('')}
+   ${qa!==null?`<p class="try" style="margin-top:14px"><b>${qa===a?'Correct.':'Not quite.'}</b> ${ex}</p><button class="btn" id="qn">${qi<Q.length-1?'Next question →':'See score'}</button>`:''}`;
+}
+document.getElementById('quizBox').onclick=e=>{const b=e.target.closest('.opt');if(b&&qa===null){qa=+b.dataset.i;if(qa===Q[qi][2])qs++;renderQuiz();return}
+  if(e.target.id==='qn'){qi++;qa=null;renderQuiz()}};
+
+function show(t){tab=t;['sim','learn','quiz'].forEach(x=>{document.getElementById(x).hidden=x!==t;document.getElementById('t-'+x).setAttribute('aria-selected',x===t)});
+  if(t==='learn')renderLearn();if(t==='quiz')renderQuiz();if(t==='sim')drawChart();window.scrollTo(0,0)}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab)};
+function renderAll(){renderKPIs();renderControls();renderResults()}
+renderAll();
+}
+</script>
