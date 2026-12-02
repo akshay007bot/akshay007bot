@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sudharshan M S — Website Development &amp; Digital Marketing Proposal</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --navy:#14233a; --navy2:#1d3354; --orange:#f28c28; --orange-soft:#fff3e6;
+    --ink:#1f2937; --muted:#5b6678; --line:#e3e8ef; --bg:#f4f7fb; --green:#2f8a5f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,"DejaVu Sans",sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:20mm 18mm 22mm}
+  .page:last-child{page-break-after:auto}
+  h1,h2,h3,h4{font-family:"Inter Display",Inter,sans-serif;color:var(--navy);line-height:1.2}
+  h2{font-size:24pt;font-weight:800;letter-spacing:-.5px;margin-bottom:4mm}
+  h3{font-size:12.5pt;font-weight:700;margin-bottom:1.5mm}
+  p{margin-bottom:3mm}
+  .eyebrow{font-size:8.5pt;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--orange);margin-bottom:2mm}
+  .lead{font-size:11.5pt;color:var(--muted);margin-bottom:7mm;max-width:160mm}
+  .bar{width:16mm;height:1.4mm;background:var(--orange);border-radius:1mm;margin-bottom:5mm}
+  .foot{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:8pt;color:#8a95a6;border-top:1px solid var(--line);padding-top:3mm}
+  .ph{background:var(--orange-soft);color:#b35d0c;border:1px dashed var(--orange);border-radius:3px;padding:0 4px;font-weight:600;white-space:nowrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:3mm;padding:5mm}
+  .icon{width:10mm;height:10mm;border-radius:2.5mm;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:3mm}
+  .icon svg{width:5.5mm;height:5.5mm;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  ul.tick{list-style:none}
+  ul.tick li{position:relative;padding-left:5mm;margin-bottom:1.3mm}
+  ul.tick li:before{content:"";position:absolute;left:0;top:1.9mm;width:2mm;height:2mm;border-radius:50%;background:var(--orange)}
+  .small{font-size:9pt;color:var(--muted)}
+  .tag{display:inline-block;font-size:7.5pt;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.6mm 2.2mm;border-radius:10mm}
+  .tag.done{background:#e3f4eb;color:var(--green)}
+  .tag.live{background:var(--orange-soft);color:#c56a12}
+  .tag.ind{background:#e6ecf5;color:var(--navy2)}
+  a{color:var(--navy2);text-decoration:none;border-bottom:1px solid #c6d2e3}
+
+  /* cover */
+  .cover{background:var(--navy);color:#fff;padding:0}
+  .cover .inner{padding:26mm 20mm;height:100%;display:flex;flex-direction:column}
+  .cover .stripe{position:absolute;right:-40mm;top:-30mm;width:150mm;height:150mm;border-radius:50%;background:radial-gradient(circle at 30% 30%,#24406a,#14233a 70%)}
+  .cover .stripe2{position:absolute;right:18mm;top:16mm;width:46mm;height:46mm;border-radius:50%;border:2.5mm solid var(--orange);opacity:.9}
+  .cover h1{color:#fff;font-size:38pt;font-weight:800;letter-spacing:-1px;line-height:1.05;margin:8mm 0 6mm;position:relative}
+  .cover .sub{font-size:13pt;color:#c7d3e6;max-width:125mm;position:relative}
+  .cover .services{margin-top:10mm;display:flex;flex-wrap:wrap;gap:2.5mm;position:relative}
+  .cover .services span{border:1px solid #3b5682;border-radius:10mm;padding:1.6mm 4mm;font-size:9pt;color:#e4ebf6}
+  .cover .meta{margin-top:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6mm;border-top:1px solid #33496d;padding-top:7mm;position:relative}
+  .cover .meta .k{font-size:7.5pt;letter-spacing:1.8px;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:1.5mm}
+  .cover .meta .v{font-size:11pt;color:#fff;font-weight:600}
+  .cover .ph{background:rgba(242,140,40,.15);color:#ffc58a;border-color:#f28c28}
+  .brand{font-weight:800;letter-spacing:3px;font-size:10pt;color:#fff;position:relative}
+  .brand b{color:var(--orange)}
+
+  /* stats strip */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:6mm 0}
+  .stat{background:var(--navy);color:#fff;border-radius:3mm;padding:5mm 4mm}
+  .stat .n{font-family:"Inter Display",Inter;font-size:22pt;font-weight:800;color:var(--orange);line-height:1}
+  .stat .l{font-size:8.5pt;color:#c7d3e6;margin-top:1.5mm}
+
+  /* services */
+  .svc{display:grid;grid-template-columns:12mm 1fr;gap:4mm;padding:4.2mm 0;border-bottom:1px solid var(--line)}
+  .svc:last-child{border-bottom:none}
+  .svc .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;margin-top:1.5mm}
+  .svc .k{font-size:7.5pt;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:1mm}
+  .svc ul.tick li{margin-bottom:.6mm;font-size:9.5pt}
+  .svc p{font-size:9.8pt;margin-bottom:0}
+
+  /* portfolio */
+  .proj{display:grid;grid-template-columns:14mm 1fr;gap:4mm;background:var(--bg);border:1px solid var(--line);border-left:1.4mm solid var(--orange);border-radius:2.5mm;padding:3.8mm 5mm;margin-bottom:3mm}
+  .proj .num{font-family:"Inter Display",Inter;font-size:20pt;font-weight:800;color:#c4cede;line-height:1}
+  .proj h3{margin-bottom:1mm}
+  .proj .tags{margin-bottom:1.8mm;display:flex;gap:1.5mm}
+  .proj p{font-size:9.6pt;margin-bottom:1.5mm}
+
+  /* process */
+  .step{display:grid;grid-template-columns:16mm 1fr 30mm;gap:5mm;align-items:start;padding:3.6mm 0;border-bottom:1px solid var(--line);position:relative}
+  .step .dot{width:13mm;height:13mm;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:13pt;display:flex;align-items:center;justify-content:center;border:1.2mm solid var(--orange-soft);outline:.4mm solid var(--orange)}
+  .step .time{text-align:right;font-size:9pt;font-weight:700;color:var(--orange)}
+  .step p{font-size:9.8pt;margin-bottom:1mm}
+
+  /* pricing */
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:9.3pt}
+  .ptable th{background:var(--navy);color:#fff;padding:3.5mm 3mm;text-align:center;font-weight:700}
+  .ptable th:first-child{text-align:left;border-top-left-radius:2.5mm}
+  .ptable th:last-child{border-top-right-radius:2.5mm}
+  .ptable th.pop{background:var(--orange)}
+  .ptable th small{display:block;font-weight:500;font-size:7.8pt;opacity:.85;margin-top:.5mm}
+  .ptable td{padding:2.3mm 3mm;border-bottom:1px solid var(--line);text-align:center}
+  .ptable td:first-child{text-align:left;color:var(--ink)}
+  .ptable tr:nth-child(even) td{background:#f8fafc}
+  .ptable td.pop{background:#fff8f0 !important}
+  .ptable tr.price td{font-weight:800;font-size:10.5pt;color:var(--navy);background:var(--bg)}
+  .yes{color:var(--green);font-weight:800}
+  .no{color:#b8c1cf}
+
+  /* why */
+  .why{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm}
+  .why .card{padding:5mm}
+  .why h3{font-size:11.5pt}
+  .why p{font-size:9.6pt;margin:0}
+
+  /* terms */
+  .terms li{margin-bottom:2.2mm;font-size:9.8pt}
+  .terms li b{color:var(--navy)}
+
+  /* contact */
+  .closing{background:var(--navy);color:#fff}
+  .closing h2{color:#fff;font-size:30pt}
+  .closing .lead{color:#c7d3e6}
+  .closing .card{background:#1b2e4b;border-color:#2c4469;color:#e4ebf6}
+  .closing h3{color:#fff}
+  .closing .foot{border-color:#2c4469;color:#8ea0bd}
+  .sig{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:8mm}
+  .sig .line{border-bottom:1px solid #4a6390;height:14mm;margin-bottom:2mm}
+  .sig .lbl{font-size:8.5pt;color:#9fb0cc}
+  .next{counter-reset:n}
+  .next li{list-style:none;counter-increment:n;position:relative;padding-left:10mm;margin-bottom:3.2mm}
+  .next li:before{content:counter(n);position:absolute;left:0;top:-.3mm;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--orange);color:#fff;font-weight:800;font-size:9pt;display:flex;align-items:center;justify-content:center}
+  .callout{background:var(--orange-soft);border-left:1.4mm solid var(--orange);border-radius:2mm;padding:4mm 5mm;font-size:9.8pt;margin-top:5mm}
+  .callout b{color:var(--navy)}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="page cover">
+  <div class="stripe"></div><div class="stripe2"></div>
+  <div class="inner">
+    <div class="brand">SUDHARSHAN <b>M S</b></div>
+    <div style="margin-top:42mm"></div>
+    <div class="eyebrow" style="position:relative">Business Proposal</div>
+    <h1>Website Development<br>&amp; Digital Marketing<br>Proposal</h1>
+    <p class="sub">A complete plan to build your online presence, bring in more enquiries and grow your business: from a fast, professional website to campaigns that bring in leads.</p>
+    <div class="services">
+      <span>Website Development</span><span>Web Applications</span><span>Google Ads</span><span>Meta Ads</span><span>SEO</span><span>Social Media Management</span>
+    </div>
+    <div class="meta">
+      <div><div class="k">Prepared for</div><div class="v"><span class="ph">[Client Name]</span></div></div>
+      <div><div class="k">Prepared by</div><div class="v">Sudharshan M S</div></div>
+      <div><div class="k">Date</div><div class="v"><span class="ph">[DD / MM / YYYY]</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. INTRO ============ -->
+<section class="page">
+  <div class="eyebrow">01 — Introduction</div>
+  <h2>Thank you for the opportunity</h2>
+  <div class="bar"></div>
+  <p class="lead">This proposal explains how I can help your business get found online, earn customers' trust and turn visitors into paying customers, all through one dedicated partner.</p>
+
+  <p>Dear <span class="ph">[Client Name]</span>,</p>
+  <p>Thank you for considering me for your website and digital marketing needs. I am a Bengaluru-based web developer and digital marketer who works with growing businesses across <b>wellness, transport services, financial services and hospitality</b>.</p>
+  <p>My approach is simple: build a website that looks professional and loads fast, then bring the right people to it through Google Ads, Meta Ads, SEO and social media. The goal is not just to look good online, but to generate <b>real enquiries, bookings and sales</b>.</p>
+  <p>The following pages cover what I offer, work I have delivered, how a project runs from start to finish, packages and pricing, and the simple next steps to get started.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="n">5+</div><div class="l">Websites &amp; web apps built or in progress</div></div>
+    <div class="stat"><div class="n">4</div><div class="l">Industries served</div></div>
+    <div class="stat"><div class="n">2</div><div class="l">Active marketing clients</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">Point of contact for web + marketing</div></div>
+  </div>
+
+  <h3 style="margin-top:4mm">What you can expect</h3>
+  <div class="grid3" style="margin-top:3mm">
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 style="font-size:10.5pt">Clear timelines</h3><p class="small" style="margin:0">Fixed milestones agreed before work starts. No surprises.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div><h3 style="font-size:10.5pt">Focus on results</h3><p class="small" style="margin:0">Every page and campaign is built to bring in enquiries and leads.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3 style="font-size:10.5pt">Honest reporting</h3><p class="small" style="margin:0">Regular, easy-to-read updates on progress and performance.</p></div>
+  </div>
+
+  <div class="foot"><span>Sudharshan M S • Website Development &amp; Digital Marketing</span><span>02</span></div>
+</section>
+
+<!-- ============ 3. CHALLENGE ============ -->
+<section class="page">
+  <div class="eyebrow">02 — The Opportunity</div>
+  <h2>Why your online presence matters</h2>
+  <div class="bar"></div>
+  <p class="lead">Most customers now search, compare and decide online before they call, visit or buy. A business that is hard to find or looks outdated online loses those customers to competitors.</p>
+
+  <h3>Common challenges businesses face</h3>
+  <div class="grid2" style="margin:3mm 0 7mm">
+    <div class="card"><h3 style="font-size:10.5pt">No website, or an outdated one</h3><p class="small" style="margin:0">Slow, not mobile-friendly or hard to use, so visitors leave before they get in touch.</p></div>
+    <div class="card"><h3 style="font-size:10.5pt">Not showing up on Google</h3><p class="small" style="margin:0">Customers search for your service nearby and find your competitors instead.</p></div>
+    <div class="card"><h3 style="font-size:10.5pt">Ad spend without results</h3><p class="small" style="margin:0">Campaigns run without proper targeting or conversion tracking, so the budget is wasted.</p></div>
+    <div class="card"><h3 style="font-size:10.5pt">Inconsistent social media</h3><p class="small" style="margin:0">Irregular posting and no clear brand voice make the business look inactive.</p></div>
+  </div>
+
+  <h3>How I solve it: one connected growth system</h3>
+  <p class="small" style="margin-bottom:4mm">Each service supports the others. The website turns visitors into customers, and the marketing brings the right visitors to it.</p>
+  <div class="grid3">
+    <div class="card" style="border-top:1.2mm solid var(--navy)"><div class="eyebrow" style="color:var(--navy)">Step 1 · Build</div><h3 style="font-size:10.5pt">A strong foundation</h3><p class="small" style="margin:0">A professional, fast, mobile-first website with clear calls to action, enquiry forms and WhatsApp/call buttons.</p></div>
+    <div class="card" style="border-top:1.2mm solid var(--orange)"><div class="eyebrow">Step 2 · Attract</div><h3 style="font-size:10.5pt">The right audience</h3><p class="small" style="margin:0">Google Ads for people actively searching, Meta Ads for discovery and SEO for steady organic traffic over the long term.</p></div>
+    <div class="card" style="border-top:1.2mm solid var(--green)"><div class="eyebrow" style="color:var(--green)">Step 3 · Grow</div><h3 style="font-size:10.5pt">Trust &amp; repeat business</h3><p class="small" style="margin:0">Consistent social media, tracking and regular optimisation, so results keep improving month after month.</p></div>
+  </div>
+
+  <div class="callout"><b>The outcome:</b> a business that is easy to find, looks credible and turns online interest into real enquiries, bookings and sales.</div>
+
+  <div class="foot"><span>Sudharshan M S • Website Development &amp; Digital Marketing</span><span>03</span></div>
+</section>
+
+<!-- ============ 4. SERVICES ============ -->
+<section class="page">
+  <div class="eyebrow">03 — Services</div>
+  <h2>What I offer</h2>
+  <div class="bar"></div>
+
+  <div class="svc">
+    <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9l2 2-2 2M12 13h4"/></svg></div>
+    <div><h3>Website &amp; Web Application Development</h3>
+      <p>Custom business websites, landing pages and web applications that look professional and turn visitors into enquiries.</p>
+      <div class="cols">
+        <div><div class="k">Includes</div><ul class="tick"><li>Custom, mobile-responsive design</li><li>Enquiry forms, WhatsApp &amp; call buttons</li><li>Booking journeys, menus, service pages</li><li>Speed optimisation &amp; basic on-page SEO</li><li>Domain, hosting &amp; SSL setup support</li></ul></div>
+        <div><div class="k">Ideal for</div><p class="small">New businesses, outdated websites, restaurants, clinics, service providers, finance companies.</p></div>
+      </div></div>
+  </div>
+
+  <div class="svc">
+    <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+    <div><h3>Google Ads Management</h3>
+      <p>Show up at the moment customers search for your service, and pay only when they click.</p>
+      <div class="cols">
+        <div><div class="k">Includes</div><ul class="tick"><li>Keyword &amp; competitor research</li><li>Campaign setup: Search, Display, Local</li><li>Ad copy writing &amp; ad extensions</li><li>Conversion tracking (calls, forms, WhatsApp)</li><li>Ongoing bid &amp; budget optimisation</li></ul></div>
+        <div><div class="k">Ideal for</div><p class="small">Businesses that want quick, measurable leads from customers who are ready to buy.</p></div>
+      </div></div>
+  </div>
+
+  <div class="svc">
+    <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg></div>
+    <div><h3>Meta Ads (Facebook &amp; Instagram)</h3>
+      <p>Reach new customers by location, interests and behaviour, and bring back people who have already shown interest.</p>
+      <div class="cols">
+        <div><div class="k">Includes</div><ul class="tick"><li>Audience research &amp; targeting</li><li>Ad creatives &amp; copy guidance</li><li>Lead-form &amp; traffic campaigns</li><li>Retargeting website visitors</li><li>Pixel setup &amp; performance tracking</li></ul></div>
+        <div><div class="k">Ideal for</div><p class="small">Brand awareness, offers and launches, restaurants, local services and lead generation.</p></div>
+      </div></div>
+  </div>
+
+  <div class="foot"><span>Sudharshan M S • Website Development &amp; Digital Marketing</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">03 — Services (continued)</div>
+  <h2>Organic growth &amp; brand presence</h2>
+  <div class="bar"></div>
+  <div class="svc">
+    <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+    <div><h3>Search Engine Optimisation (SEO)</h3>
+      <p>Build organic visibility on Google that keeps bringing in traffic without paying for every click.</p>
+      <div class="cols">
+        <div><div class="k">Includes</div><ul class="tick"><li>On-page &amp; technical SEO</li><li>Local SEO &amp; Google Business Profile</li><li>Keyword-focused content planning</li><li>Site speed &amp; indexing fixes</li><li>Monthly ranking &amp; traffic review</li></ul></div>
+        <div><div class="k">Ideal for</div><p class="small">Businesses that want steady, long-term leads and to rank in local searches.</p></div>
+      </div></div>
+  </div>
+
+  <div class="svc">
+    <div class="icon"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+    <div><h3>Social Media Management (SMM)</h3>
+      <p>A consistent, professional brand presence that builds trust and keeps your business in customers' minds.</p>
+      <div class="cols">
+        <div><div class="k">Includes</div><ul class="tick"><li>Monthly content calendar</li><li>Post design &amp; captions</li><li>Scheduling &amp; publishing</li><li>Profile optimisation</li><li>Monthly engagement summary</li></ul></div>
+        <div><div class="k">Ideal for</div><p class="small">Brands that need regular, on-brand posting without spending their own time on it.</p></div>
+      </div></div>
+  </div>
+
+  <h3 style="margin-top:7mm">Also available</h3>
+  <p class="small" style="margin-bottom:3.5mm">Smaller services that can be added to any package or ordered separately.</p>
+  <div class="grid2">
+    <div class="card"><h3 style="font-size:10.5pt">Website maintenance</h3><p class="small" style="margin:0">Content updates, backups, security and uptime checks every month.</p></div>
+    <div class="card"><h3 style="font-size:10.5pt">Campaign landing pages</h3><p class="small" style="margin:0">Dedicated pages for offers and ads that turn more clicks into enquiries.</p></div>
+    <div class="card"><h3 style="font-size:10.5pt">Google Business Profile</h3><p class="small" style="margin:0">Setup and optimisation, so you appear on Google Maps and in local searches.</p></div>
+    <div class="card"><h3 style="font-size:10.5pt">Analytics &amp; tracking setup</h3><p class="small" style="margin:0">Google Analytics, Tag Manager and Meta Pixel, so you know where every lead comes from.</p></div>
+  </div>
+
+  <div class="foot"><span>Sudharshan M S • Website Development &amp; Digital Marketing</span><span>05</span></div>
+</section>
+
+<!-- ============ 5. PORTFOLIO ============ -->
+<section class="page">
+  <div class="eyebrow">04 — Portfolio</div>
+  <h2>Selected work</h2>
+  <div class="bar"></div>
+  <p class="lead" style="margin-bottom:3mm">Completed and ongoing projects across wellness, transport services, financial services and hospitality. All links are live; take a look.</p>
+
+  <div class="proj"><div class="num">01</div><div>
+    <h3>Sri Nutrition Centers</h3>
+    <div class="tags"><span class="tag done">Completed</span><span class="tag ind">Health &amp; Wellness</span></div>
+    <p>A website for a nutrition and wellness business that presents its services clearly and builds trust with potential customers.</p>
+    <a href="https://srinutritioncenters.com">srinutritioncenters.com</a></div></div>
+
+  <div class="proj"><div class="num">02</div><div>
+    <h3>City Drivers</h3>
+    <div class="tags"><span class="tag done">Completed</span><span class="tag ind">Transport Services</span></div>
+    <p>A driver-service website built to showcase services and generate customer enquiries, now supported by an active Google Ads campaign.</p>
+    <a href="https://citydrivers.in">citydrivers.in</a></div></div>
+
+  <div class="proj"><div class="num">03</div><div>
+    <h3>Plumzo Capital Services</h3>
+    <div class="tags"><span class="tag done">Completed</span><span class="tag ind">Financial Services</span></div>
+    <p>A financial services website and digital platform with a professional, trustworthy presentation suited to a finance brand.</p>
+    <a href="https://plumzocapitalservices.com">plumzocapitalservices.com</a></div></div>
+
+  <div class="proj"><div class="num">04</div><div>
+    <h3>Hyderabadi Handi Biryani (HHB)</h3>
+    <div class="tags"><span class="tag live">Ongoing</span><span class="tag ind">Hospitality / Restaurant</span></div>
+    <p>A restaurant website with an attractive menu and a smooth table-booking journey that turns visitors into reservations.</p>
+    <a href="https://hhb-website-jet.vercel.app/#book-table">hhb-website-jet.vercel.app</a></div></div>
+
+  <div class="proj"><div class="num">05</div><div>
+    <h3>NBFC Project</h3>
+    <div class="tags"><span class="tag live">Ongoing</span><span class="tag ind">Financial Services</span></div>
+    <p>A financial services platform for a non-banking financial company (NBFC), currently in development.</p>
+    <a href="https://nbfc-project.vercel.app/">nbfc-project.vercel.app</a></div></div>
+
+  <div class="foot"><span>Sudharshan M S • Website Development &amp; Digital Marketing</span><span>06</span></div>
+</section>
+
+<!-- ============ 6. CURRENT CLIENTS + PROCESS ============ -->
+<section class="page">
+  <div class="eyebrow">05 — Current Client Work</div>
+  <h2>Active marketing engagements</h2>
+  <div class="bar"></div>
+  <div class="grid2" style="margin-bottom:7mm">
+    <div class="card" style="border-top:1.2mm solid var(--orange)">
+      <div class="tags" style="margin-bottom:2mm"><span class="tag ind">Google Ads</span></div>
+      <h3>City Drivers</h3>
+      <p class="small">Running and managing Google Ads campaigns that drive customer enquiries and lead generation for a driver-service business, alongside the website I built for them.</p>
+      <p class="small" style="margin:0"><b>Results:</b> <span class="ph">[e.g. leads per month / cost per lead]</span></p>
+    </div>
+    <div class="card" style="border-top:1.2mm solid var(--navy)">
+      <div class="tags" style="margin-bottom:2mm"><span class="tag ind">Social Media Management</span></div>
+      <h3>Stanch Financial Services</h3>
+      <p class="small">Managing social media activity and brand presence for a financial services business, with consistent, professional content that builds credibility.</p>
+      <p class="small" style="margin:0"><b>Results:</b> <span class="ph">[e.g. follower growth / reach]</span></p>
+    </div>
+  </div>
+
+  <div class="eyebrow">06 — How We Work</div>
+  <h2>A simple, transparent process</h2>
+  <div class="bar"></div>
+
+  <div class="step"><div class="dot">1</div><div><h3>Discovery call</h3><p>Understand your business, customers, competitors and goals. Gather content, logo and brand references.</p></div><div class="time">Day 1–3</div></div>
+  <div class="step"><div class="dot">2</div><div><h3>Strategy &amp; plan</h3><p>Agree on site structure, features, marketing channels, budgets and success metrics, with a written scope and timeline.</p></div><div class="time">Day 3–5</div></div>
+  <div class="step"><div class="dot">3</div><div><h3>Design &amp; build</h3><p>Design and develop the website, then share a preview link for your feedback and revisions.</p></div><div class="time">Week 1–4*</div></div>
+  <div class="step"><div class="dot">4</div><div><h3>Launch</h3><p>Final testing on mobile and desktop, then go live with domain, SSL, analytics and conversion tracking.</p></div><div class="time">Launch day</div></div>
+  <div class="step" style="border-bottom:none"><div class="dot">5</div><div><h3>Grow &amp; optimise</h3><p>Run Ads, SEO and social media. Monitor results, optimise continuously and send you regular reports.</p></div><div class="time">Ongoing</div></div>
+  <p class="small" style="margin-top:2mm">*Timeline depends on project size and how quickly content and feedback are shared.</p>
+
+  <div class="foot"><span>Sudharshan M S • Website Development &amp; Digital Marketing</span><span>07</span></div>
+</section>
+
+<!-- ============ 7. PRICING ============ -->
+<section class="page">
+  <div class="eyebrow">07 — Investment</div>
+  <h2>Packages &amp; pricing</h2>
+  <div class="bar"></div>
+  <p class="lead" style="margin-bottom:5mm">Choose the package that suits you. Every package can be customised; a final quote is confirmed after the discovery call.</p>
+
+  <h3 style="margin-bottom:3mm">Website development (one-time)</h3>
+  <table class="ptable">
+    <tr><th style="width:40%">Feature</th><th>Starter<small>Small business site</small></th><th class="pop">Growth ★<small>Most popular</small></th><th>Premium<small>Web app / advanced</small></th></tr>
+    <tr><td>Number of pages</td><td>Up to 5</td><td class="pop">Up to 10</td><td>Custom</td></tr>
+    <tr><td>Mobile-responsive custom design</td><td class="yes">✓</td><td class="pop yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Enquiry form, WhatsApp &amp; call buttons</td><td class="yes">✓</td><td class="pop yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Basic on-page SEO &amp; Google Analytics</td><td class="yes">✓</td><td class="pop yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Google Business Profile setup</td><td class="no">—</td><td class="pop yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Booking / menu / gallery / blog features</td><td class="no">—</td><td class="pop yes">✓</td><td class="yes">✓</td></tr>
+    <tr><td>Custom web app features (dashboards, logins)</td><td class="no">—</td><td class="pop no">—</td><td class="yes">✓</td></tr>
+    <tr><td>Revision rounds</td><td>2</td><td class="pop">3</td><td>4</td></tr>
+    <tr><td>Free support after launch</td><td>15 days</td><td class="pop">30 days</td><td>60 days</td></tr>
+    <tr><td>Typical delivery</td><td>1–2 weeks</td><td class="pop">2–3 weeks</td><td>4+ weeks</td></tr>
+    <tr class="price"><td>Investment</td><td><span class="ph">₹ [XX,XXX]</span></td><td class="pop"><span class="ph">₹ [XX,XXX]</span></td><td><span class="ph">From ₹ [XX,XXX]</span></td></tr>
+  </table>
+
+  <div class="foot"><span>Sudharshan M S • Website Development &amp; Digital Marketing</span><span>08</span></div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">07 — Investment (continued)</div>
+  <h2>Digital marketing plans</h2>
+  <div class="bar"></div>
+  <p class="lead" style="margin-bottom:5mm">Monthly retainers to bring a steady flow of the right visitors and leads to your business. Pick one service or combine several.</p>
+  <h3 style="margin:0 0 3mm">Digital marketing (monthly retainer)</h3>
+  <table class="ptable">
+    <tr><th style="width:40%">Service</th><th>What's included</th><th style="width:26%">Monthly fee</th></tr>
+    <tr><td><b>Google Ads management</b></td><td style="text-align:left">Setup, keywords, ads, tracking, optimisation, monthly report</td><td><span class="ph">₹ [X,XXX] / mo</span></td></tr>
+    <tr><td><b>Meta Ads management</b></td><td style="text-align:left">Targeting, creatives guidance, lead/traffic campaigns, retargeting</td><td><span class="ph">₹ [X,XXX] / mo</span></td></tr>
+    <tr><td><b>SEO</b></td><td style="text-align:left">On-page, technical &amp; local SEO, content plan, ranking report</td><td><span class="ph">₹ [X,XXX] / mo</span></td></tr>
+    <tr><td><b>Social media management</b></td><td style="text-align:left"><span class="ph">[XX]</span> posts/month, captions, scheduling, monthly summary</td><td><span class="ph">₹ [X,XXX] / mo</span></td></tr>
+    <tr class="price"><td>Complete Growth Bundle</td><td style="text-align:left;font-weight:600;font-size:9pt">Any 3+ services together</td><td><span class="ph">Save [XX]%</span></td></tr>
+  </table>
+  <p class="small" style="margin-top:3mm">Ad budgets (paid directly to Google / Meta) are separate from management fees. Domain and hosting are billed at actual cost. Prices exclude GST where applicable.</p>
+
+  <h3 style="margin:7mm 0 3mm">Recommended combinations</h3>
+  <div class="grid3">
+    <div class="card" style="border-top:1.2mm solid var(--navy)"><div class="eyebrow" style="color:var(--navy)">Launch Kit</div><p class="small">Starter website + Google Business Profile + 1 month of Google Ads, to get a new business online and enquiries coming in fast.</p><b class="ph">₹ [XX,XXX]</b></div>
+    <div class="card" style="border-top:1.2mm solid var(--orange)"><div class="eyebrow">Growth Kit ★</div><p class="small">Growth website + Google Ads + social media management, for businesses ready to grow steadily.</p><b class="ph">₹ [XX,XXX] + ₹ [X,XXX]/mo</b></div>
+    <div class="card" style="border-top:1.2mm solid var(--green)"><div class="eyebrow" style="color:var(--green)">Full Growth</div><p class="small">Premium website + Google Ads + Meta Ads + SEO + social media, a complete hands-off marketing setup.</p><b class="ph">Custom quote</b></div>
+  </div>
+
+  <div class="callout"><b>Recommended ad budget:</b> to see meaningful results, we suggest a starting ad spend of at least <span class="ph">₹ [X,XXX]</span> per month per platform, paid directly to Google or Meta. We'll suggest the right budget for your goals during the discovery call.</div>
+
+  <div class="foot"><span>Sudharshan M S • Website Development &amp; Digital Marketing</span><span>09</span></div>
+</section>
+
+<!-- ============ 8. WHY + TERMS ============ -->
+<section class="page">
+  <div class="eyebrow">08 — Why Work With Me</div>
+  <h2>Why choose me</h2>
+  <div class="bar"></div>
+  <div class="why" style="margin-bottom:8mm">
+    <div class="card"><h3>One partner, end to end</h3><p>Website, ads, SEO and social media from one person, so there are no gaps or blame-shifting between agencies.</p></div>
+    <div class="card"><h3>Proven across industries</h3><p>Delivered for wellness, transport, finance and restaurant businesses, each with different customers and goals.</p></div>
+    <div class="card"><h3>Built to generate leads</h3><p>Clear calls to action, enquiry tracking and campaigns tied to real business results, not just a nice-looking design.</p></div>
+    <div class="card"><h3>Direct communication</h3><p>You speak directly to the person doing the work. Fast replies, quick changes, no middlemen.</p></div>
+    <div class="card"><h3>Transparent &amp; honest</h3><p>Clear pricing, a written scope and regular reports, so you always know where your money goes.</p></div>
+    <div class="card"><h3>Support after launch</h3><p>Free support after launch, plus optional ongoing maintenance and growth services.</p></div>
+  </div>
+
+  <div class="eyebrow">09 — Terms</div>
+  <h2 style="font-size:20pt">Terms &amp; conditions</h2>
+  <div class="bar"></div>
+  <ul class="tick terms">
+    <li><b>Payment:</b> 50% advance to begin the project, 50% on completion before going live. Monthly retainers are billed in advance.</li>
+    <li><b>Timeline:</b> Starts once the advance and required content (logo, text, images, access) are received.</li>
+    <li><b>Revisions:</b> As listed in each package. Further changes or new features outside the agreed scope are quoted separately.</li>
+    <li><b>Ad spend:</b> Paid directly by the client to Google / Meta. Results depend on budget, market and competition, so no specific ranking or lead numbers are guaranteed.</li>
+    <li><b>Ownership:</b> On full payment, the client owns the website, domain and content.</li>
+    <li><b>Retainers:</b> Minimum <span class="ph">[3]</span>-month commitment for marketing services, then month-to-month with <span class="ph">[15]</span> days' notice.</li>
+    <li><b>Validity:</b> This proposal is valid for <span class="ph">[30]</span> days from the date shown on the cover.</li>
+  </ul>
+
+  <div class="foot"><span>Sudharshan M S • Website Development &amp; Digital Marketing</span><span>10</span></div>
+</section>
+
+<!-- ============ 9. NEXT STEPS / CONTACT ============ -->
+<section class="page closing">
+  <div class="eyebrow">10 — Next Steps</div>
+  <h2>Let's grow your business</h2>
+  <div class="bar"></div>
+  <p class="lead">Getting started is easy. Here is what happens next:</p>
+
+  <ol class="next" style="margin-bottom:8mm">
+    <li><b>Choose a package</b>, or tell me what you need and I'll put together a custom quote.</li>
+    <li><b>Book a short discovery call</b> to go over your goals, content and timeline.</li>
+    <li><b>Sign off this proposal</b> and pay the 50% advance.</li>
+    <li><b>Work begins.</b> You'll see the first preview within the agreed timeline.</li>
+  </ol>
+
+  <div class="grid2">
+    <div class="card"><h3>Contact</h3>
+      <p style="margin:2mm 0 1mm">📞 <span class="ph">[+91 XXXXX XXXXX]</span></p>
+      <p style="margin:0 0 1mm">✉️ <span class="ph">[email@example.com]</span></p>
+      <p style="margin:0 0 1mm">💬 WhatsApp: <span class="ph">[+91 XXXXX XXXXX]</span></p>
+      <p style="margin:0">📍 Bengaluru, India</p></div>
+    <div class="card"><h3>Online</h3>
+      <p style="margin:2mm 0 1mm">🔗 LinkedIn: <span class="ph">[linkedin.com/in/…]</span></p>
+      <p style="margin:0 0 1mm">🌐 Website: <span class="ph">[your-website.com]</span></p>
+      <p style="margin:0">📷 Instagram: <span class="ph">[@handle]</span></p></div>
+  </div>
+
+  <h3 style="margin-top:9mm">Acceptance</h3>
+  <p class="small" style="color:#9fb0cc">By signing below, both parties agree to the scope, pricing and terms in this proposal.</p>
+  <div class="sig">
+    <div><div class="line"></div><div class="lbl">Client name, signature &amp; date</div></div>
+    <div><div class="line"></div><div class="lbl">Sudharshan M S — signature &amp; date</div></div>
+  </div>
+
+  <div class="foot"><span>Thank you for your time and consideration.</span><span>11</span></div>
+</section>
+
+</body>
+</html>
