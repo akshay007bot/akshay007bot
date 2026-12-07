@@ -89,9 +89,9 @@ font_css = rd.font_face_css([fonts["display"], fonts["body"], fonts["label"]], c
 root = Path(idx["root"])
 IMG = HERE / "img"
 for s in scenes:
-    if s["type"] == "kinetic" and spec.get("kinsize"):
+    if s.get("type") == "kinetic" and spec.get("kinsize"):
         s.setdefault("size", spec["kinsize"])
-    for k in ("src", "bg"):
+    for k in ("src", "bg", "card", "photo"):
         v = s.get(k, "")
         if v.startswith("asset:"):
             s[k] = "file://" + str(root / "03_Brand_Assets" / v[6:])
@@ -99,8 +99,10 @@ for s in scenes:
             s[k] = "file://" + str(IMG / v[4:])
 data = {"colors": col, "fonts": fonts, "theme": theme, "logo": rd.pick_logo(c, col["bg"]), "tag": spec.get("tag", ""),
         "fine": spec.get("fine", ""), "dur": DUR, "overlay": spec.get("overlay", "dark"), "ailabel": spec.get("ailabel", "AI-generated visual"), "words": words,
+        "look": spec.get("look", c["slug"]), "adir": "file://" + str(root / "03_Brand_Assets"), "img": "file://" + str(IMG),
+        "total": sum(1 for s in scenes if s.get("num")),
         "scenes": [{k: v for k, v in s.items() if k not in ("vo", "pause", "cap")} for s in scenes]}
-html = (HERE / "template.html").read_text().replace("<!--FONTS-->", font_css).replace("/*DATA*/{}", json.dumps(data))
+html = (HERE / (spec.get("template", "template") + ".html")).read_text().replace("<!--FONTS-->", font_css).replace("/*DATA*/{}", json.dumps(data))
 page = OUT / "index.html"
 page.write_text(html)
 
@@ -129,8 +131,8 @@ mp4 = OUT / f"{spec['out']}.mp4"
 subprocess.run(["bash", str(CS / "finish.sh"), str(FR), str(AU / "vo_clean.wav"), str(AU / "music.wav"), str(mp4), str(DUR), str(a.fps)], check=True)
 
 # ---- 6. caption + QC + spec
-brief = {"client": c["slug"], "format": "reel", "headline": scenes[0].get("text", [""]),
-         "beats": [{"text": s.get("text", s.get("vo")), "vo": s["vo"]} for s in scenes], "caption": spec["caption"],
+brief = {"client": c["slug"], "format": "reel", "headline": scenes[0].get("text") or scenes[0].get("h", [""]),
+         "beats": [{"text": s.get("text", s.get("h", s.get("vo"))), "vo": s["vo"]} for s in scenes], "caption": spec["caption"],
          "confirm": spec.get("confirm", [])}
 caption = cap_mod.build(brief, c)
 own = qc_mod.headline_text(brief)
