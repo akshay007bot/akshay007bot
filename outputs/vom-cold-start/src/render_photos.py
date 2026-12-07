@@ -25,8 +25,9 @@ def scene(path, mode):
     im = Image.open(PH + path).convert("RGB")
     im = ImageOps.exif_transpose(im)
     SW, SH = int(W * 1.12), int(H * 1.12)
-    if mode == "fill":
-        plate = ImageOps.fit(im, (SW, SH), Image.LANCZOS, centering=(0.5, 0.5))
+    if mode.startswith("fill"):
+        cx = float(mode.split("@")[1]) if "@" in mode else 0.5
+        plate = ImageOps.fit(im, (SW, SH), Image.LANCZOS, centering=(cx, 0.5))
         return grade(plate)
     # framed: blurred dark backdrop + sharp panel
     bg = ImageOps.fit(im, (SW, SH), Image.BILINEAR).filter(ImageFilter.GaussianBlur(40))
@@ -76,9 +77,9 @@ WHITE = (255, 255, 255, 255); GREY = (200, 200, 200, 255); DIM = (150, 150, 150,
 # (start, end, photo, mode)
 SCENES = [
     (0.0, 6.75, "n881.img", "fill"),
-    (6.6, 12.75, "n159.img", "framed"),
-    (12.6, 18.55, "n24.img", "framed"),
-    (18.4, 25.0, "n771.img", "fill"),
+    (6.6, 12.75, "n122.img", "framed"),
+    (12.6, 18.55, "n847.img", "framed"),
+    (18.4, 25.0, "n123.img", "fill"),
     (29.2, 34.3, "n1.img", "framed"),
 ]
 # (start, end, items)
