@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import os
 import subprocess
 import sys
@@ -88,6 +89,8 @@ font_css = rd.font_face_css([fonts["display"], fonts["body"], fonts["label"]], c
 root = Path(idx["root"])
 IMG = HERE / "img"
 for s in scenes:
+    if s["type"] == "kinetic" and spec.get("kinsize"):
+        s.setdefault("size", spec["kinsize"])
     for k in ("src", "bg"):
         v = s.get(k, "")
         if v.startswith("asset:"):
@@ -132,7 +135,7 @@ brief = {"client": c["slug"], "format": "reel", "headline": scenes[0].get("text"
 caption = cap_mod.build(brief, c)
 own = qc_mod.headline_text(brief)
 c["used_hooks"] = [h for h in c.get("used_hooks", []) if qc_mod.norm(h) != qc_mod.norm(own)]   # don't match itself
-q = qc_mod.run(brief, c, caption, idx["used_text"].get(c["slug"], "").replace(own, " "), None)
+q = qc_mod.run(brief, c, caption, re.sub(re.escape(own.rstrip(".!? ")), " ", idx["used_text"].get(c["slug"], ""), flags=re.I), None)
 (OUT / "caption.txt").write_text(caption + "\n")
 vo = "\n".join(f"{m['start']:5.1f}s  {m['text']}" for m in marks)
 (OUT / "spec.md").write_text(f"""# {c['name']} · motion reel · {spec.get('date', '')}
