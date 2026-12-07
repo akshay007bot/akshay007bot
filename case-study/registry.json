@@ -1,0 +1,43 @@
+{
+ "note": "Reels already made. draft.py avoids these keywords and rotates the 50/50 layout; build.py appends each new reel.",
+ "reels": [
+  {
+   "slug": "mr-communications",
+   "client": "MR Communications",
+   "keyword": "BLIND SPOT",
+   "layout": "brand-world",
+   "concept": "Nobody was listening"
+  },
+  {
+   "slug": "annova-360",
+   "client": "Annova 360",
+   "keyword": "BLUEPRINT",
+   "layout": "alternate",
+   "concept": "Sell precision before the first brick"
+  },
+  {
+   "slug": "dr-lohit",
+   "client": "Dr. Lohit's Ayur Clinic",
+   "keyword": "TRUST",
+   "layout": "diagonal",
+   "concept": "The private journey (incognito)"
+  },
+  {
+   "slug": "organic-express",
+   "client": "Organic Express",
+   "keyword": "RECEIPT",
+   "layout": "split",
+   "concept": "The Receipt"
+  },
+  {
+   "slug": "globesome",
+   "client": "Globesome",
+   "keyword": "RIVER",
+   "layout": "alternate",
+   "concept": "Thirty years on India's wildest rivers, but the story lived in photo albums. We put it where travellers actually look."
+  }
+ ],
+ "reserved_keywords": {
+  "JUMP": "adventure-island-rishikesh (queued concept: 219 metres)"
+ }
+}
