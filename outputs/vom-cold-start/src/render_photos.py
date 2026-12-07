@@ -75,11 +75,11 @@ def text_layer(items):
 WHITE = (255, 255, 255, 255); GREY = (200, 200, 200, 255); DIM = (150, 150, 150, 255)
 # (start, end, photo, mode)
 SCENES = [
-    (0.0, 6.75, "019.img", "fill"),
-    (6.6, 12.75, "008.img", "framed"),
-    (12.6, 18.55, "007.img", "framed"),
-    (18.4, 25.0, "036.img", "fill"),
-    (29.2, 34.3, "001.img", "framed"),
+    (0.0, 6.75, "n881.img", "fill"),
+    (6.6, 12.75, "n159.img", "framed"),
+    (12.6, 18.55, "n24.img", "framed"),
+    (18.4, 25.0, "n771.img", "fill"),
+    (29.2, 34.3, "n1.img", "framed"),
 ]
 # (start, end, items)
 TEXTS = [
@@ -105,6 +105,7 @@ texts = [(s, e) + text_layer(it) for s, e, it in TEXTS]
 yy, xx = np.mgrid[0:H, 0:W]
 vig = 1 - 0.55 * (((xx - W/2) / (W * 0.75)) ** 2 + ((yy - H/2) / (H * 0.7)) ** 2)
 vig = np.clip(vig, 0.25, 1).astype(np.float32)
+TOPGRAD = np.clip(0.38 + 0.62 * (yy / (H * 0.48)), 0, 1).astype(np.float32)
 grain = [rng.normal(0, 0.035, (H // 2, W // 2)).astype(np.float32) for _ in range(6)]
 
 def ramp(t, s, e, fi=0.45, fo=0.45):
@@ -128,6 +129,7 @@ for n in range(N):
         crop = Image.fromarray(pl[y0:y0 + ch, x0:x0 + cw]).resize((W, H), Image.BILINEAR)
         frame = frame * (1 - a) + np.asarray(crop) * a if a < 1 else np.asarray(crop).copy()
     frame = frame * vig
+    if t < 6.9: frame = frame * TOPGRAD   # darken bright foggy sky behind opening text
     # charcoal grade matched to the original cut: dim highlights, deep smooth shadows, soft halation
     frame = 0.95 * np.clip(frame, 0, 1) ** 1.65
     hi = np.clip(frame - 0.45, 0, 1)
