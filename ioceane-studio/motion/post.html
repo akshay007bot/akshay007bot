@@ -313,7 +313,7 @@ function render(t) {
     const vis = t >= s.t0 - .02 && t < s.t1; s.el.style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
     const out = P(t, s.t1 - .3, .3);
     s.el.style.opacity = 1 - out; s.el.style.transform = `translateY(${-out * 40}px)`; s.el.style.filter = `blur(${out * 10}px)`;
-    const span = Math.max(.5, Math.min(1.6, (s.speakEnd - s.t0) * .6)), n = s.items.length;
+    const span = Math.max(.4, Math.min(1.6, (s.speakEnd - s.t0) * .6, s.t1 - s.t0 - 1.1)), n = s.items.length;
     s.items.forEach((e, k) => { const st = s.t0 + .08 + (k / Math.max(1, n)) * span, x = P(t, st, e.classList.contains('hw') ? .45 : .6);
       e.style.opacity = eo(x); e.style.transform = `translateY(${(1 - eo(x)) * (e.classList.contains('hw') ? 50 : 36)}px)`; e.style.filter = `blur(${(1 - x) * 10}px)`; });
     s.el.querySelectorAll('.cnt').forEach(c => { const n = +c.dataset.n, x = eo(P(t, s.t0 + .2, Math.min(1.6, s.speakEnd - s.t0))); c.textContent = Math.round(n * x).toLocaleString('en-IN'); });
