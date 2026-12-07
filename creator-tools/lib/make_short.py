@@ -48,11 +48,11 @@ def write_script(topic, model, seconds):
     return text
 
 
-def speak(text, voice, out_mp3):
+def speak(text, voice, out_mp3, rate="+0%"):
     try:
         import edge_tts
 
-        asyncio.run(edge_tts.Communicate(text, voice).save(out_mp3))
+        asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(out_mp3))
         if os.path.getsize(out_mp3) > 0:
             return out_mp3
     except Exception as e:  # offline or blocked: use Kokoro locally
@@ -74,7 +74,13 @@ def ass_time(t):
     return f"{int(h)}:{int(m):02}:{s:05.2f}"
 
 
-def captions(audio, ass_path, words_per_line=3):
+THEMES = {
+    "red": ("&H00D7FF&", "gradients=s=1080x1920:c0=0x0B0B1A:c1=0xB3122E:c2=0x111111:speed=0.015"),
+    "mono": ("&H8A8A8A&", "gradients=s=1080x1920:c0=0x000000:c1=0x262626:c2=0x0B0B0B:speed=0.006"),
+}
+
+
+def captions(audio, ass_path, words_per_line=3, highlight="&H00D7FF&"):
     from faster_whisper import WhisperModel
 
     model = WhisperModel(os.environ.get("WHISPER_MODEL", "base"), device="cpu", compute_type="int8")
@@ -93,7 +99,7 @@ def captions(audio, ass_path, words_per_line=3):
         group = words[i : i + words_per_line]
         for j, w in enumerate(group):  # highlight the word being spoken
             parts = [
-                ("{\\c&H00D7FF&}" + g.word.strip().upper() + "{\\c&HFFFFFF&}") if k == j else g.word.strip().upper()
+                ("{\\c" + highlight + "}" + g.word.strip().upper() + "{\\c&HFFFFFF&}") if k == j else g.word.strip().upper()
                 for k, g in enumerate(group)
             ]
             end = group[j + 1].start if j + 1 < len(group) else w.end
@@ -102,12 +108,12 @@ def captions(audio, ass_path, words_per_line=3):
         f.write(header + "\n".join(lines) + "\n")
 
 
-def render(audio, ass_path, bg, out):
+def render(audio, ass_path, bg, out, gradient=THEMES["red"][1]):
     if bg:
         src = ["-stream_loop", "-1", "-i", bg]
         vf = "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
     else:
-        src = ["-f", "lavfi", "-i", "gradients=s=1080x1920:c0=0x0B0B1A:c1=0xB3122E:c2=0x111111:speed=0.015"]
+        src = ["-f", "lavfi", "-i", gradient]
         vf = ""
     vf += f"ass={ass_path}"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *src, "-i", audio, "-map", "0:v", "-map", "1:a",
@@ -125,6 +131,8 @@ def main():
     p.add_argument("--seconds", type=int, default=30)
     p.add_argument("--model", default=os.environ.get("OLLAMA_MODEL", "llama3.2:3b"))
     p.add_argument("--out", default="short.mp4")
+    p.add_argument("--theme", choices=sorted(THEMES), default="red", help="mono = black/white, grey highlight")
+    p.add_argument("--rate", default="+0%", help="voice speed, e.g. -10%% for calmer")
     a = p.parse_args()
     if not a.topic and not a.script:
         p.error("give a topic or --script file")
@@ -134,10 +142,11 @@ def main():
     print("[script]\n" + text + "\n")
     with open(os.path.splitext(a.out)[0] + ".txt", "w") as f:
         f.write(text + "\n")
-    audio = speak(text, a.voice, os.path.join(work, "voice.mp3"))
+    audio = speak(text, a.voice, os.path.join(work, "voice.mp3"), a.rate)
+    hl, grad = THEMES[a.theme]
     ass = os.path.join(work, "captions.ass")
-    captions(audio, ass)
-    render(audio, ass, a.bg, a.out)
+    captions(audio, ass, highlight=hl)
+    render(audio, ass, a.bg, a.out, grad)
     shutil.rmtree(work, ignore_errors=True)
     print(f"[done] {a.out}")
 
