@@ -107,6 +107,21 @@ svg.links{position:absolute;inset:0}
 .cta .h{font-family:var(--display);font-weight:800;font-size:96px;margin-top:70px;line-height:1.05;letter-spacing:-.02em}
 .cta .pill{margin-top:50px;background:var(--accent);color:var(--bg);border-radius:999px;padding:30px 56px;font-size:50px;font-weight:800}
 .cta .web{margin-top:28px;font-size:40px;color:var(--muted);font-weight:600}
+/* photo backgrounds */
+#photos{position:absolute;inset:0}
+.ph{position:absolute;inset:0;opacity:0;overflow:hidden}
+.ph img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover}
+.ph .ov{position:absolute;inset:0}
+.dark .ph .ov{background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.25) 30%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.88) 100%)}
+.light .ph .ov{background:linear-gradient(180deg,rgba(250,246,236,.94) 0%,rgba(250,246,236,.6) 30%,rgba(250,246,236,0) 50%,rgba(250,246,236,.1) 72%,rgba(250,246,236,.85) 100%)}
+.ph .lbl{position:absolute;right:40px;bottom:30px;font:500 20px var(--label);letter-spacing:.12em;color:rgba(255,255,255,.65);text-transform:uppercase}
+.light .ph .lbl{color:rgba(30,26,23,.55)}
+.scene.top{justify-content:flex-start;padding-top:40px}
+.scene.bottom{justify-content:flex-end;padding-bottom:30px}
+.scene.bottom .kin,.scene.top .kin{text-align:left;width:100%}
+.hasph #cap span:not(.on){text-shadow:0 2px 18px rgba(0,0,0,.7)}
+.light.hasph #cap span:not(.on){text-shadow:0 2px 18px rgba(255,255,255,.8)}
+.dark .kin{text-shadow:0 4px 40px rgba(0,0,0,.55)}
 /* theme: estate (light) */
 .estate #cap span{color:#1D1A17}
 .estate .kin{font-weight:500}
@@ -117,6 +132,7 @@ svg.links{position:absolute;inset:0}
 </style></head>
 <body><div id="stage">
   <div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grid"></div><div id="motes"></div></div>
+  <div id="photos"></div>
   <div id="world"></div>
   <div id="flash"></div>
   <div id="head"><img id="logo"><div class="tag" id="tag"></div></div>
@@ -190,8 +206,12 @@ function build() {
   const motes = $('#motes');
   for (let i = 0; i < 46; i++) { const m = document.createElement('div'); m.className = 'mote'; const s = 3 + rnd() * 7;
     m.style.width = m.style.height = s + 'px'; m.dataset.x = rnd() * 1080; m.dataset.y = rnd() * 1920; m.dataset.v = 20 + rnd() * 50; m.dataset.o = .15 + rnd() * .35; m.dataset.p = rnd() * 6; motes.appendChild(m); }
-  const W = $('#world');
-  D.scenes.forEach((s, i) => { const el = document.createElement('div'); el.className = 'scene'; el.id = 's' + i; el.innerHTML = SCENES[s.type].html(s); W.appendChild(el); s.el = el; });
+  const W = $('#world'), PH = $('#photos');
+  $('#stage').classList.add(D.overlay || 'dark');
+  if (D.scenes.some(s => s.bg)) $('#stage').classList.add('hasph');
+  D.scenes.forEach((s, i) => { if (s.bg) { const d = document.createElement('div'); d.className = 'ph';
+      d.innerHTML = `<img src="${s.bg}"><div class="ov"></div>${s.ai !== false ? `<div class="lbl">${D.ailabel || 'AI-generated visual'}</div>` : ''}`; PH.appendChild(d); s.ph = d; } });
+  D.scenes.forEach((s, i) => { const el = document.createElement('div'); el.className = 'scene' + (s.pos ? ' ' + s.pos : ''); el.id = 's' + i; el.innerHTML = SCENES[s.type].html(s); W.appendChild(el); s.el = el; });
 }
 function kinHTML(lines, accentFrom = 1) {
   let k = 0;
@@ -313,6 +333,11 @@ function render(t) {
   document.querySelectorAll('.mote').forEach(m => { const y = ((+m.dataset.y - t * m.dataset.v) % 1920 + 1920) % 1920;
     m.style.transform = `translate(${+m.dataset.x + Math.sin(t + +m.dataset.p) * 20}px,${y}px)`; m.style.opacity = m.dataset.o * (.6 + .4 * Math.sin(t * 2 + +m.dataset.p)); });
   $('#bar').style.width = (t / D.dur * 100) + '%';
+  // photo layers: crossfade + slow Ken Burns
+  D.scenes.forEach((s, i) => { if (!s.ph) return; const a = P(t, s.t0 - .15, .45), b = 1 - P(t, s.t1 - .1, .45);
+    const o = i === D.scenes.length - 1 ? a : Math.min(a, b); s.ph.style.opacity = o; s.ph.style.visibility = o > 0 ? 'visible' : 'hidden';
+    if (o > 0) { const l = P(t, s.t0 - .15, s.t1 - s.t0 + .6), dir = i % 2 ? 1 : -1;
+      s.ph.querySelector('img').style.transform = `scale(${1.02 + .12 * l}) translate(${dir * (l - .5) * 2.2}%,${(.5 - l) * 1.6}%)`; } });
   // scenes + transitions
   let flash = 0, punch = 0;
   D.scenes.forEach((s, i) => {

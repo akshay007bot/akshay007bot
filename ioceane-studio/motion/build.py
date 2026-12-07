@@ -86,11 +86,16 @@ col.pop("check", None)
 fonts = c["fonts"]
 font_css = rd.font_face_css([fonts["display"], fonts["body"], fonts["label"]], c.get("assets_dir"))
 root = Path(idx["root"])
+IMG = HERE / "img"
 for s in scenes:
-    if s.get("src", "").startswith("asset:"):
-        s["src"] = "file://" + str(root / "03_Brand_Assets" / s["src"][6:])
+    for k in ("src", "bg"):
+        v = s.get(k, "")
+        if v.startswith("asset:"):
+            s[k] = "file://" + str(root / "03_Brand_Assets" / v[6:])
+        elif v.startswith("img:"):
+            s[k] = "file://" + str(IMG / v[4:])
 data = {"colors": col, "fonts": fonts, "theme": theme, "logo": rd.pick_logo(c, col["bg"]), "tag": spec.get("tag", ""),
-        "fine": spec.get("fine", ""), "dur": DUR, "words": words,
+        "fine": spec.get("fine", ""), "dur": DUR, "overlay": spec.get("overlay", "dark"), "ailabel": spec.get("ailabel", "AI-generated visual"), "words": words,
         "scenes": [{k: v for k, v in s.items() if k not in ("vo", "pause", "cap")} for s in scenes]}
 html = (HERE / "template.html").read_text().replace("<!--FONTS-->", font_css).replace("/*DATA*/{}", json.dumps(data))
 page = OUT / "index.html"
