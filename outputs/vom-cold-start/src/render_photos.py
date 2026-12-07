@@ -75,22 +75,17 @@ def text_layer(items):
 WHITE = (255, 255, 255, 255); GREY = (200, 200, 200, 255); DIM = (150, 150, 150, 255)
 # (start, end, photo, mode)
 SCENES = [
-    (0.0, 2.95, "003.img", "fill"),
-    (2.8, 4.85, "019.img", "fill"),
-    (4.7, 6.75, "020.img", "fill"),
-    (6.6, 9.75, "049.img", "framed"),
-    (9.6, 12.75, "008.img", "framed"),
-    (12.6, 15.65, "007.img", "framed"),
-    (15.5, 18.55, "087.img", "framed"),
-    (18.4, 21.85, "036.img", "fill"),
-    (21.7, 25.0, "110.img", "fill"),
+    (0.0, 6.75, "019.img", "fill"),
+    (6.6, 12.75, "008.img", "framed"),
+    (12.6, 18.55, "007.img", "framed"),
+    (18.4, 25.0, "036.img", "fill"),
     (29.2, 34.3, "001.img", "framed"),
 ]
 # (start, end, items)
 TEXTS = [
     (0.25, 2.6, [("EXHIBIT 002  ·  LETTERS FROM YOUR CAR", F_MONO, 22, 0.07, DIM, 3, ""),
-                 ("Dear Owner,", F_DISP, 56, 0.40, WHITE, 0, ""),
-                 ("Your car has something to tell you.", F_BODY, 38, 0.445, GREY, 0, "")]),
+                 ("Dear Owner,", F_DISP, 56, 0.27, WHITE, 0, ""),
+                 ("Your car has something to tell you.", F_BODY, 38, 0.315, GREY, 0, "")]),
     (3.0, 6.45, [("COLD", F_DISP, 120, 0.15, WHITE, 14, ""), ("START.", F_DISP, 120, 0.15 + 0.085, WHITE, 14, ""),
                  ("PUNE  ·  DECEMBER MORNINGS", F_MONO, 24, 0.30, GREY, 4, "")]),
     (7.0, 12.4, [("BATTERY  ·  SHORT TRIPS", F_MONO, 24, 0.73, DIM, 4, ""),
@@ -126,14 +121,20 @@ for n in range(N):
         if not (s <= t <= e): continue
         # fades: hard black only at 25.0 / 30.0 / 34.3 boundaries, otherwise cross-dissolve 0.15s overlap
         a = ramp(t, s, e, 0.15 if s > 0.1 and s not in (29.2,) else 0.6, 0.6 if e in (25.0, 34.3) else 0.15)
-        p = (t - s) / (e - s); z = 1.12 - 0.10 * p          # slow push-in
+        p = (t - s) / (e - s); z = 1.12 - 0.08 * p          # slow push-in
         SH_, SW_ = pl.shape; cw, ch = int(SW_ / z * (W / (W * 1.12)) * 1.12 / 1.12), 0
         cw = int(W * 1.12 / z); ch = int(H * 1.12 / z)
         x0, y0 = (SW_ - cw) // 2, (SH_ - ch) // 2
         crop = Image.fromarray(pl[y0:y0 + ch, x0:x0 + cw]).resize((W, H), Image.BILINEAR)
         frame = frame * (1 - a) + np.asarray(crop) * a if a < 1 else np.asarray(crop).copy()
     frame = frame * vig
-    g = grain[n % 6]; frame = frame + np.kron(g, np.ones((2, 2), np.float32)) * (frame > 0.002)
+    # charcoal grade matched to the original cut: dim highlights, deep smooth shadows, soft halation
+    frame = 0.95 * np.clip(frame, 0, 1) ** 1.65
+    hi = np.clip(frame - 0.45, 0, 1)
+    small = Image.fromarray((hi * 255).astype(np.uint8)).resize((W // 8, H // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6))
+    glow = np.asarray(small.resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
+    frame = np.clip(frame + 0.35 * glow, 0, 0.80)
+    g = grain[n % 6]; frame = frame + 0.25 * np.kron(g, np.ones((2, 2), np.float32)) * (frame > 0.002)
     rgb = np.repeat(np.clip(frame, 0, 1)[..., None], 3, axis=2)
     for s, e, a, sh in texts:
         k = ramp(t, s, e, 0.5, 0.4)
