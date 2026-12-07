@@ -16,3 +16,6 @@ Rebuild: `python src/vo.py bm_george vo2/g 1.0 < src/script.txt` (in /opt/creato
 
 ## v6 (client picks)
 Client chose 3 Bugatti photos: #122 steering column (battery line), #847 gauges (idle line), #123 START button (slow-start line). Opening (#881 Audi in fog) and DM card (#1 technicians) kept.
+
+## v7 (client: "remove the first Audi pic, just use [the 3 photos]")
+Only #123 START button (opener close-up + slow-start scene), #122 steering column, #847 gauges. Audi and technicians removed; DM card on black.
