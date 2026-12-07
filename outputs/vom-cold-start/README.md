@@ -10,3 +10,6 @@
 
 All audio made locally and free: voice = edge-tts en-GB-RyanNeural (earlier Kokoro take kept as `alt-kokoro-voice.mp4`); music and SFX synthesized from scratch, so there's no licensing or Content ID risk.
 Rebuild: `python src/vo.py bm_george vo2/g 1.0 < src/script.txt` (in /opt/creator/venv), then `python src/mix.py <workdir>`. Edit `src/script.txt` to change the words.
+
+## v3 — real photos (client feedback: "rest is fine, just use pictures from the gallery")
+`vom-cold-start-REAL-PHOTOS.mp4` — same voiceover, music and VOM logo cards; every AI visual replaced with photos from the client's "VOM Car Pix" iCloud album (photos 003, 019, 020, 049, 008, 007, 087, 036, 110, 001 in album order), graded B&W per the brand book. Type: Michroma (display), Inter (body), JetBrains Mono (labels). Built with `src/render_photos.py`.
