@@ -19,3 +19,6 @@ Client chose 3 Bugatti photos: #122 steering column (battery line), #847 gauges 
 
 ## v7 (client: "remove the first Audi pic, just use [the 3 photos]")
 Only #123 START button (opener close-up + slow-start scene), #122 steering column, #847 gauges. Audi and technicians removed; DM card on black.
+
+## v8 — FINAL (vom-cold-start-FINAL-v8.mp4)
+Client notes: start with the steering pic; no boxes (all full-bleed, uniform); only the 3 Bugatti photos. Tight VO timing (no dead air), crossfades, self-drawn VOM cards, sharper resize from originals. Built with `src/build_v8.py`.
