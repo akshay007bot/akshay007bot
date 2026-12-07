@@ -22,3 +22,6 @@ Only #123 START button (opener close-up + slow-start scene), #122 steering colum
 
 ## v8 — FINAL (vom-cold-start-FINAL-v8.mp4)
 Client notes: start with the steering pic; no boxes (all full-bleed, uniform); only the 3 Bugatti photos. Tight VO timing (no dead air), crossfades, self-drawn VOM cards, sharper resize from originals. Built with `src/build_v8.py`.
+
+## v9 — FINAL (vom-cold-start-FINAL-v9.mp4)
+Less crop: photos shown near full width, feathered top/bottom into a blurred copy (no box edges). Built with `src/build_v9.py`.
