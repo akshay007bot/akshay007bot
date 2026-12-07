@@ -213,7 +213,7 @@ const SCENES = {
     html: s => `${s.label ? `<div class="label">${s.label}</div>` : ''}<div class="chips">` + s.items.map(it => `<div class="chip"><div class="bar"></div>${svg(it.icon || 'check', 'var(--accent)')}<span>${it.text}</span></div>`).join('') + '</div>',
     run(s, t) {
       const cs = s.el.querySelectorAll('.chip'), st = Math.min(.55, (s.speakEnd - s.t0) / (cs.length + .5));
-      cs.forEach((c, i) => { const a = s.t0 + .15 + i * st, x = eb(P(t, a, .55)); c.style.opacity = clamp(x * 1.5); c.style.transform = `translateX(${(1 - x) * -140}px)`;
+      cs.forEach((c, i) => { const a = s.t0 + .02 + i * st, x = eb(P(t, a, .45)); c.style.opacity = clamp(x * 1.5); c.style.transform = `translateX(${(1 - x) * -140}px)`;
         c.querySelector('.bar').style.transform = `scaleY(${eo(P(t, a + .15, .4))})`; drawSet(c, eo(P(t, a + .1, .7))); });
       const lb = s.el.querySelector('.label'); if (lb) lb.style.opacity = eo(P(t, s.t0, .4));
     }
@@ -227,7 +227,7 @@ const SCENES = {
       return h + '</div>' + (s.sub ? `<div class="sub">${s.sub}</div>` : ''); },
     run(s, t, l) {
       const ics = s.el.querySelectorAll('.ic'), st = Math.min(.6, (s.speakEnd - s.t0) / (ics.length + 1));
-      ics.forEach((c, i) => { const a = s.t0 + .1 + i * st, x = eb(P(t, a, .5)); c.style.opacity = clamp(x * 1.4); c.style.transform = `scale(${.4 + .6 * x})`; drawSet(c, eo(P(t, a + .1, .8)));
+      ics.forEach((c, i) => { const a = s.t0 + .02 + i * st, x = eb(P(t, a, .45)); c.style.opacity = clamp(x * 1.4); c.style.transform = `scale(${.4 + .6 * x})`; drawSet(c, eo(P(t, a + .1, .8)));
         const rg = c.querySelector('.ring'), ph = ((t - a) * .9) % 1; rg.style.transform = `scale(${1 + ph * .5})`; rg.style.opacity = t > a ? (1 - ph) * .7 : 0; });
       s.el.querySelectorAll('line').forEach((ln, i) => { ln.style.strokeDashoffset = -t * 60; ln.style.opacity = eo(P(t, s.t0 + .3 + i * st, .4)); });
       const hub = s.el.querySelector('.hub'); if (hub) { const x = eb(P(t, s.t0 + st * ics.length, .5)); hub.style.transform = `scale(${x})`; }
@@ -242,7 +242,7 @@ const SCENES = {
       const x = ex(P(t, s.t0 + .1, 1.4)), v = s.n * x; const C = 2 * Math.PI * 350;
       s.el.querySelector('.n').textContent = (s.prefix || '') + (s.decimals ? v.toFixed(s.decimals) : Math.round(v).toLocaleString('en-IN')) + (s.suffix || '');
       const arc = s.el.querySelector('.arc'); arc.style.strokeDasharray = C; arc.style.strokeDashoffset = C * (1 - x);
-      const c = s.el.querySelector('.count'); const y = eb(P(t, s.t0, .5)); c.style.transform = `scale(${.6 + .4 * y})`; c.style.opacity = clamp(y * 1.5);
+      const c = s.el.querySelector('.count'); const y = eb(P(t, s.t0, .4)); c.style.transform = `scale(${.6 + .4 * y})`; c.style.opacity = clamp(y * 1.5);
       s.el.querySelectorAll('.fact').forEach((f, i) => { const z = eb(P(t, s.t0 + .9 + i * .3, .5)); f.style.opacity = clamp(z * 1.4); f.style.transform = `translateY(${(1 - z) * 80}px)`; });
       const lb = s.el.querySelector('.label'); if (lb) lb.style.opacity = eo(P(t, s.t0, .4));
     }
@@ -260,9 +260,9 @@ const SCENES = {
   chat: {
     html: s => `<div class="phone"><div class="top"><i></i>${s.title || 'Coordinator'}</div>` + s.bubbles.map(b => `<div class="dots"><b></b><b></b><b></b></div><div class="bub ${b.me ? 'me' : 'them'}">${b.text}</div>`).join('') + '</div>',
     run(s, t) {
-      const ph = s.el.querySelector('.phone'), y = eo(P(t, s.t0, .6)); ph.style.transform = `translateY(${(1 - y) * 400}px)`; ph.style.opacity = y;
+      const ph = s.el.querySelector('.phone'), y = eo(P(t, s.t0, .35)); ph.style.transform = `translateY(${(1 - y) * 400}px)`; ph.style.opacity = y;
       const bs = s.el.querySelectorAll('.bub'), ds = s.el.querySelectorAll('.dots'), st = (s.speakEnd - s.t0 - .3) / bs.length;
-      bs.forEach((b, i) => { const a = s.t0 + .4 + i * st, typing = !bs[i].classList.contains('me') ? .5 : 0;
+      bs.forEach((b, i) => { const a = s.t0 + .25 + i * st, typing = !bs[i].classList.contains('me') ? .5 : 0;
         const d = ds[i]; const showDots = t > a && t < a + typing; d.style.display = showDots ? 'flex' : 'none';
         d.querySelectorAll('b').forEach((q, k) => q.style.transform = `translateY(${Math.sin((t * 8) - k) * 6}px)`);
         const x = eb(P(t, a + typing, .4)); b.style.display = t >= a + typing ? 'block' : 'none'; b.style.transform = `scale(${.6 + .4 * x})`; b.style.transformOrigin = b.classList.contains('me') ? '100% 100%' : '0 100%'; });

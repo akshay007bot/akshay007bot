@@ -47,6 +47,21 @@ if not (a.reuse_audio and (AU / "marks.json").exists()):
                     str(spec.get("speed", 1.05))], check=True, env=VENV)
 marks = json.loads((AU / "marks.json").read_text())
 words = json.loads((AU / "words.json").read_text())
+# captions: the script's own words (correct spelling), timed by Whisper where counts match, else by length
+def align(words, marks, scenes):
+    out = []
+    for m, sc in zip(marks, scenes):
+        toks = (sc.get("cap") or sc["vo"]).split()
+        ws = [w for w in words if m["start"] - .15 <= (w["s"] + w["e"]) / 2 <= m["end"] + .15]
+        if len(ws) == len(toks):
+            out += [{"w": t, "s": w["s"], "e": w["e"]} for t, w in zip(toks, ws)]
+        else:
+            L = sum(len(t) + 1 for t in toks); x = m["start"]
+            for t in toks:
+                d = (m["end"] - m["start"]) * (len(t) + 1) / L
+                out.append({"w": t, "s": round(x, 2), "e": round(x + d, 2)}); x += d
+    return out
+words = align(words, marks, scenes)
 tail = spec.get("tail", 2.2)
 DUR = round(marks[-1]["end"] + tail, 2)
 for i, s in enumerate(scenes):
@@ -76,7 +91,7 @@ for s in scenes:
         s["src"] = "file://" + str(root / "03_Brand_Assets" / s["src"][6:])
 data = {"colors": col, "fonts": fonts, "theme": theme, "logo": rd.pick_logo(c, col["bg"]), "tag": spec.get("tag", ""),
         "fine": spec.get("fine", ""), "dur": DUR, "words": words,
-        "scenes": [{k: v for k, v in s.items() if k not in ("vo", "pause")} for s in scenes]}
+        "scenes": [{k: v for k, v in s.items() if k not in ("vo", "pause", "cap")} for s in scenes]}
 html = (HERE / "template.html").read_text().replace("<!--FONTS-->", font_css).replace("/*DATA*/{}", json.dumps(data))
 page = OUT / "index.html"
 page.write_text(html)
@@ -84,9 +99,12 @@ page.write_text(html)
 # ---- 4. preview sheet
 pts = [round((s["t0"] + s["t1"]) / 2 + .3, 2) for s in scenes]
 PV = OUT / "preview"
+PV.mkdir(exist_ok=True)
+for f in PV.glob("*.jpg"):
+    f.unlink()
 subprocess.run(["node", str(CS / "render.js"), str(page), str(PV), "preview", ",".join(map(str, pts))], check=True)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-pattern_type", "glob", "-i", str(PV / "p_*.jpg"), "-vf",
-                f"scale=270:-1,tile={len(pts)}x1", str(OUT / "preview_sheet.jpg")], check=True)
+                f"scale=270:-1,tile={len(pts)}x1", "-frames:v", "1", "-update", "1", str(OUT / "preview_sheet.jpg")], check=True)
 if a.preview:
     print("preview:", OUT / "preview_sheet.jpg")
     sys.exit()
@@ -107,7 +125,9 @@ brief = {"client": c["slug"], "format": "reel", "headline": scenes[0].get("text"
          "beats": [{"text": s.get("text", s.get("vo")), "vo": s["vo"]} for s in scenes], "caption": spec["caption"],
          "confirm": spec.get("confirm", [])}
 caption = cap_mod.build(brief, c)
-q = qc_mod.run(brief, c, caption, idx["used_text"].get(c["slug"], ""), None)
+own = qc_mod.headline_text(brief)
+c["used_hooks"] = [h for h in c.get("used_hooks", []) if qc_mod.norm(h) != qc_mod.norm(own)]   # don't match itself
+q = qc_mod.run(brief, c, caption, idx["used_text"].get(c["slug"], "").replace(own, " "), None)
 (OUT / "caption.txt").write_text(caption + "\n")
 vo = "\n".join(f"{m['start']:5.1f}s  {m['text']}" for m in marks)
 (OUT / "spec.md").write_text(f"""# {c['name']} · motion reel · {spec.get('date', '')}
