@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+{{ font_css | safe }}
+<style>
+:root{
+  --bg: {{ c.bg }}; --text: {{ c.text }}; --accent: {{ c.accent }}; --muted: {{ c.muted }};
+  --panel: {{ c.panel }}; --line: {{ c.line }}; --accent2: {{ c.accent2 }}; --box: {{ c.box }}; --pill: {{ c.pill }};
+  --display: '{{ f.display }}', serif; --body: '{{ f.body }}', sans-serif; --label: '{{ f.label }}', monospace;
+  --s: 1; --W: {{ W }}px; --H: {{ H }}px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden;background:var(--bg)}
+.page{position:relative;width:var(--W);height:var(--H);color:var(--text);font-family:var(--body);
+  display:flex;flex-direction:column;padding:calc(64px) calc(66px) calc(48px);overflow:hidden}
+.bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.bg img{width:100%;height:100%;object-fit:cover}
+.bg .shade{position:absolute;inset:0}
+.page>*:not(.bg):not(.tag){position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;min-height:90px}
+header .logo{height:84px;max-width:340px;object-fit:contain}
+header .wordmark{font-family:var(--display);font-size:34px;letter-spacing:.08em}
+.eyebrow{font-family:var(--label);font-size:calc(var(--s)*22px);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+main{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--s)*30px);overflow:hidden;min-height:0}
+h1{font-family:var(--display);font-size:calc(var(--s)*{{ h1size }}px);line-height:.98;letter-spacing:-.035em;font-weight:700}
+h1 .l{display:block;text-wrap:balance}
+.say{text-wrap:balance}
+h1 .accent{color:var(--accent)}
+.sub{font-size:calc(var(--s)*38px);line-height:1.35;color:var(--text);opacity:.88;max-width:95%}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--s)*18px)}
+.points.n1,.points.n3{grid-template-columns:1fr}
+.pt{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:calc(var(--s)*28px) calc(var(--s)*30px)}
+.pt .lab{font-family:var(--label);font-size:calc(var(--s)*20px);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.pt .tx{font-size:calc(var(--s)*32px);font-weight:700;line-height:1.22}
+.strip{font-family:var(--label);font-size:calc(var(--s)*21px);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:22px;border-bottom:1.5px solid var(--line)}
+.cta{align-self:flex-start;background:var(--accent);color:var(--bg);font-weight:700;font-size:calc(var(--s)*34px);
+  padding:calc(var(--s)*20px) calc(var(--s)*36px);border-radius:999px}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding-top:24px}
+footer .cred{font-family:var(--label);font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+footer .contact{font-weight:800;font-size:{{ 40 if contact|length < 40 else 32 }}px;color:var(--accent);text-align:right;letter-spacing:-.01em}
+.fine{font-size:17px;color:var(--muted);text-align:center;margin-top:16px;letter-spacing:.02em}
+.num{font-family:var(--display);font-size:calc(var(--s)*150px);color:var(--accent);line-height:.9}
+.swipe{font-family:var(--label);font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.pager{font-family:var(--label);font-size:20px;letter-spacing:.2em;color:var(--muted)}
+.tag{position:absolute;right:66px;top:170px;z-index:2;font-size:16px;padding:6px 12px;border-radius:8px;background:rgba(0,0,0,.45);color:#fff}
+
+/* ---------- BOLD (house style: dark, photo top, grid cards) ---------- */
+.theme-bold .bg .shade{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.05) 35%,var(--bg) 66%)}
+.theme-bold.noimg .bg{background:radial-gradient(1200px 800px at 85% 0%, color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%),var(--bg)}
+.theme-bold.noimg .bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:90px 90px;opacity:.35;mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.theme-bold.boxed h1 .l{display:inline;background:var(--accent);color:var(--bg);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .14em;line-height:1.2}
+.theme-bold.boxed h1 .l.accent{background:var(--text);color:var(--bg)}
+
+/* ---------- ESTATE (soft sky, centred mark, serif, numbered circles) ---------- */
+.theme-estate{color:var(--text)}
+.theme-estate .bg{background:linear-gradient(180deg,#E6E3F1 0%,#EFE2E4 28%,#F6E5D6 48%,var(--bg) 70%)}
+.theme-estate .bg img{position:absolute;bottom:0;height:52%;mask-image:linear-gradient(180deg,transparent,#000 22%)}
+.theme-estate header{flex-direction:column;justify-content:center;gap:10px}
+.theme-estate header .logo{height:120px}
+.theme-estate header .wordmark{color:var(--accent2);font-size:30px;letter-spacing:.32em}
+.theme-estate main{justify-content:center;padding-bottom:40px}
+.theme-estate.kind-item h1{font-size:calc(var(--s)*112px)}
+.theme-estate .sub{font-size:calc(var(--s)*42px)}
+.theme-estate .tag{top:auto;bottom:150px;left:66px;right:auto}
+.theme-estate h1{font-weight:500;letter-spacing:-.02em;line-height:1.02}
+.theme-estate h1 .accent{font-style:italic;color:var(--accent)}
+.theme-estate h1::before{content:"";display:block;width:110px;height:5px;background:var(--box);margin-bottom:26px}
+.theme-estate .points{grid-template-columns:1fr;gap:calc(var(--s)*14px)}
+.theme-estate .pt{background:none;border:0;padding:0;display:flex;align-items:center;gap:22px}
+.theme-estate .pt .lab{flex:none;width:calc(var(--s)*56px);height:calc(var(--s)*56px);border-radius:50%;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;letter-spacing:0;font-family:var(--display);font-size:calc(var(--s)*26px);margin:0}
+.theme-estate .pt .tx{font-family:var(--display);font-weight:400;font-size:calc(var(--s)*36px)}
+.theme-estate .cta{background:var(--box);color:#fff;border-radius:18px;font-family:var(--display);font-weight:500}
+.theme-estate .strip{display:flex;justify-content:space-around;background:rgba(255,255,255,.85);border-radius:18px;padding:18px;border:0;
+  font-family:var(--display);text-transform:none;letter-spacing:0;font-size:calc(var(--s)*24px);color:var(--text);text-align:center}
+.theme-estate .strip span{flex:1;border-right:1px solid #ddd;padding:0 8px}.theme-estate .strip span:last-child{border:0}
+.theme-estate footer{justify-content:center}
+.theme-estate footer .contact{font-family:var(--display);font-weight:500;background:var(--pill);color:#fff;padding:14px 28px;border-radius:999px;font-size:28px}
+.theme-estate .num{font-style:italic}
+
+/* ---------- ATELIER (monochrome gallery, exhibit labels, caps display) ---------- */
+.theme-atelier .bg{background:radial-gradient(900px 700px at 50% 30%,#141416,var(--bg) 70%)}
+.theme-atelier .bg img{filter:grayscale(1) contrast(1.1)}
+.theme-atelier .bg .shade{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 40%,rgba(0,0,0,.92) 72%)}
+.theme-atelier h1{text-transform:uppercase;font-weight:400;letter-spacing:.02em;line-height:1.12;font-size:calc(var(--s)*{{ (h1size*0.62)|int }}px)}
+.theme-atelier h1 .accent{color:var(--muted)}
+.theme-atelier .eyebrow{color:var(--muted)}
+.theme-atelier .sub{color:var(--muted);opacity:1;font-weight:300}
+.theme-atelier .pt{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 0}
+.theme-atelier .pt .lab{color:var(--muted)}
+.theme-atelier .pt .tx{font-weight:400;color:var(--text)}
+.theme-atelier .cta{background:var(--text);color:var(--bg);border-radius:0;font-family:var(--label);font-weight:500;letter-spacing:.2em;font-size:calc(var(--s)*24px);text-transform:uppercase}
+.theme-atelier footer .contact{color:var(--text);font-family:var(--label);font-weight:400;font-size:24px;letter-spacing:.08em}
+.theme-atelier .num{font-family:var(--label);font-size:calc(var(--s)*40px);letter-spacing:.3em;color:var(--muted)}
+
+/* ---------- REEL frame ---------- */
+.kind-beat{padding:220px 80px 360px}
+.kind-beat main{justify-content:center;align-items:center;text-align:center}
+.kind-beat .say{font-family:var(--display);font-size:calc(var(--s)*86px);line-height:1.08;font-weight:700;letter-spacing:-.02em;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);padding:28px 36px;border-radius:24px}
+.kind-beat .say .accent{color:var(--accent)}
+.theme-atelier.kind-beat .say{text-transform:uppercase;font-weight:400;font-size:calc(var(--s)*58px);background:none}
+</style></head>
+<body>
+<div class="page theme-{{ theme }} kind-{{ kind }} {{ 'noimg' if not bg_img else '' }} {{ 'boxed' if boxed else '' }}">
+  <div class="bg">{% if bg_img %}<img src="{{ bg_img }}">{% endif %}<div class="shade"></div></div>
+  {% if label_tag %}<div class="tag">{{ label_tag }}</div>{% endif %}
+  {% if kind != 'beat' %}
+  <header>
+    {% if logo %}<img class="logo" src="{{ logo }}">{% endif %}
+    {% if theme == 'estate' %}<div class="wordmark">{{ wordmark }}</div>{% if eyebrow %}<div class="eyebrow">{{ eyebrow }}</div>{% endif %}
+    {% else %}{% if not logo %}<div class="wordmark">{{ wordmark }}</div>{% endif %}<div class="eyebrow">{{ eyebrow }}</div>{% endif %}
+  </header>
+  {% endif %}
+  <main id="fit">
+    {% if kind == 'beat' %}
+      <div class="say">{% for l in lines %}<span class="l {{ 'accent' if loop.index > 1 else '' }}">{{ l }}</span>{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+    {% else %}
+      {% if num %}<div class="num">{{ num }}</div>{% endif %}
+      {% if lines %}<h1>{% for l in lines %}<span class="l {{ 'accent' if loop.index > 1 else '' }}">{{ l }}</span>{% if boxed and not loop.last %}<br>{% endif %}{% endfor %}</h1>{% endif %}
+      {% if sub %}<p class="sub">{{ sub }}</p>{% endif %}
+      {% if points %}<div class="points n{{ points|length }}">{% for p in points %}
+        <div class="pt">{% if p.label %}<div class="lab">{{ p.label }}</div>{% endif %}<div class="tx">{{ p.text }}</div></div>{% endfor %}</div>{% endif %}
+      {% if cta %}<div class="cta">{{ cta }}</div>{% endif %}
+      {% if strip %}<div class="strip">{% for s in strip %}<span>{{ s }}</span>{% if not loop.last and theme != 'estate' %} · {% endif %}{% endfor %}</div>{% endif %}
+      {% if swipe %}<div class="swipe">{{ swipe }}</div>{% endif %}
+    {% endif %}
+  </main>
+  {% if kind != 'beat' %}
+  <footer>
+    {% if theme != 'estate' %}<div class="cred">{% for c in cred %}{{ c }}<br>{% endfor %}{% if pager %}<span class="pager">{{ pager }}</span>{% endif %}</div>{% endif %}
+    {% if contact %}<div class="contact">{{ contact }}</div>{% endif %}
+  </footer>
+  {% if fine %}<div class="fine">{{ fine }}</div>{% endif %}
+  {% endif %}
+</div>
+<script>
+// auto-fit: shrink type until nothing overflows (stops at 62%)
+window.__fit = async () => {
+  await document.fonts.ready;
+  const m = document.getElementById('fit'); const root = document.documentElement;
+  let s = 1;
+  const over = () => m.scrollHeight > m.clientHeight + 1 || m.scrollWidth > m.clientWidth + 1;
+  while (over() && s > 0.62) { s -= 0.03; root.style.setProperty('--s', s.toFixed(2)); }
+  return {scale: +s.toFixed(2), overflow: over(),
+          fonts: [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family)};
+};
+</script>
+</body></html>

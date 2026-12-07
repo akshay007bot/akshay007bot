@@ -1,0 +1,22 @@
+client: mr
+format: static
+date: 2026-12-08
+concept: >
+  Body cameras, not radios, for the first time on the feed. Frames the camera as the shift's
+  witness for security teams. Every spec is from the brief.
+eyebrow: SECURITY · CAMPUSES · EVENTS
+headline: ["Every shift,", "on the record."]
+subhead: Body cameras that see the whole scene and keep it sealed. Specified and fitted for your team by M R Communications.
+points:
+  - {label: WIDE VIEW, text: "130–216° field of view"}
+  - {label: ENCRYPTED, text: "AES-256 encrypted footage"}
+  - {label: RUGGED, text: "IP68 sealed for rain and dust"}
+  - {label: STORAGE, text: "Docking stations up to 32TB"}
+strip: [Sales, Rental, Programming, Installation, Training, AMC]
+credentials: ["20+ years", "Authorised global dealer"]
+caption:
+  hook: Every shift, on the record 🎥
+  body: Body cameras that capture the whole scene, keep it encrypted and survive the weather.
+  bullets: ["130–216° field of view", "AES-256 encrypted footage", "IP68 sealed", "Docking up to 32TB"]
+  close: Running security for a campus, mall or event? Let's spec it together.
+  hashtags: ["#MRCommunications", "#BodyCamera", "#SecurityTeam", "#EventSecurity", "#Bengaluru"]
