@@ -10,3 +10,7 @@ A free creator stack is installed in `/opt/creator` by the cloud environment's s
 - Python tools live in `/opt/creator/venv` (faster-whisper, kokoro, edge-tts, rembg, auto-editor, yt-dlp, moviepy).
 - No GPU: avoid image/video diffusion here.
 - Outputs are lost when the session ends unless committed.
+
+## iOceane designer automations
+- `ln -sf $PWD/ioceane-studio/studio /usr/local/bin/studio`, then `studio init <client pack zip>`. See `ioceane-studio/README.md`.
+- Brief → `studio check` → `studio make`. Never send a deliverable without its `spec.md` QC and points to confirm.
