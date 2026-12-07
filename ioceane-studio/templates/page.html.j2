@@ -99,6 +99,8 @@ footer .contact{font-weight:800;font-size:{{ 40 if contact|length < 40 else 32 }
 .kind-beat .say{font-family:var(--display);font-size:calc(var(--s)*86px);line-height:1.08;font-weight:700;letter-spacing:-.02em;
   background:color-mix(in srgb,var(--bg) 78%,transparent);padding:28px 36px;border-radius:24px}
 .kind-beat .say .accent{color:var(--accent)}
+.kind-beat .beatfine{position:absolute;left:80px;right:80px;bottom:300px;z-index:2;font-size:26px;color:var(--text);opacity:.85}
+.kind-beat .say img.logo{height:90px;display:block;margin:0 auto 24px}
 .theme-atelier.kind-beat .say{text-transform:uppercase;font-weight:400;font-size:calc(var(--s)*58px);background:none}
 </style></head>
 <body>
@@ -132,6 +134,7 @@ footer .contact{font-weight:800;font-size:{{ 40 if contact|length < 40 else 32 }
     {% if contact %}<div class="contact">{{ contact }}</div>{% endif %}
   </footer>
   {% if fine %}<div class="fine">{{ fine }}</div>{% endif %}
+  {% elif fine %}<div class="fine beatfine">{{ fine }}</div>
   {% endif %}
 </div>
 <script>

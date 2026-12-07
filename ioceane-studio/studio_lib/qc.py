@@ -68,7 +68,7 @@ def run(brief: dict, client: dict, caption: str, used_text: str, render_report: 
         allow |= ngrams(p)
     if client["contact"].get("dm_word"):
         allow |= ngrams(f"DM {client['contact']['dm_word']} to book your site visit")
-    for r in client.get("required", []) + client.get("facts", []) + [client.get("what", "")]:
+    for r in client.get("required", []) + client.get("facts", []) + [client.get("what", ""), client.get("disclaimer") or ""]:
         allow |= ngrams(r)   # brief facts may repeat; hooks and phrasing may not
     for name in [client["name"]] + list(client.get("vo_replace", {}).values()):
         allow |= {g for g in ngrams(used_text) if norm(name) in g or g in norm(name)}
