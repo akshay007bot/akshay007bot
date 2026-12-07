@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Topic -> script (Ollama) -> voiceover (Edge-TTS, Kokoro fallback) -> word captions (faster-whisper) -> 9:16 MP4
+# Usage: make-short "topic" [--voice en-IN-PrabhatNeural] [--bg background.mp4] [--out short.mp4] [--script my_script.txt]
+exec /opt/creator/venv/bin/python "$(dirname "$(readlink -f "$0")")/../lib/make_short.py" "$@"
