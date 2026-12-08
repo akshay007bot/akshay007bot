@@ -65,9 +65,7 @@ def logo_wall(n, out):
         k = min(1, max(0, (t - 1.9) / .4))
         if k > 0:
             tt = tx.copy(); tt.putalpha(tt.split()[3].point(lambda v: int(v * k))); fr.alpha_composite(tt)
-        z = 1 + .04 * fi / n; fr = fr.resize((int(W * z), int(H * z)), Image.BICUBIC)
-        ox, oy = (fr.width - W) // 2, (fr.height - H) // 2
-        p.stdin.write(fr.crop((ox, oy, ox + W, oy + H)).convert('RGB').tobytes())
+        p.stdin.write(fr.convert('RGB').tobytes())   # steady frame, no zoom (no jitter)
     p.stdin.close(); p.wait()
 for li, shots in enumerate(MAP):
     win = starts[li + 1] - starts[li]; wts = [s[1] if s[0] == 'L' else 1 for s in shots]
@@ -110,7 +108,7 @@ def endcard(cta):
     return im
 endcard(False).save('ov/end1.png'); endcard(True).save('ov/end2.png')
 n1 = int(round((CTA_T - END0) * 30)); n2 = int(round((DUR - CTA_T) * 30)) + 12
-zp = lambda n: f"scale=1188:2112,zoompan=z='1+0.02*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,format=yuv420p"
+zp = lambda n: "fps=30,format=yuv420p"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', 'ov/end1.png', '-loop', '1', '-i', 'ov/end2.png', '-filter_complex',
     f"[0]{zp(n1 + 12)},trim=end_frame={n1 + 12},setpts=PTS-STARTPTS[a];[1]{zp(n2)},trim=end_frame={n2},setpts=PTS-STARTPTS[b];[a][b]xfade=transition=fade:duration=0.4:offset={n1 / 30:.3f},format=yuv420p",
     '-frames:v', str(int(round((DUR - END0) * 30))), '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', f'seg/{len(segs):02d}.mp4'], check=True)
