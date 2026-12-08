@@ -47,6 +47,7 @@ case-study make globesome       # full render, then QC sheet + caption        (~
 - `type`: hook, line, intro, challenge, chapter, proof, cta (one scene per VO line; the end card is added automatically).
 - `world`: `client` = their side, `io` = ours, `both` = 50/50. The seam moves between scenes.
 - `text` (optional) shows different on-screen words than the VO says. Write the brand as **Eye-Ocean** in `vo`; the screen shows "iOceane".
+- Pronunciation is automatic (`lib/spoken.py`): years as people say them (1995 → "nineteen ninety-five"), 750+ → "seven hundred and fifty plus", 40% → "forty percent", SEO/AEO/GEO/AI spelled out, and Indian names Kokoro gets wrong (Rishikesh, Nepal, Bengaluru, Ayurveda…). Every spoken line is printed as `SAY …` during the build. For a new client name, add `"pronounce": {"Annova": "Ah-nova"}` to reel.json. Check a respelling with: `/opt/creator/venv/bin/python -c "from kokoro_onnx.tokenizer import Tokenizer;print(Tokenizer().phonemize('Rishi-kesh','en-us'))"`
 - `facts` on `proof` only when they're real published results (e.g. Organic Express +40%). Never invent numbers.
 
 Small fixes after a render (colour, a line on screen, logo size): edit `reel.json`, then `case-study make <slug> --reuse-audio` (skips the voice and music).
