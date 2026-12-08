@@ -40,7 +40,15 @@ for d in (AU, FR):
 
 # ---- 1. voice
 scenes = spec["scenes"]
-if not (a.reuse_audio and (AU / "marks.json").exists()):
+if spec.get("silent"):   # no voice-over: scene timing from each scene's `dur`
+    cum, marks = 0.0, []
+    for sc in scenes:
+        marks.append({"start": round(cum + .12, 3), "end": round(cum + sc["dur"] * .6, 3), "text": " ".join(sc.get("h", []))}); cum += sc["dur"]
+    spec["tail"] = round(cum - marks[-1]["end"], 3)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", str(cum), str(AU / "vo_clean.wav")], check=True)
+    (AU / "marks.json").write_text(json.dumps(marks)); (AU / "words.json").write_text("[]")
+    for sc in scenes: sc.setdefault("vo", "")
+elif not (a.reuse_audio and (AU / "marks.json").exists()):
     from studio_lib.reel import vo_text
     lines = [[vo_text(s["vo"], c), s.get("pause", .35)] for s in scenes]
     (AU / "lines.json").write_text(json.dumps(lines))
@@ -54,6 +62,7 @@ def align(words, marks, scenes):
     for m, sc in zip(marks, scenes):
         toks = (sc.get("cap") or sc["vo"]).split()
         ws = [w for w in words if m["start"] - .15 <= (w["s"] + w["e"]) / 2 <= m["end"] + .15]
+        if not toks: continue
         if len(ws) == len(toks):
             out += [{"w": t, "s": w["s"], "e": w["e"]} for t, w in zip(toks, ws)]
         else:
@@ -74,7 +83,7 @@ print(f"duration {DUR}s")
 
 # ---- 2. music + sfx
 if not (a.reuse_audio and (AU / "music.wav").exists()):
-    hits = [0.05, scenes[1]["t0"], scenes[-1]["t0"]]
+    hits = spec.get("hits") or [0.05, scenes[1]["t0"], scenes[-1]["t0"]]
     subprocess.run([VPY, str(HERE / "music.py"), str(AU / "music.wav"), "--dur", str(DUR), "--bpm", str(spec.get("bpm", 100)),
                     "--mood", spec.get("mood", "dark"), "--drop", str(scenes[1]["t0"]),
                     "--hits", ",".join(f"{h:.2f}" for h in hits),
@@ -144,10 +153,10 @@ vo = "\n".join(f"{m['start']:5.1f}s  {m['text']}" for m in marks)
 
 **Concept:** {spec.get('concept', '')}
 
-**Length:** {DUR}s · 1080×1920 · 30 fps · -14 LUFS · voice Kokoro {spec.get('voice', 'am_michael')} (offline) · original synthesised music ({spec.get('mood')}) + whooshes/hits
+**Length:** {DUR}s · 1080×1920 · 30 fps · -14 LUFS · {'no voice-over' if spec.get('silent') else 'voice Kokoro ' + spec.get('voice', 'am_michael') + ' (offline)'} · original synthesised music ({spec.get('mood')}) + whooshes/hits
 **Colours:** bg {col['bg']} · text {col['text']} · accent {col['accent']} · **Fonts:** {fonts['display']} / {fonts['body']} / {fonts['label']}
 
-## VO
+## {'On-screen timing' if spec.get('silent') else 'VO'}
 ```
 {vo}
 ```
