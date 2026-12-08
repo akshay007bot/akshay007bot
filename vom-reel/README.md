@@ -9,3 +9,7 @@
 Use `/opt/creator/venv/bin/python` (numpy, scipy, opencv, pillow). Fonts: Michroma (OFL, `fonts/`), Inter, JetBrains Mono.
 Music and sound design are original, synthesised in `score.py` (no samples, no licensing needed).
 To swap in real footage later: replace entries in the shot list `S` in `build_reel.py`.
+
+## v2 (premium cut with voice-over) — `out/VOM_The_Standard_Reel_v2.mp4`
+1. `python vo.py` — male neural voice (en-US Andrew, free Edge-TTS via Hugging Face Space), pitch −4 Hz, bass-warmed EQ. Edit `LINES` to change the script.
+2. `python vom_standard_v2.py` — picture (bloom, anamorphic streaks, rack focus, impact shake, brand bug) + `score2.py` mix (VO ducks the music). `--preview` for a key-frame sheet.
