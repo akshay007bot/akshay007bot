@@ -237,6 +237,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .xcap .ttl{font:400 80px/1.14 Michroma;color:#fff;text-transform:uppercase;margin-top:28px;white-space:nowrap}
 .xmq{font:400 70px/1.42 Michroma;color:#fff;text-transform:uppercase;white-space:nowrap}
 .xmq div:nth-child(even){color:#8A8F98}
+.xgrid{position:absolute;left:60px;right:60px;top:500px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.16);border-left:1px solid rgba(255,255,255,.16)}
+.xgrid div{height:150px;display:flex;align-items:center;justify-content:center;border-right:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);font:400 32px Michroma;color:#fff;text-transform:uppercase;letter-spacing:.06em;background:rgba(0,0,0,.6)}
+.xgrid div:last-child:nth-child(even){grid-column:span 2}
+.xgrid .lab{position:absolute;top:-80px;left:0;font:400 22px 'JetBrains Mono';color:#F2A900;letter-spacing:.42em;border:0;height:auto;background:none}
 .xcta{position:absolute;left:60px;right:60px;top:500px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .xcta img{width:330px}.xcta .xhd{margin-top:100px;font-size:66px;white-space:normal}
 .xcta .ph2{font:400 42px 'JetBrains Mono';color:#fff;letter-spacing:.14em;margin-top:46px}
@@ -320,6 +324,7 @@ const LOOKS = {
   vomx: {
     chrome: () => `<div class="xh"><img src="${A}/VOM/01_Logo/VOM_icon_white.png"><div>${D.tag || ''}</div></div><svg id="arc" viewBox="-450 -450 900 900"></svg>`,
     full: s => `<div class="xt">${s.label ? `<div class="xlab a">${s.label}</div>` : ''}<div class="xhd ${s.big ? 'big' : ''}">${H(s.h, 99)}</div>${s.body ? `<div class="xb a">${s.body}</div>` : ''}</div>`,
+    grid: s => `<div class="xgrid"><div class="lab a">${s.label || ''}</div>${s.list.map(x => `<div class="a">${x}</div>`).join('')}</div>`,
     roll: s => `<div class="xt">${s.label ? `<div class="xlab a">${s.label}</div>` : ''}<div class="xmq">${s.list.map(x => `<div class="a">${x}</div>`).join('')}</div></div>`,
     fig: s => { const ph = Math.min(s.ph_h || 900, 900);
       const media = s.vid ? Array.from({length: s.vid}, (_, k) => `<img class="fr" src="${D.img}/vomx_v/${String(k + 1).padStart(3, '0')}.jpg">`).join('')

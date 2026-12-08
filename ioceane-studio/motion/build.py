@@ -153,7 +153,7 @@ vo = "\n".join(f"{m['start']:5.1f}s  {m['text']}" for m in marks)
 
 **Concept:** {spec.get('concept', '')}
 
-**Length:** {DUR}s · 1080×1920 · 30 fps · -14 LUFS · {'no voice-over' if spec.get('silent') else 'voice Kokoro ' + spec.get('voice', 'am_michael') + ' (offline)'} · original synthesised music ({spec.get('mood')}) + whooshes/hits
+**Length:** {DUR}s · 1080×1920 · 30 fps · -14 LUFS · {'no voice-over' if spec.get('silent') else ('voice ' + spec.get('voice', 'am_michael') + (' (Microsoft neural via Edge-TTS)' if 'Neural' in spec.get('voice', '') else ' Kokoro (offline)'))} · original synthesised music ({spec.get('mood')}) + whooshes/hits
 **Colours:** bg {col['bg']} · text {col['text']} · accent {col['accent']} · **Fonts:** {fonts['display']} / {fonts['body']} / {fonts['label']}
 
 ## {'On-screen timing' if spec.get('silent') else 'VO'}

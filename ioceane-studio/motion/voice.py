@@ -4,13 +4,25 @@ lines.json: [[text, pause_after_s], ...]  ->  vo_clean.wav, marks.json (start/en
 """
 import json, subprocess, sys
 import numpy as np, soundfile as sf
-from kokoro import KPipeline
 lines, out, voice, speed = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3], float(sys.argv[4])
 bass = float(sys.argv[5]) if len(sys.argv) > 5 else 2.5
-pipe = KPipeline(lang_code='b' if voice.startswith('b') else 'a')
+if 'Neural' in voice:   # Microsoft neural voice via the free Edge-TTS Hugging Face Space (no key needed)
+    from gradio_client import Client
+    import tempfile
+    _c = Client('innoai/Edge-TTS-Text-to-Speech', verbose=False)
+    _loc = voice.split('-')[0] + '-' + voice.split('-')[1]
+    def synth(txt):
+        a, _ = _c.predict(text=txt, voice=f"{voice} - {_loc} (Male)", rate=round((speed - 1) * 100), pitch=-6, api_name='/tts_interface')
+        f = tempfile.mktemp(suffix='.wav'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a, '-ac', '1', '-ar', '24000', f], check=True)
+        return sf.read(f)[0]
+else:
+    from kokoro import KPipeline
+    pipe = KPipeline(lang_code='b' if voice.startswith('b') else 'a')
+    def synth(txt):
+        return np.concatenate([c[2].numpy() if hasattr(c[2], 'numpy') else c[2] for c in pipe(txt, voice=voice, speed=speed)])
 sr = 24000; parts = [np.zeros(int(.25 * sr))]; t = .25; marks = []
 for txt, gap in lines:
-    w = np.concatenate([c[2].numpy() if hasattr(c[2], 'numpy') else c[2] for c in pipe(txt, voice=voice, speed=speed)])
+    w = synth(txt)
     env = np.abs(w); idx = np.where(env > .02 * env.max())[0]
     w = w[max(0, idx[0] - int(.03 * sr)):min(len(w), idx[-1] + int(.08 * sr))]
     marks.append({'text': txt, 'start': round(t, 3), 'end': round(t + len(w) / sr, 3)})
