@@ -45,7 +45,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i
 # text overlays (transparent PNGs), lower third, Michroma, soft shadow
 for li, lines in enumerate(TXT):
     o = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(o)
-    sz = 62 if max(len(l) for l in lines) <= 18 else 52
+    sz = 62 if max(len(l) for l in lines) <= 15 else 52
     f = ImageFont.truetype(FONT, sz); y = 1380 - (len(lines) - 1) * (sz + 22)
     sh = Image.new('RGBA', (W, H)); ds = ImageDraw.Draw(sh)
     for k, l in enumerate(lines):
