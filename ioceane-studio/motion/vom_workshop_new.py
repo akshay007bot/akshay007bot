@@ -94,7 +94,7 @@ W, H = 1080, 1920
 def endcard(cta):
     im = Image.new('RGB', (W, H), (8, 8, 8)); dr = ImageDraw.Draw(im)
     lg = Image.open(BA + '01_Logo/VOM_logo_stacked_white.png').convert('RGBA'); lg = lg.resize((360, int(lg.height * 360 / lg.width)))
-    y = 470 if cta else 640; im.paste(lg, ((W - 360) // 2, y), lg)
+    y = 470; im.paste(lg, ((W - 360) // 2, y), lg)
     def ctext(y, t, f, fill, sp=0):
         w = sum(dr.textlength(c, font=f) for c in t) + sp * (len(t) - 1); x = (W - w) / 2
         for c in t: dr.text((x, y), c, font=f, fill=fill); x += dr.textlength(c, font=f) + sp
