@@ -14,13 +14,13 @@ V = lambda f, ss, x=.5, sp=1.0: ('v', f, ss, x, sp)
 P = lambda f, mode='push': ('p', FR + f, mode)
 MAP = [
   [V(C + 'cv_garage-door-opening-8292.mp4', 22, .5), V(C + 'mk_65.mp4', 1.0, .45)],
-  [V(C + 'mk_35577.mp4', 9.5, .55), P('938.jpg')],
+  [P('240.jpg', 'push'), P('938.jpg')],
   [P('000.jpg', 'up'), V(C + 'cv_checking-the-oil-level-of-a-car-6558.mp4', 5, .38), V(C + 'mk_13260.mp4', 4, .55)],
   [V(SP + 'vsl/v744.mov', 4, .5), V(C + 'mk_4716.mp4', 3, .5)],
-  [P('679.jpg'), V(C + 'mk_47082.mp4', 8, .55), P('173.jpg', 'left')],
+  [P('679.jpg'), V(C + 'mk_47082.mp4', 8, .55), P('288.jpg', 'pull')],
   [V(C + 'mk_13270.mp4', 3, .42)],
   [P('868.jpg', 'up'), P('739.jpg', 'pull')],
-  [P('906.jpg'), P('308.jpg', 'pull')],
+  [P('503.jpg', 'push'), P('838.jpg', 'pull')],
   [P('866.jpg', 'left'), V(C + 'mk_49.mp4', 4, .62), ('L', 3.6)],
 ]
 TXT = [["SOME CARS", "AREN'T SERVICED."], ["THEY'RE RESTORED,", "TO SPEC."], ["EVERY PART,", "INSPECTED."], ["EVERY BOLT, TORQUED", "TO FACTORY VALUE."],
@@ -92,19 +92,19 @@ for li, shots in enumerate(MAP):
         segs.append(out); t_acc += n / 30
 W, H = 1080, 1920
 def endcard(cta):
-    im = Image.new('RGB', (W, H), 'white'); dr = ImageDraw.Draw(im)
-    lg = Image.open(BA + '01_Logo/VOM_logo_stacked_black.png').convert('RGBA'); lg = lg.resize((360, int(lg.height * 360 / lg.width)))
+    im = Image.new('RGB', (W, H), (8, 8, 8)); dr = ImageDraw.Draw(im)
+    lg = Image.open(BA + '01_Logo/VOM_logo_stacked_white.png').convert('RGBA'); lg = lg.resize((360, int(lg.height * 360 / lg.width)))
     y = 470 if cta else 640; im.paste(lg, ((W - 360) // 2, y), lg)
     def ctext(y, t, f, fill, sp=0):
         w = sum(dr.textlength(c, font=f) for c in t) + sp * (len(t) - 1); x = (W - w) / 2
         for c in t: dr.text((x, y), c, font=f, fill=fill); x += dr.textlength(c, font=f) + sp
     fz = ImageFont.truetype(FONT, 34); yf = y + lg.height + 60
-    ctext(yf, 'VELOCITY OPTIMIZED', fz, '#111', 6); ctext(yf + 56, 'MOTORSPORT', fz, '#111', 6)
+    ctext(yf, 'VELOCITY OPTIMIZED', fz, '#F4F4F4', 6); ctext(yf + 56, 'MOTORSPORT', fz, '#F4F4F4', 6)
     dr.rectangle([W // 2 - 35, yf + 136, W // 2 + 35, yf + 140], fill='#F2A900')
     if cta:
         f1 = ImageFont.truetype(FONT, 52); f2 = ImageFont.truetype(MONO, 40); f3 = ImageFont.truetype(FONT, 24); y0 = yf + 220
-        ctext(y0, 'REQUEST A', f1, '#111'); ctext(y0 + 72, 'CONSULTATION.', f1, '#111')
-        ctext(y0 + 190, '+91 91759 18911', f2, '#111'); ctext(y0 + 300, 'EXACTLY AS ENGINEERED.', f3, '#B07A00')
+        ctext(y0, 'REQUEST A', f1, '#F4F4F4'); ctext(y0 + 72, 'CONSULTATION.', f1, '#F4F4F4')
+        ctext(y0 + 190, '+91 91759 18911', f2, '#F4F4F4'); ctext(y0 + 300, 'EXACTLY AS ENGINEERED.', f3, '#F2A900')
     return im
 endcard(False).save('ov/end1.png'); endcard(True).save('ov/end2.png')
 n1 = int(round((CTA_T - END0) * 30)); n2 = int(round((DUR - CTA_T) * 30)) + 12
