@@ -7,7 +7,7 @@ OLD = '../VOM_Workshop_Cut/'
 BA = '/home/user/akshay007bot/ioceane-studio/pack/iOceane_Client_Pack/03_Brand_Assets/VOM/'
 FONT, MONO = BA + 'Michroma-Regular.ttf', BA + 'JetBrainsMono-Variable.ttf'
 T = json.load(open(OLD + 'timing.json')); starts, END0, DUR, OFF = T['starts'], T['END0'], T['DUR'], T['OFF']
-marks = json.load(open(OLD + 'audio/marks.json'))
+marks = json.load(open('audio/marks.json'))
 V = lambda f, ss, x=.5, sp=1.0: ('v', f, ss, x, sp)
 P = lambda f, mode='push': ('p', FR + f, mode)
 MAP = [
@@ -19,18 +19,51 @@ MAP = [
   [V(C + 'mk_13270.mp4', 3, .42)],
   [P('868.jpg', 'up'), P('739.jpg', 'pull')],
   [P('906.jpg'), P('308.jpg', 'pull')],
-  [P('866.jpg', 'left'), V(C + 'mk_49.mp4', 4, .62), P('605.jpg'), V(C + 'cv_parking-a-white-porsche-5544.mp4', 9, .42), V(C + 'mk_64.mp4', 6, .55)],
+  [P('866.jpg', 'left'), V(C + 'mk_49.mp4', 4, .62), ('L', 2.3)],
 ]
 TXT = [["SOME CARS", "AREN'T SERVICED."], ["THEY'RE RESTORED,", "TO SPEC."], ["EVERY PART,", "INSPECTED."], ["EVERY BOLT, TORQUED", "TO FACTORY VALUE."],
-       ["EVERY COMPONENT,", "REFITTED BY HAND."], ["ONE TECHNICIAN."], ["FACTORY PROCEDURE."], ["GENUINE PARTS."], ["PORSCHE · BMW", "MERCEDES-BENZ · AUDI", "RANGE ROVER"]]
+       ["EVERY COMPONENT,", "REFITTED BY HAND."], ["ONE TECHNICIAN."], ["FACTORY PROCEDURE."], ["GENUINE PARTS."], ["SPECIALISTS IN", "THESE MARQUES."]]
 GRADE = "eq=contrast=1.08:saturation=0.8:brightness=-0.035,curves=preset=medium_contrast,colorbalance=bs=.04:bm=.02:rh=.02"
 os.makedirs('seg', exist_ok=True); os.makedirs('ov', exist_ok=True)
 segs = []
+LG = SP + 'logos/'
+def mono(f, w):
+    im = Image.open(LG + f).convert('RGBA'); im = im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+    a = im.split()[3]; out = Image.new('RGBA', im.size, (255, 255, 255, 0)); out.putalpha(a); return out
+def keep(f, w):
+    im = Image.open(LG + f).convert('RGBA'); return im.resize((w, int(im.height * w / im.width)), Image.LANCZOS)
+def logo_wall(n, out):
+    W, H = 1080, 1920
+    bg = Image.open(FR + '868.jpg').convert('RGB').resize((W, H)).filter(ImageFilter.GaussianBlur(26))
+    bg = Image.blend(bg, Image.new('RGB', (W, H), (8, 8, 8)), .82)
+    items = [(keep('BMW.png', 250), (W // 2 - 300, 330)), (keep('Mercedes-Logo.png', 250), (W // 2 + 50, 330)),
+             (mono('Audi-Logo_2016.png', 470), None), (mono('Porsche_Wortmarke.png', 620), None), (mono('Range_Rover.png', 620), None)]
+    ys = [None, None, 700, 930, 1080]
+    for i, (im, pos) in enumerate(items):
+        if pos is None: items[i] = (im, ((W - im.width) // 2, ys[i]))
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '1080x1920', '-r', '30', '-i', '-',
+        '-vf', GRADE.replace('saturation=0.8', 'saturation=0.95') + ',format=yuv420p', '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', out], stdin=subprocess.PIPE)
+    for fi in range(n):
+        fr = bg.copy().convert('RGBA'); t = fi / 30
+        for i, (im, (x, y)) in enumerate(items):
+            k = min(1, max(0, (t - .12 - i * .16) / .35))
+            if k <= 0: continue
+            e = 1 - (1 - k) ** 3; sc = .9 + .1 * e
+            j = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
+            j.putalpha(j.split()[3].point(lambda v: int(v * e)))
+            fr.alpha_composite(j, (int(x + (im.width - j.width) / 2), int(y + (im.height - j.height) / 2 + (1 - e) * 24)))
+        z = 1 + .04 * fi / n; fr = fr.resize((int(W * z), int(H * z)), Image.BICUBIC)
+        ox, oy = (fr.width - W) // 2, (fr.height - H) // 2
+        p.stdin.write(fr.crop((ox, oy, ox + W, oy + H)).convert('RGB').tobytes())
+    p.stdin.close(); p.wait()
 for li, shots in enumerate(MAP):
-    win = starts[li + 1] - starts[li]; d = win / len(shots); n = int(round(d * 30))
-    for s in shots:
+    win = starts[li + 1] - starts[li]; wts = [s[1] if s[0] == 'L' else 1 for s in shots]
+    for s, wt in zip(shots, wts):
+        d = win * wt / sum(wts); n = int(round(d * 30))
         out = f'seg/{len(segs):02d}.mp4'
-        if s[0] == 'v':
+        if s[0] == 'L':
+            logo_wall(n, out)
+        elif s[0] == 'v':
             _, f, ss, x, sp = s
             vf = (f"setpts={sp}*PTS,scale=-2:1920:flags=lanczos,crop=1080:1920:'(iw-1080)*{x}':0,"
                   f"scale=1166:2074,crop=1080:1920:'(iw-1080)/2+sin(t*2.1)*6':'(ih-1920)/2+cos(t*1.7)*5',"
@@ -87,7 +120,7 @@ for li in range(len(TXT)):
     fc.append(f"{last}[t{li}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{li + 1}]"); last = f'[v{li + 1}]'
 fc.append(f"{last}vignette=angle=PI/5:mode=forward:enable='lt(t,{END0:.2f})',noise=alls=4:allf=t:enable='lt(t,{END0:.2f})',format=yuv420p[vout]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-filter_complex', ';'.join(fc), '-map', '[vout]', '-t', f'{DUR:.2f}', '-c:v', 'libx264', '-crf', '13', '-preset', 'fast', 'video.mp4'], check=True)
-mix = OLD + 'audio/mix.wav'
+mix = 'audio/mix.wav'
 for p in (1, 2):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'video.mp4', '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-b:v', '6000k', '-preset', 'slow',
         '-pass', str(p), '-passlogfile', 'x264', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', '-shortest',
