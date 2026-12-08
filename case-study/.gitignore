@@ -1,0 +1,3 @@
+# per-reel working files are big and regenerable; keep only the approved script
+work/*/*
+!work/*/reel.json

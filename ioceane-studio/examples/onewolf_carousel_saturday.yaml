@@ -1,0 +1,27 @@
+client: onewolf
+format: carousel
+date: 2026-12-09
+concept: >
+  A drive-time carousel told as one Saturday: each slide is a stop within 15–30 minutes of
+  Northern County. Uses only the confirmed drive times. No people, no build status.
+eyebrow: NORTHERN COUNTY · DEVANAHALLI
+headline: ["Your Saturday,", "mapped from the gate."]
+subhead: Five stops, each within half an hour of the estate gate.
+slides:
+  - {num: "15", headline: ["Devanahalli Fort"], body: "About 15 minutes. History before breakfast."}
+  - {num: "15", headline: ["Prestige Golf Course"], body: "About 15 minutes. A morning round, back by lunch."}
+  - {num: "15", headline: ["JW Marriott"], body: "About 15 minutes. Dinner out without the city traffic."}
+  - {num: "25", headline: ["Nandi Hills"], body: "About 25 minutes. Sunrise is closer than you think."}
+  - {num: "30", headline: ["The airport"], body: "About 30 minutes. Fly in Friday, open the gate the same evening."}
+end:
+  headline: ["Pick your first stop.", "We will save you a plot."]
+  body: "Early-bird: ₹2,999 per sq ft for the land and the farm house together."
+  cta: DM ‘VISIT’ to book your site visit
+  strip: ["38 farm houses", "6.5 acres, gated", "30 ft & 12 ft roads"]
+fine: ["Drive times approximate"]
+caption:
+  hook: Your Saturday, mapped from the gate 🗺️
+  body: Every stop below is about 15–30 minutes from Northern County.
+  bullets: ["Devanahalli Fort · 15 min", "Prestige Golf Course · 15 min", "JW Marriott · 15 min", "Nandi Hills · 25 min", "Airport · 30 min"]
+  bullet: "📍"
+  close: Which stop is first on your list? 👇
