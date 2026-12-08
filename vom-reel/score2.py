@@ -145,6 +145,7 @@ def engine_rev(d=1.6):
 def make(plan, out_wav):
     TI = plan.get('title', 4.0); DUR = plan['dur']; N = int(DUR * SR); T = np.arange(N) / SR
     secs = plan['sections']; END = plan['end_card']; DROP = plan['drop']; BEAT = 0.5
+    ME = plan.get('music_end', END)            # bed stops here (trailer silence beat before the logo)
     music, fx, send = Bus(N), Bus(N), Bus(N)
 
     # --- harmony: D minor, chord per 2 bars (4 s): Dm  Bb  Gm  A(sus) -> cinematic, resolves to D on end card
@@ -155,8 +156,8 @@ def make(plan, out_wav):
     drone = lp(dr * (0.6 + 0.4 * np.sin(2 * np.pi * 0.5 * T)), 500) * np.clip((TI + 0.2 - T) / 0.3, 0, 1) * np.clip(T / 0.05, 0, 1)
     for i in range(int(DUR // 4) + 1):
         t0 = TI + i * 4.0
-        if t0 >= END: break
-        c = CH[i % 4]; s, e = int(t0 * SR), min(int((t0 + 4) * SR), int(END * SR))
+        if t0 >= ME: break
+        c = CH[i % 4]; s, e = int(t0 * SR), min(int((t0 + 4) * SR), int(ME * SR))
         t = T[s:e] - t0; ln = (e - s) / SR
         env = np.minimum(1, t / 0.5) * np.minimum(1, (ln - t) / 0.25 + 0.0)
         for m in c:
@@ -177,7 +178,7 @@ def make(plan, out_wav):
     pad = lp(pad, 2000); arp = lp(arp, 3800)
     # sidechain from kicks
     duck = np.ones(N)
-    kicks = [b * BEAT for b in range(int(TI / BEAT), int(END / BEAT))]
+    kicks = [b * BEAT for b in range(int(TI / BEAT), int(ME / BEAT))]
     for kt in kicks:
         i = int(kt * SR); d = tt(0.35); seg = duck[i:i + len(d)]
         duck[i:i + len(d)] = np.minimum(seg, (1 - 0.5 * np.exp(-d * 9))[:len(seg)])
@@ -190,25 +191,25 @@ def make(plan, out_wav):
     # drums
     for b in plan.get('heartbeat', (0.5, 1.5, 2.5)): music.add(kick(), b, .5)   # heartbeat under the hook
     for kt in kicks: music.add(kick(big=kt in secs), kt, .82)
-    for b in range(int(secs[1] / .25), int(END / .25)):
+    for b in range(int(secs[1] / .25), int(ME / .25)):
         t = b * .25
         if b % 2: music.add(hat(), t, .085 + (.04 if t >= DROP else 0), pan=.3)
         if b % 4 == 2 and t >= secs[3]: music.add(hat(True), t, .045, pan=-.3)
-    for b in range(int(secs[2] / BEAT), int(END / BEAT)):
+    for b in range(int(secs[2] / BEAT), int(ME / BEAT)):
         t = b * BEAT
         if t >= DROP and b % 2 == 1: music.add(clap(), t, .4); send.add(clap(), t, .2)
         elif b % 4 == 3: music.add(clap(), t, .22)
     for k, t in enumerate(np.arange(DROP - 1.0, DROP, .125)): music.add(kick(), t, .22 + .05 * k)
-    for k, t in enumerate(np.arange(END - 1.0, END, .125)): music.add(clap(), t, .12 + .04 * k)
+    for k, t in enumerate(np.arange(ME - 1.0, ME, .125)): music.add(clap(), t, .12 + .04 * k)
 
     # sound design
     if plan.get('engine'):
         for t0, kind, g in plan['engine']:
             e = engine_start() if kind == 'start' else engine_rev(); fx.add(e, t0, g); send.add(e, t0, g * .25)
     fx.add(key_drop(), plan.get('key_t', 0.02), .75)
-    fx.add(riser(1.5), TI - 1.5, .36); fx.add(riser(1.5), END - 1.5, .3)
+    fx.add(riser(1.5), TI - 1.5, .36); fx.add(riser(1.5), ME - 1.5, .3)
     fx.add(reverse_swell(1.0), TI - 1.0, .35)
-    for t, g in ((TI, .8), (DROP, .55), (END, 1.0)):
+    for t, g in [(TI, .8), (DROP, .55), (END, 1.0)] + [(h, .5) for h in plan.get('hits', [])] + ([(ME, .7)] if ME != END else []):
         b = braam(); fx.add(b, t, g); send.add(b, t, g * .35)
     for t in secs: fx.add(tick(), t + .02, .45, pan=.15); send.add(tick(), t + .02, .2)
     for t in plan['cuts']: fx.add(whoosh(.32), t - .28, .2, pan=-.2 if int(t * 2) % 2 else .2)
