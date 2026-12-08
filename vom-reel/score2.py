@@ -106,8 +106,44 @@ def scan(d=1.3):
     return s * np.sin(np.pi * t / d) * (0.6 + 0.4 * np.sin(2 * np.pi * 16 * t))
 
 
+
+# ---------- engine (synthesised V8: firing pulses at rpm/60*4, exhaust resonance, intake noise) ----------
+def _engine(rpm, load):
+    n = len(rpm); f = rpm / 60 * 4
+    ph = np.cumsum(f / SR); jit = 1 + 0.03 * lp(rng.standard_normal(n), 30)
+    frac = (ph * jit) % 1.0
+    pulse = np.exp(-frac * 9) - 0.15                               # combustion pulse train
+    cyl = np.sin(2 * np.pi * np.cumsum(f / 8) / SR) * 0.25          # cross-plane V8 burble (uneven firing)
+    x = pulse * (1 + cyl)
+    body = lp(x, 900, 4) * 1.6 + bp(x, 900, 3500) * 0.35 * load
+    noise = bp(rng.standard_normal(n), 300, 2500) * (0.10 + 0.25 * load) * (rpm / 7000)
+    y = np.tanh((body + noise) * (1.4 + 1.2 * load))
+    return hp(y, 35)
+
+def engine_start():
+    d = 2.2; t = tt(d)
+    crank = np.where(t < 0.55, 1, 0)
+    rpm = np.where(t < 0.55, 240, 900 + 2600 * np.exp(-((t - 0.95) / 0.28) ** 2) + 300 * np.exp(-(t - 0.55) * 3))
+    load = np.clip(np.where(t < 0.55, .1, np.exp(-((t - 0.9) / 0.3) ** 2)), 0, 1)
+    e = _engine(rpm, load)
+    starter = np.sin(2 * np.pi * 52 * t) * (1 + .5 * np.sign(np.sin(2 * np.pi * 9 * t))) * crank * 0.25
+    env = np.clip(t / 0.02, 0, 1) * np.clip((d - t) / 0.6, 0, 1)
+    return (e * np.where(t < 0.55, .35, 1.0) + starter) * env * 0.8
+
+def engine_rev(d=1.6):
+    t = tt(d)
+    rpm = 1100 + 5600 * np.exp(-((t - 0.45) / 0.22) ** 2) * (t < 0.45) + 5600 * np.exp(-(t - 0.45) * 3.2) * (t >= 0.45)
+    load = np.clip((rpm - 1100) / 5600, 0, 1) ** 0.7
+    e = _engine(rpm, load)
+    pops = np.zeros_like(t)                                          # overrun crackle on lift-off
+    for p0 in rng.uniform(0.6, 1.2, 6):
+        i = int(p0 * SR); pt = tt(0.04); pops[i:i + len(pt)] += bp(rng.standard_normal(len(pt)), 200, 3000) * np.exp(-pt * 90)[:len(pops) - i] * 0.8
+    env = np.clip(t / 0.03, 0, 1) * np.clip((d - t) / 0.5, 0, 1)
+    return (e + pops) * env * 0.8
+
+
 def make(plan, out_wav):
-    DUR = plan['dur']; N = int(DUR * SR); T = np.arange(N) / SR
+    TI = plan.get('title', 4.0); DUR = plan['dur']; N = int(DUR * SR); T = np.arange(N) / SR
     secs = plan['sections']; END = plan['end_card']; DROP = plan['drop']; BEAT = 0.5
     music, fx, send = Bus(N), Bus(N), Bus(N)
 
@@ -116,9 +152,9 @@ def make(plan, out_wav):
     pad = np.zeros(N); bass = np.zeros(N); arp = np.zeros(N); drone = np.zeros(N)
     # opening drone (hook): low D + fifth, filtered, breathing
     dr = (np.sin(2 * np.pi * hz(38) * T) + .5 * np.sin(2 * np.pi * hz(45) * T) + .3 * np.sin(2 * np.pi * hz(50) * T))
-    drone = lp(dr * (0.6 + 0.4 * np.sin(2 * np.pi * 0.5 * T)), 500) * np.clip((4.2 - T) / 0.3, 0, 1) * np.clip(T / 0.05, 0, 1)
+    drone = lp(dr * (0.6 + 0.4 * np.sin(2 * np.pi * 0.5 * T)), 500) * np.clip((TI + 0.2 - T) / 0.3, 0, 1) * np.clip(T / 0.05, 0, 1)
     for i in range(int(DUR // 4) + 1):
-        t0 = 4.0 + i * 4.0
+        t0 = TI + i * 4.0
         if t0 >= END: break
         c = CH[i % 4]; s, e = int(t0 * SR), min(int((t0 + 4) * SR), int(END * SR))
         t = T[s:e] - t0; ln = (e - s) / SR
@@ -141,7 +177,7 @@ def make(plan, out_wav):
     pad = lp(pad, 2000); arp = lp(arp, 3800)
     # sidechain from kicks
     duck = np.ones(N)
-    kicks = [b * BEAT for b in range(int(4.0 / BEAT), int(END / BEAT))]
+    kicks = [b * BEAT for b in range(int(TI / BEAT), int(END / BEAT))]
     for kt in kicks:
         i = int(kt * SR); d = tt(0.35); seg = duck[i:i + len(d)]
         duck[i:i + len(d)] = np.minimum(seg, (1 - 0.5 * np.exp(-d * 9))[:len(seg)])
@@ -152,7 +188,7 @@ def make(plan, out_wav):
     send.L += pad * .4 + arp * .25; send.R += pad * .4 + arp * .25
 
     # drums
-    for b in (0.5, 1.5, 2.5): music.add(kick(), b, .5)                  # heartbeat under the hook
+    for b in plan.get('heartbeat', (0.5, 1.5, 2.5)): music.add(kick(), b, .5)   # heartbeat under the hook
     for kt in kicks: music.add(kick(big=kt in secs), kt, .82)
     for b in range(int(secs[1] / .25), int(END / .25)):
         t = b * .25
@@ -166,10 +202,13 @@ def make(plan, out_wav):
     for k, t in enumerate(np.arange(END - 1.0, END, .125)): music.add(clap(), t, .12 + .04 * k)
 
     # sound design
-    fx.add(key_drop(), 0.02, .75)
-    fx.add(riser(1.5), 2.5, .36); fx.add(riser(1.5), END - 1.5, .3)
-    fx.add(reverse_swell(1.0), 3.0, .35)
-    for t, g in ((4.0, .8), (DROP, .55), (END, 1.0)):
+    if plan.get('engine'):
+        for t0, kind, g in plan['engine']:
+            e = engine_start() if kind == 'start' else engine_rev(); fx.add(e, t0, g); send.add(e, t0, g * .25)
+    fx.add(key_drop(), plan.get('key_t', 0.02), .75)
+    fx.add(riser(1.5), TI - 1.5, .36); fx.add(riser(1.5), END - 1.5, .3)
+    fx.add(reverse_swell(1.0), TI - 1.0, .35)
+    for t, g in ((TI, .8), (DROP, .55), (END, 1.0)):
         b = braam(); fx.add(b, t, g); send.add(b, t, g * .35)
     for t in secs: fx.add(tick(), t + .02, .45, pan=.15); send.add(tick(), t + .02, .2)
     for t in plan['cuts']: fx.add(whoosh(.32), t - .28, .2, pan=-.2 if int(t * 2) % 2 else .2)
