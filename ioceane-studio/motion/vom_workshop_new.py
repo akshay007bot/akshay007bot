@@ -1,0 +1,95 @@
+# VOM reel in the client's WhatsApp style, NEW content: free stock (Mixkit/Coverr) + client album photos.
+import json, os, subprocess
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+SP = '/tmp/claude-0/s/777287284986/scratchpad/'
+C, FR = SP + 'stock/clips/', 'fr/'
+OLD = '../VOM_Workshop_Cut/'
+BA = '/home/user/akshay007bot/ioceane-studio/pack/iOceane_Client_Pack/03_Brand_Assets/VOM/'
+FONT, MONO = BA + 'Michroma-Regular.ttf', BA + 'JetBrainsMono-Variable.ttf'
+T = json.load(open(OLD + 'timing.json')); starts, END0, DUR, OFF = T['starts'], T['END0'], T['DUR'], T['OFF']
+marks = json.load(open(OLD + 'audio/marks.json'))
+V = lambda f, ss, x=.5, sp=1.0: ('v', f, ss, x, sp)
+P = lambda f, mode='push': ('p', FR + f, mode)
+MAP = [
+  [V(C + 'cv_garage-door-opening-8292.mp4', 22, .5), V(C + 'mk_65.mp4', 1.0, .45)],
+  [V(C + 'mk_35577.mp4', 9.5, .55), P('938.jpg')],
+  [P('000.jpg', 'up'), V(C + 'cv_checking-the-oil-level-of-a-car-6558.mp4', 5, .38), V(C + 'mk_13260.mp4', 4, .55)],
+  [V(SP + 'vsl/v744.mov', 4, .5), V(C + 'mk_4716.mp4', 3, .5)],
+  [P('679.jpg'), V(C + 'mk_47082.mp4', 8, .55), P('173.jpg', 'left')],
+  [V(C + 'mk_13270.mp4', 3, .42)],
+  [P('868.jpg', 'up'), P('739.jpg', 'pull')],
+  [P('906.jpg'), P('308.jpg', 'pull')],
+  [P('866.jpg', 'left'), V(C + 'mk_49.mp4', 4, .62), P('605.jpg'), V(C + 'cv_parking-a-white-porsche-5544.mp4', 9, .42), V(C + 'mk_64.mp4', 6, .55)],
+]
+TXT = [["SOME CARS", "AREN'T SERVICED."], ["THEY'RE RESTORED,", "TO SPEC."], ["EVERY PART,", "INSPECTED."], ["EVERY BOLT, TORQUED", "TO FACTORY VALUE."],
+       ["EVERY COMPONENT,", "REFITTED BY HAND."], ["ONE TECHNICIAN."], ["FACTORY PROCEDURE."], ["GENUINE PARTS."], ["PORSCHE · BMW", "MERCEDES-BENZ · AUDI", "RANGE ROVER"]]
+GRADE = "eq=contrast=1.08:saturation=0.8:brightness=-0.035,curves=preset=medium_contrast,colorbalance=bs=.04:bm=.02:rh=.02"
+os.makedirs('seg', exist_ok=True); os.makedirs('ov', exist_ok=True)
+segs = []
+for li, shots in enumerate(MAP):
+    win = starts[li + 1] - starts[li]; d = win / len(shots); n = int(round(d * 30))
+    for s in shots:
+        out = f'seg/{len(segs):02d}.mp4'
+        if s[0] == 'v':
+            _, f, ss, x, sp = s
+            vf = (f"setpts={sp}*PTS,scale=-2:1920:flags=lanczos,crop=1080:1920:'(iw-1080)*{x}':0,"
+                  f"scale=1166:2074,crop=1080:1920:'(iw-1080)/2+sin(t*2.1)*6':'(ih-1920)/2+cos(t*1.7)*5',"
+                  f"{GRADE},fps=30,trim=end_frame={n},setpts=PTS-STARTPTS")
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-t', str(d / sp + .5), '-i', f, '-an', '-vf', vf,
+                '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', out], check=True)
+        else:
+            _, f, mode = s
+            z = {'push': "1.0+0.10*on/%d" % n, 'pull': "1.10-0.10*on/%d" % n}.get(mode, "1.08")
+            xx = {'left': "(iw-iw/zoom)*(1-on/%d)" % n}.get(mode, "iw/2-(iw/zoom/2)+sin(on/9)*4")
+            yy = {'up': "(ih-ih/zoom)*(1-on/%d)" % n}.get(mode, "ih/2-(ih/zoom/2)+cos(on/7)*4")
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-vf',
+                f"scale=2160:3840,zoompan=z='{z}':x='{xx}':y='{yy}':d={n}:s=1080x1920:fps=30,{GRADE},format=yuv420p",
+                '-frames:v', str(n), '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', out], check=True)
+        segs.append(out)
+W, H = 1080, 1920
+im = Image.new('RGB', (W, H), 'white'); dr = ImageDraw.Draw(im)
+lg = Image.open(BA + '01_Logo/VOM_logo_stacked_black.png').convert('RGBA'); lg = lg.resize((360, int(lg.height * 360 / lg.width)))
+im.paste(lg, ((W - 360) // 2, 560), lg)
+def ctext(y, t, f, fill):
+    dr.text(((W - dr.textlength(t, font=f)) / 2, y), t, font=f, fill=fill)
+f1 = ImageFont.truetype(FONT, 52); f2 = ImageFont.truetype(MONO, 40); f3 = ImageFont.truetype(FONT, 24)
+y0 = 600 + lg.height + 110
+ctext(y0, 'REQUEST A', f1, '#111'); ctext(y0 + 72, 'CONSULTATION.', f1, '#111')
+ctext(y0 + 190, '+91 91759 18911', f2, '#111'); ctext(y0 + 300, 'EXACTLY AS ENGINEERED.', f3, '#B07A00')
+im.save('ov/end.png')
+nend = int(round((DUR - END0) * 30))
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', 'ov/end.png', '-vf',
+    f"scale=1188:2112,zoompan=z='1+0.03*on/{nend}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,format=yuv420p",
+    '-frames:v', str(nend), '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', f'seg/{len(segs):02d}.mp4'], check=True)
+segs.append(f'seg/{len(segs):02d}.mp4')
+open('seg/list.txt', 'w').write(''.join(f"file '{os.path.basename(x)}'\n" for x in segs))
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'seg/list.txt', '-c', 'copy', 'base.mp4'], check=True)
+for li, lines in enumerate(TXT):
+    o = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(o); sh = Image.new('RGBA', (W, H)); ds = ImageDraw.Draw(sh)
+    sz = 62 if max(len(l) for l in lines) <= 15 else 52
+    f = ImageFont.truetype(FONT, sz); y = 1380 - (len(lines) - 1) * (sz + 22)
+    for k, l in enumerate(lines):
+        ds.text((72, y + k * (sz + 22)), l, font=f, fill=(0, 0, 0, 220)); d.text((72, y + k * (sz + 22)), l, font=f, fill=(255, 255, 255, 255))
+    d.rectangle([72, y - 44, 142, y - 40], fill=(242, 169, 0, 255))
+    Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)), o).save(f'ov/t{li}.png')
+wm = Image.open(BA + '01_Logo/VOM_icon_white.png').convert('RGBA'); wm = wm.resize((64, int(wm.height * 64 / wm.width)))
+a = wm.split()[3].point(lambda v: int(v * .9)); wm.putalpha(a)
+g = Image.new('RGBA', (W, H)); gd = ImageDraw.Draw(g)
+for y in range(1000, H):
+    k = min(1, (y - 1000) / 420); gd.line([(0, y), (W, y)], fill=(0, 0, 0, int(150 * k)))
+g.alpha_composite(wm, (W - 64 - 46, 46)); g.save('ov/wm.png')
+inp = ['-i', 'base.mp4', '-loop', '1', '-t', f'{DUR:.2f}', '-i', 'ov/wm.png']; fc = []
+fc.append(f"[0:v][1:v]overlay=0:0:enable='lt(t,{END0:.2f})'[v0]"); last = '[v0]'
+for li in range(len(TXT)):
+    a = marks[li]['start'] + OFF - .05 if li else 0.35; b = starts[li + 1] - .12
+    inp += ['-loop', '1', '-t', f'{DUR:.2f}', '-i', f'ov/t{li}.png']; k = li + 2
+    fc.append(f"[{k}:v]format=rgba,fade=t=in:st={a:.2f}:d=0.35:alpha=1,fade=t=out:st={b - .3:.2f}:d=0.3:alpha=1[t{li}]")
+    fc.append(f"{last}[t{li}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{li + 1}]"); last = f'[v{li + 1}]'
+fc.append(f"{last}vignette=angle=PI/5:mode=forward:enable='lt(t,{END0:.2f})',noise=alls=4:allf=t:enable='lt(t,{END0:.2f})',format=yuv420p[vout]")
+subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-filter_complex', ';'.join(fc), '-map', '[vout]', '-t', f'{DUR:.2f}', '-c:v', 'libx264', '-crf', '13', '-preset', 'fast', 'video.mp4'], check=True)
+mix = OLD + 'audio/mix.wav'
+for p in (1, 2):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'video.mp4', '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-b:v', '6000k', '-preset', 'slow',
+        '-pass', str(p), '-passlogfile', 'x264', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', '-shortest',
+        *(['-f', 'mp4', '/dev/null'] if p == 1 else ['VOM_Workshop_New.mp4'])], check=True)
+print('ok', len(segs), DUR)
