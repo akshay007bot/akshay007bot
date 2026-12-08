@@ -1,0 +1,50 @@
+{
+ "hook1": {
+  "text": "Your car wasn't built to a price.",
+  "dur": 2.167
+ },
+ "hook2": {
+  "text": "We don't maintain it to one.",
+  "dur": 1.708
+ },
+ "title": {
+  "text": "Welcome to the VOM Standard.",
+  "dur": 2.198
+ },
+ "s1": {
+  "text": "First, we listen.",
+  "dur": 1.296
+ },
+ "s2": {
+  "text": "We diagnose it the way the factory would.",
+  "dur": 2.677
+ },
+ "s3": {
+  "text": "We show you everything. Even what your car doesn't need.",
+  "dur": 3.634
+ },
+ "s4": {
+  "text": "Nothing begins until you say yes.",
+  "dur": 2.378
+ },
+ "s5": {
+  "text": "One technician. Factory procedure. Genuine parts.",
+  "dur": 4.3
+ },
+ "s6": {
+  "text": "Every car is road tested, and scanned again.",
+  "dur": 3.207
+ },
+ "s7": {
+  "text": "Your car comes back to you, exactly as engineered.",
+  "dur": 3.11
+ },
+ "brand": {
+  "text": "This is VOM. Velocity Optimized Motorsport.",
+  "dur": 4.292
+ },
+ "cta": {
+  "text": "Message us Keys to begin.",
+  "dur": 1.926
+ }
+}

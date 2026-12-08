@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SPK Estates — 40-Day Digital Growth Proposal | iOceane</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181F; --blue:#3C83F6; --teal:#14B8A5; --purple:#B447EB;
+    --muted:#6B7280; --line:#E5E7EB; --soft:#F3F6FB; --wa:#25D366;
+    --grad:linear-gradient(135deg,#3C83F6,#14B8A5);
+    --grad3:linear-gradient(135deg,#3C83F6,#14B8A5,#B447EB);
+  }
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h1,h2,h3,.display{font-family:Comfortaa,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em}
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;padding:20mm 18mm 22mm}
+  .page:last-child{page-break-after:auto}
+
+  /* cover */
+  .cover{background:var(--ink);color:#fff;padding:22mm 20mm}
+  .cover .grid{position:absolute;inset:0;opacity:.07;
+    background-image:linear-gradient(to right,#3C83F6 1px,transparent 1px),linear-gradient(#3C83F6 1px,transparent 1px);
+    background-size:28px 28px}
+  .cover .glow{position:absolute;width:520px;height:520px;border-radius:50%;right:-160px;top:-120px;background:radial-gradient(circle,rgba(60,131,246,.45),transparent 65%)}
+  .cover .glow2{position:absolute;width:460px;height:460px;border-radius:50%;left:-160px;bottom:-140px;background:radial-gradient(circle,rgba(20,184,165,.35),transparent 65%)}
+  .cover .inner{position:relative;height:100%;display:flex;flex-direction:column}
+  .cover img{height:42px;width:auto;align-self:flex-start}
+  .pill{display:inline-block;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:999px;padding:6px 14px;font-size:9pt;color:rgba(255,255,255,.8)}
+  .cover h1{font-size:40pt;line-height:1.08;margin:18px 0 14px}
+  .gtext{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cover .sub{font-size:12.5pt;color:rgba(255,255,255,.72);max-width:140mm}
+  .cover .meta{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .cover .meta div{border-top:2px solid;border-image:var(--grad) 1;padding-top:10px}
+  .cover .meta b{display:block;font-family:Comfortaa;font-size:17pt}
+  .cover .meta span{font-size:8.5pt;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.08em}
+  .cover .foot{margin-top:18mm;display:flex;justify-content:space-between;font-size:8.5pt;color:rgba(255,255,255,.55)}
+
+  /* inner pages */
+  .hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:9mm}
+  .hdr img{height:26px}
+  .hdr span{font-size:8pt;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .ftr{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+  .bar{position:absolute;left:0;top:0;right:0;height:5px;background:var(--grad3)}
+  .eyebrow{font-size:8pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+  h2{font-size:19pt;margin-bottom:8px}
+  h3{font-size:11.5pt;margin-bottom:6px}
+  p.lead{color:#374151;margin-bottom:10px}
+  section{margin-bottom:7mm}
+  ul.tick{list-style:none}
+  ul.tick li{position:relative;padding-left:18px;margin:2px 0}
+  ul.tick li:before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--grad)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .cards.two{grid-template-columns:repeat(2,1fr)}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:#fff}
+  .card.soft{background:var(--soft);border-color:transparent}
+  .card .k{font-family:Comfortaa;font-weight:700;font-size:10.5pt;margin-bottom:4px}
+  .card p,.card li{font-size:9.2pt;color:#374151}
+  .tag{display:inline-block;font-size:7.5pt;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(60,131,246,.1);color:var(--blue);margin-bottom:6px}
+  .tag.t{background:rgba(20,184,165,.1);color:#0f8f80}
+  .tag.p{background:rgba(180,71,235,.1);color:#9333ea}
+  .tag.w{background:rgba(37,211,102,.12);color:#15803d}
+  .funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:12px;overflow:hidden}
+  .funnel div{padding:12px;color:#fff}
+  .funnel div:nth-child(1){background:#3C83F6}.funnel div:nth-child(2){background:#2a9fcf}.funnel div:nth-child(3){background:#14B8A5}
+  .funnel b{font-family:Comfortaa;font-size:11pt;display:block;margin-bottom:3px}
+  .funnel span{font-size:8.8pt;opacity:.92}
+  table{width:100%;border-collapse:collapse;font-size:9.6pt}
+  th{text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding:7px 10px;border-bottom:1.5px solid var(--ink)}
+  td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  .wa td{padding:5px 6px}
+  td.r,th.r{text-align:right;white-space:nowrap}
+  tr.grp td{background:var(--soft);font-weight:600;font-size:8.5pt;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+  tr.sub td{font-weight:600}
+  tr.total td{background:var(--ink);color:#fff;font-family:Comfortaa;font-weight:700;font-size:11.5pt;border:none}
+  .note{font-size:8.6pt;color:var(--muted)}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 10px}
+  .kpi div{border-radius:12px;padding:11px;background:var(--ink);color:#fff}
+  .kpi b{display:block;font-family:Comfortaa;font-size:15pt}
+  .kpi span{font-size:8pt;color:rgba(255,255,255,.65)}
+  .kpi div:nth-child(1) b{color:#7fb0ff}.kpi div:nth-child(2) b{color:#4fd8c8}.kpi div:nth-child(3) b{color:#d79bf6}.kpi div:nth-child(4) b{color:#6ee7a0}
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .timeline .card{border-top:4px solid var(--blue)}
+  .timeline .card:nth-child(2){border-top-color:var(--teal)}
+  .timeline .card:nth-child(3){border-top-color:var(--purple)}
+  .cta{border-radius:14px;padding:16px 18px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+  .cta:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(20,184,165,.45),transparent 65%)}
+  .cta ol{margin:8px 0 0 18px;font-size:9.6pt;color:rgba(255,255,255,.85)}
+  .cta .contact{margin-top:10px;font-size:9.5pt}
+  .cta .contact b{color:#4fd8c8}
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+  .bars div{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:8.8pt}
+  .bars i{display:block;height:9px;border-radius:5px;background:var(--grad)}
+  .bars em{font-style:normal;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .bars label{width:130px;flex:none;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page cover">
+  <div class="grid"></div><div class="glow"></div><div class="glow2"></div>
+  <div class="inner">
+    <img src="logo-white.png" alt="iOceane">
+    <div style="margin-top:34mm"><span class="pill">✦ Digital Growth Proposal · 40-Day Cycle</span></div>
+    <h1>More Site Visits.<br><span class="gtext">More Bookings.</span></h1>
+    <p class="sub">A full-funnel lead-generation plan for <b style="color:#fff">SPK Estates</b>, covering Google, Meta, influencers, AI search and WhatsApp automation, run as one system for a single 40-day budget.</p>
+    <div class="meta">
+      <div><b>₹6,00,000</b><span>Total 40-day investment</span></div>
+      <div><b>₹15,000</b><span>Average per day</span></div>
+      <div><b>8</b><span>Channels, one funnel</span></div>
+    </div>
+    <div class="foot"><span>Prepared for SPK Estates · spkestates.com</span><span>iOceane · ioceane.com · +91 90199 31101</span></div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="bar"></div>
+  <div class="hdr"><img src="logo-black.png" alt="iOceane"><span>SPK Estates · Proposal</span></div>
+<section>
+    <div class="eyebrow">01 · The opportunity</div>
+    <h2>Buyers are searching. They need to find SPK first.</h2>
+    <p class="lead">Property buyers and investors shortlist online before they ever call. They search Google, scroll Instagram, ask ChatGPT and Gemini, and look for the project on WhatsApp. The developer that turns up in all of those places and replies within minutes gets the site visit.</p>
+    <p class="lead">Today, every enquiry SPK loses comes down to one of three problems:</p>
+    <div class="cards">
+      <div class="card soft"><div class="k">Visibility</div><p>The project doesn't show up reliably for high-intent searches such as location, BHK and price, or in AI-generated answers.</p></div>
+      <div class="card soft"><div class="k">Trust</div><p>Buyers want social proof before they commit to a visit: real walkthroughs, local voices and an active social presence.</p></div>
+      <div class="card soft"><div class="k">Speed to lead</div><p>When an enquiry waits hours for a reply, the buyer usually books with whichever developer answered first.</p></div>
+    </div>
+  </section><section>
+    <div class="eyebrow">02 · Strategy</div>
+    <h2>One funnel: attract, capture, convert</h2>
+    <div class="funnel">
+      <div><b>Attract</b><span>Google Search &amp; Demand Gen, Meta reels and lead ads, 10 local influencers, SEO and AI search visibility.</span></div>
+      <div><b>Capture</b><span>Instant lead forms, landing pages with click-to-call and WhatsApp, and tracking on every call, form and chat.</span></div>
+      <div><b>Convert</b><span>A WhatsApp bot replies within seconds, qualifies budget and location, books site visits and sends reminders.</span></div>
+    </div>
+    <p class="note" style="margin-top:8px">Every rupee is tracked from the ad click to a <b>qualified lead</b> and a <b>site visit</b>. Raw enquiry counts are not the measure.</p>
+  </section><section>
+    <div class="eyebrow">05 · 40-day roadmap</div>
+    <div class="timeline">
+      <div class="card"><div class="k">Days 1–10 · Setup &amp; launch</div><ul class="tick">
+        <li>Audit: website, ad accounts, competitors</li><li>Tracking: GA4, GTM, pixel, CAPI</li><li>WhatsApp API + bot live</li><li>Google + Meta campaigns live (Day 5–7)</li><li>Influencers shortlisted and briefed</li></ul></div>
+      <div class="card"><div class="k">Days 11–25 · Test &amp; optimise</div><ul class="tick">
+        <li>Day-7 review of lead quality</li><li>Pause weak keywords and audiences</li><li>Influencer reels go live</li><li>Landing-page A/B tests</li><li>SEO on-page and off-page push</li></ul></div>
+      <div class="card"><div class="k">Days 26–40 · Scale</div><ul class="tick">
+        <li>Move budget to the lowest cost per site visit</li><li>Run top influencer reels as ads</li><li>Retarget engaged users</li><li>WhatsApp re-engagement broadcast</li><li>40-day report + next-cycle plan</li></ul></div>
+    </div>
+  </section>
+  <div class="ftr"><span>iOceane · AI-Driven Creative Agency · Bangalore</span><span>02</span></div>
+</div>
+<div class="page">
+  <div class="bar"></div>
+  <div class="hdr"><img src="logo-black.png" alt="iOceane"><span>SPK Estates · Proposal</span></div>
+<section>
+    <div class="eyebrow">03 · Deliverables &amp; scope (per 40-day cycle)</div>
+    <div class="cards">
+      <div class="card"><span class="tag">Google Ads</span><ul class="tick">
+        <li>Search + Demand Gen campaigns</li><li>Location, BHK and investor keyword sets</li><li>Daily bid, search-term and negative-keyword optimisation</li><li>Conversion tracking (calls, forms, WhatsApp)</li></ul></div>
+      <div class="card"><span class="tag">Meta Ads</span><ul class="tick">
+        <li>Lead-gen + retargeting on Facebook and Instagram</li><li>Audience and creative A/B testing</li><li>Lookalikes built from qualified leads</li><li>Lead-quality filtering on forms</li></ul></div>
+      <div class="card"><span class="tag t">SEO · AEO · GEO</span><ul class="tick">
+        <li>Technical audit + on-page fixes</li><li>FAQ and schema for AI answers (AEO)</li><li>Content for ChatGPT and Gemini visibility (GEO)</li><li>100+ off-page links, listings and submissions</li></ul></div>
+      <div class="card"><span class="tag t">Performance Marketing</span><ul class="tick">
+        <li>Landing-page CRO and lead forms</li><li>GA4, GTM and pixel / CAPI setup</li><li>Cross-channel budget shifting</li><li>Weekly CPL and site-visit dashboard</li></ul></div>
+      <div class="card"><span class="tag p">Social Media</span><ul class="tick">
+        <li>16 creative posts + 8 reels</li><li>Content calendar, captions, hashtags</li><li>Facebook + Instagram management</li><li>Community and comment handling</li></ul></div>
+      <div class="card"><span class="tag p">Influencers</span><ul class="tick">
+        <li>10 local real-estate and lifestyle creators</li><li>Sourcing, briefing and negotiation</li><li>Site-walkthrough reels, with usage rights</li><li>Best reels reused as Meta ads</li></ul></div>
+    </div>
+  </section><section>
+    <div class="eyebrow">04 · New: WhatsApp automation</div>
+    <h2 style="font-size:16pt">Reply to every lead in seconds, 24×7</h2>
+    <div class="split" style="grid-template-columns:1fr 1fr;font-size:9.6pt">
+      <div>
+        <p class="lead">Every lead from Google, Meta, influencer links or the website lands on the official WhatsApp Business API and gets a reply straight away:</p>
+        <ul class="tick">
+          <li>Instant welcome with brochure, price sheet and location pin</li>
+          <li>Qualification bot covering budget, BHK, timeline, and whether the buyer is an end user or an investor</li>
+          <li>Site-visit booking with automatic reminders the day before and 2 hours before</li>
+          <li>Hot leads handed to your sales team immediately, with lead tagging</li>
+          <li>Broadcasts and follow-ups to opted-in leads: launches, offers, re-engagement</li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <span class="tag w">Current market pricing (India, 2026)</span>
+        <table class="wa" style="font-size:8.4pt">
+          <tr><td>Platform (WATI, AiSensy, Interakt)</td><td class="r">₹2,500–4,100 / mo</td></tr>
+          <tr><td>Meta charge, marketing message</td><td class="r">≈ ₹0.87–0.88 each</td></tr>
+          <tr><td>Meta charge, utility / reminder</td><td class="r">much lower</td></tr>
+          <tr><td>Chatbot flow build + CRM hand-off</td><td class="r">agency service</td></tr>
+        </table>
+        <p class="note" style="margin-top:6px">Our ₹30,000 covers 40 days of platform subscription, message credits, and bot build and management. Prices are re-checked at onboarding.</p>
+      </div>
+    </div>
+  </section>
+  <div class="ftr"><span>iOceane · AI-Driven Creative Agency · Bangalore</span><span>03</span></div>
+</div>
+<div class="page">
+  <div class="bar"></div>
+  <div class="hdr"><img src="logo-black.png" alt="iOceane"><span>SPK Estates · Proposal</span></div>
+<section>
+    <div class="eyebrow">06 · Expected results (estimates)</div>
+    <div class="kpi">
+      <div><b>2–3 / day</b><span>Google Ads enquiries after the first 7 days</span></div>
+      <div><b>4–6 / day</b><span>Meta Ads enquiries</span></div>
+      <div><b>&lt; 1 min</b><span>WhatsApp first-response time</span></div>
+      <div><b>↑ Organic</b><span>Rankings, traffic and AI-search mentions</span></div>
+    </div>
+    <p class="note">These estimates are based on the planned daily ad spend of about ₹3,875 per platform and typical real-estate CPLs in Bangalore. Actual numbers depend on the project, location, pricing and creatives. We judge success on <b>qualified leads and site visits</b>, not raw enquiries.</p>
+  </section><section>
+    <div class="eyebrow">07 · Investment &amp; terms</div>
+    <h2>₹6,00,000 per 40-day cycle</h2>
+    <p class="lead">One total budget, spread evenly across the 40 days: about <b>₹15,000 a day</b>. Service fees and media spend are listed separately, so you can see what pays for our work and what goes to the ad platforms and creators.</p>
+    <table>
+      <tr><th>Particulars</th><th class="r">40 days</th><th class="r">Per day*</th></tr>
+      <tr class="grp"><td colspan="3">A · Services (iOceane)</td></tr>
+      <tr><td>Meta Ads: management, creatives &amp; optimisation</td><td class="r">₹50,000</td><td class="r">₹1,250</td></tr>
+      <tr><td>Google Ads: management &amp; optimisation</td><td class="r">₹50,000</td><td class="r">₹1,250</td></tr>
+      <tr><td>SEO + AEO + GEO</td><td class="r">₹20,000</td><td class="r">₹500</td></tr>
+      <tr><td>Performance marketing: tracking, CRO, reporting</td><td class="r">₹20,000</td><td class="r">₹500</td></tr>
+      <tr><td>Social media marketing</td><td class="r">₹20,000</td><td class="r">₹500</td></tr>
+      <tr><td>WhatsApp automation: API platform, credits &amp; bot</td><td class="r">₹30,000</td><td class="r">₹750</td></tr>
+      <tr class="sub"><td>Services subtotal</td><td class="r">₹1,90,000</td><td class="r">₹4,750</td></tr>
+      <tr class="grp"><td colspan="3">B · Media &amp; creators (passed through at cost)</td></tr>
+      <tr><td>Influencer marketing: 10 creators (total)</td><td class="r">₹1,00,000</td><td class="r">₹2,500</td></tr>
+      <tr><td>Google Ads spend</td><td class="r">₹1,55,000</td><td class="r">₹3,875</td></tr>
+      <tr><td>Meta Ads spend</td><td class="r">₹1,55,000</td><td class="r">₹3,875</td></tr>
+      <tr class="sub"><td>Media subtotal</td><td class="r">₹4,10,000</td><td class="r">₹10,250</td></tr>
+      <tr class="total"><td>Total investment · 40 days</td><td class="r">₹6,00,000</td><td class="r">₹15,000</td></tr>
+    </table>
+    <p class="note" style="margin-top:6px">*Daily figures are 40-day averages. Ad spend is paced day by day and can shift between Google and Meta based on performance, without changing the total.</p>
+  </section>
+  <div class="ftr"><span>iOceane · AI-Driven Creative Agency · Bangalore</span><span>04</span></div>
+</div>
+<div class="page">
+  <div class="bar"></div>
+  <div class="hdr"><img src="logo-black.png" alt="iOceane"><span>SPK Estates · Proposal</span></div>
+<div class="split" style="margin-bottom:8mm">
+    <div class="card">
+      <h3>Where the budget goes</h3>
+      <div class="bars">
+        <div><label>Google Ads spend</label><i style="width:78px"></i><em>25.8%</em></div>
+        <div><label>Meta Ads spend</label><i style="width:78px"></i><em>25.8%</em></div>
+        <div><label>Influencers</label><i style="width:50px"></i><em>16.7%</em></div>
+        <div><label>Meta + Google mgmt</label><i style="width:50px"></i><em>16.7%</em></div>
+        <div><label>WhatsApp automation</label><i style="width:15px"></i><em>5.0%</em></div>
+        <div><label>SEO · Perf · Social</label><i style="width:30px"></i><em>10.0%</em></div>
+      </div>
+    </div>
+    <div class="card soft">
+      <h3>Terms</h3>
+      <ul class="tick" style="font-size:9pt">
+        <li>The retainer runs in <b>40-day cycles</b> and renews cycle to cycle</li>
+        <li>Fees are invoiced at the start of each cycle</li>
+        <li>GST is extra where applicable</li>
+        <li>SPK owns all ad accounts, data and creatives</li>
+        <li>Either side may end the retainer with notice before the next cycle</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card soft" style="margin-bottom:8mm">
+    <h3>Not included</h3>
+    <p style="font-size:9.2pt;color:#374151">Professional video or drone shoots, website redesign, print and outdoor media, CRM licences, and sales calls or site-visit handling by SPK's team. Each can be quoted separately.</p>
+  </div>
+
+  <div class="cta">
+    <div class="eyebrow" style="color:#4fd8c8">08 · Why iOceane &amp; next steps</div>
+    <h2 style="color:#fff;font-size:15pt">15+ years · 150+ projects · 98% client satisfaction</h2>
+    <p style="font-size:9.4pt;color:rgba(255,255,255,.75)">Trusted by brands like Ramaiah, Cadabams Group, Rambus and Physio Tattva. Across client SEO and AI-search programmes we have delivered 954K+ impressions, 10.6K+ clicks and 78% organic growth.</p>
+    <ol>
+      <li>Approve this proposal.</li>
+      <li>Share access: ad accounts, Business Manager, website, GBP and the WhatsApp number.</li>
+      <li>Kick-off call within 48 hours. Campaigns go live by Day 7.</li>
+    </ol>
+    <div class="contact"><b>iOceane</b> · ioceane.com · +91 90199 31101</div>
+  </div>
+
+  
+  <div class="ftr"><span>iOceane · AI-Driven Creative Agency · Bangalore</span><span>05</span></div>
+</div>
+
+</body>
+</html>
