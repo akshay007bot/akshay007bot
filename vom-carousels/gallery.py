@@ -419,9 +419,9 @@ def shot(name):
         sc = single(timing_belt, 0.46, 1.0, rot=(0, 0, math.radians(-12)), elev=30, fill=1.05, tgt_dz=0.012, lens=70, fstop=3.2)
     elif name == 'wiper':
         sc = single(wiper, 0.62, 1.0, place=(0, 0, 0.0095), rot=(math.radians(-90), 0, math.radians(-14)),
-                    elev=26, fill=0.82, tgt_dz=0.01, lens=85, fstop=3.5)
+                    elev=32, fill=1.12, tgt_dz=0.01, lens=85, fstop=4.0, shift=0.0)
     elif name == 'battery':
-        sc = single(battery, 0.4, 0.95, rot=(0, 0, math.radians(-26)), elev=24, fill=1.25, tgt_dz=0.11, lens=70, fstop=3.2)
+        sc = single(battery, 0.4, 0.95, rot=(0, 0, math.radians(-26)), elev=24, fill=1.3, tgt_dz=0.11, lens=70, fstop=3.2, shift=0.02)
     elif name == 'tyre':
         sc = single(tyre, 0.62, 0.7, place=(0, 0, 0.337), rot=(math.radians(90), 0, math.radians(-30)),
                     elev=8, fill=1.45, tgt_dz=0.36, lens=70, fstop=4.0, energy=420)

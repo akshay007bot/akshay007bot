@@ -88,7 +88,6 @@ def chrome(img, exhibit, idx, n, series):
     fy = H - M - 10 * S
     d.line([(M, fy - 22 * S), (W - M, fy - 22 * S)], fill=(255, 255, 255, 70), width=S)
     text(d, (M, fy), 'PUNE · EST. 2006', mono, GREY, 0.2)
-    text(d, (W / 2, fy), series, mono, GREY, 0.2, anchor='c')
     text(d, (W - M, fy), f'{idx:02d} / {n:02d}', mono, GREY, 0.2, anchor='r')
 
 
@@ -173,7 +172,7 @@ def placard(img, exh, l1, l2, cause, lesson):
     mono = F(MONO, 16); disp = F(DISP, 30); body = F(INTER_R, 24); bodym = F(INTER_M, 24)
     inner = pw - 2 * pad
     lines_c = wrap(cause, body, inner - 0); lines_l = wrap(lesson, bodym, inner)
-    ph = pad + 22 * S + 26 * S + 2 * disp.size * 1.3 + 30 * S + (22 * S + len(lines_c) * body.size * 1.42) + 18 * S + (22 * S + len(lines_l) * bodym.size * 1.42) + pad
+    ph = pad + 22 * S + 30 * S + 2 * disp.size * 1.3 + 50 * S + (28 * S + len(lines_c) * body.size * 1.42) + 22 * S + (28 * S + len(lines_l) * bodym.size * 1.42) + pad - 8 * S
     py = H - M - 60 * S - ph
     # soft shadow then the card
     sh = Image.new('RGBA', img.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle([px + 8 * S, py + 14 * S, px + pw + 8 * S, py + ph + 14 * S], fill=(0, 0, 0, 170))
@@ -182,13 +181,13 @@ def placard(img, exh, l1, l2, cause, lesson):
     x, y = px + pad, py + pad
     text(d, (x, y), f'EXHIBIT {exh}', mono, (0, 0, 0), 0.2)
     text(d, (x + inner, y), 'ROOM 01', mono, GREY, 0.2, anchor='r')
-    y += 22 * S + 26 * S
+    y += 22 * S + 30 * S
     text(d, (x, y), l1, disp, (0, 0, 0), 0.06); y += disp.size * 1.3
-    text(d, (x, y), l2, disp, (0, 0, 0), 0.06); y += disp.size * 1.3 + 14 * S
-    d.line([(x, y), (x + 56 * S, y)], fill=(0, 0, 0), width=2 * S); y += 16 * S
-    text(d, (x, y), 'CAUSE', mono, (110, 110, 110), 0.2); y += 22 * S
-    y = para(d, (x, y), cause, body, inner, (30, 30, 30), 1.42) + 18 * S
-    text(d, (x, y), 'LESSON', mono, (110, 110, 110), 0.2); y += 22 * S
+    text(d, (x, y), l2, disp, (0, 0, 0), 0.06); y += disp.size * 1.3 + 18 * S
+    d.line([(x, y), (x + 56 * S, y)], fill=(0, 0, 0), width=2 * S); y += 32 * S
+    text(d, (x, y), 'CAUSE', mono, (110, 110, 110), 0.2); y += 28 * S
+    y = para(d, (x, y), cause, body, inner, (30, 30, 30), 1.42) + 22 * S
+    text(d, (x, y), 'LESSON', mono, (110, 110, 110), 0.2); y += 28 * S
     para(d, (x, y), lesson, bodym, inner, (0, 0, 0), 1.42)
 
 
@@ -199,11 +198,12 @@ def top_dark(a, h=380):
 def c1():
     n = 8
     # 01 cover
-    a = render_bg('cover', ev=1.05)
-    a = np.concatenate([a[:760 * S] * ramp(760 * S, 0.0, 1.0) ** 0.8, a[760 * S:]])
+    a = render_bg('cover', ev=1.15)
+    a = np.concatenate([np.zeros((230 * S, W)), a[:H - 230 * S]])
+    a = np.concatenate([a[:820 * S] * ramp(820 * S, 0.0, 1.0) ** 1.4, a[820 * S:]])
     img = canvas(a); d = ImageDraw.Draw(img)
     chrome(img, '002', 1, n, SER1)
-    y = 250 * S
+    y = 210 * S
     text(d, (M, y), 'ROOM 01', F(MONO, 18), GREY, 0.2); y += 54 * S
     big = F(DISP, 68)
     for ln in ('THE MUSEUM', 'OF SMALL', 'FAILURES.'):
@@ -214,7 +214,7 @@ def c1():
     save(img, os.path.join(OUT, 'C1', '01_cover.png'))
     # 02-07 exhibits
     for i, (shot, exh, l1, l2, cause, lesson) in enumerate(C1):
-        a = render_bg(shot)
+        a = render_bg(shot, ev=1.45 if shot == 'tyre' else 1.0)
         a = np.concatenate([a[:300 * S] * ramp(300 * S, 0.25, 1.0), a[300 * S:]])
         a[-520 * S:] *= ramp(520 * S, 1.0, 0.35)
         img = canvas(a); chrome(img, '002', i + 2, n, SER1)
@@ -282,7 +282,7 @@ def c2():
     box_h = 700 * S
     for i, (ph, foc, q, ans) in enumerate(C2):
         top = photo_bg(ph, box_h, foc, ev=0.85)
-        top[:300 * S] *= ramp(300 * S, 0.08, 1.0) ** 0.7          # darkest band under the labels and logo
+        top[:440 * S] *= ramp(440 * S, 0.0, 1.0) ** 1.6          # darkest band under the labels and logo
         top = top * ramp(box_h, 1.0, 0.0) ** 0.9                  # dissolve into black
         a = np.zeros((H, W)); a[:box_h] = top
         img = canvas(a); d = ImageDraw.Draw(img)
