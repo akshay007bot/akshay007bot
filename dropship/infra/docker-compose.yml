@@ -1,0 +1,133 @@
+# Rasoiware business stack. Only Caddy is reachable from the internet (ports 80/443).
+# Everything else talks over the private "internal" network.
+name: rasoiware
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: ${DB_PASSWORD:?set in .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set in .env}
+    volumes: [db_data:/var/lib/mysql]
+    networks: [internal]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 30s
+      retries: 5
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      WORDPRESS_CONFIG_EXTRA: &wpextra |
+        define('DISALLOW_FILE_EDIT', true);
+        define('WP_AUTO_UPDATE_CORE', 'minor');
+        define('WP_MEMORY_LIMIT', '256M');
+        define('WP_MAX_MEMORY_LIMIT', '512M');
+        define('RW_SMTP_HOST', getenv('SMTP_HOST') ?: '');
+        define('RW_SMTP_PORT', getenv('SMTP_PORT') ?: '587');
+        define('RW_SMTP_USER', getenv('SMTP_USER') ?: '');
+        define('RW_SMTP_PASS', getenv('SMTP_PASS') ?: '');
+        define('RW_SMTP_FROM', getenv('SMTP_FROM') ?: '');
+    volumes: [wp_data:/var/www/html]
+    networks: [internal]
+
+  wpcli:  # one-off admin tool: docker compose run --rm wpcli <command>
+    image: wordpress:cli-php8.3
+    profiles: ["tools"]
+    user: "33:33"
+    environment:
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+      WP_CLI_PHP_ARGS: -d memory_limit=512M
+      WORDPRESS_CONFIG_EXTRA: *wpextra
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ../store:/store:ro
+      - ./config:/config
+    networks: [internal]
+
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    environment:
+      N8N_HOST: ${N8N_DOMAIN}
+      N8N_LISTEN_ADDRESS: 0.0.0.0
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://${N8N_DOMAIN}/
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?set in .env}
+      GENERIC_TIMEZONE: Asia/Kolkata
+      TZ: Asia/Kolkata
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"  # lets workflows read OPS_TOKEN below
+      N8N_RUNNERS_ENABLED: "true"
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: "336"
+      OPS_URL: http://ops:8080
+      OPS_TOKEN: ${OPS_TOKEN:?set in .env}
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ../n8n/workflows:/workflows:ro
+    networks: [internal]
+
+  ops:
+    build: ../ops
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      WOO_URL: http://wordpress
+      N8N_HEALTH_URL: http://n8n:5678/healthz
+      STORE_PUBLIC_URL: https://${STORE_DOMAIN}
+      OPS_DB: /data/ops.sqlite3
+      PRODUCTS_FILE: /config/products.json
+      BACKUP_DIR: /backups
+    volumes:
+      - ops_data:/data
+      - ./config:/config:ro
+      - ./backups:/backups:ro
+    networks: [internal]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      STORE_DOMAIN: ${STORE_DOMAIN}
+      N8N_DOMAIN: ${N8N_DOMAIN}
+      N8N_ADMIN_USER: ${N8N_ADMIN_USER:-owner}
+      N8N_ADMIN_HASH: ${N8N_ADMIN_HASH:?run install.sh to create}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [internal]
+
+networks:
+  internal: {}
+
+volumes:
+  db_data: {}
+  wp_data: {}
+  n8n_data: {}
+  ops_data: {}
+  caddy_data: {}
+  caddy_config: {}

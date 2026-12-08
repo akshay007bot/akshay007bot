@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap');
+body { font-family: 'Inter', system-ui, sans-serif; background: #FAF7F2; color: #3a4448; }
+h1, h2, h3, .site-title, .product_title, .woocommerce-loop-product__title { font-family: 'Fraunces', Georgia, serif; color: #1F2A2E; letter-spacing: -0.01em; }
+.site-title a { color: #1F2A2E !important; font-weight: 600; }
+.site-header { border-bottom: 1px solid #E6E1D8; padding-top: 1em; }
+.rw-hero { text-align: center; padding: 2.5em 1em 2em; }
+.rw-hero h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: .4em; }
+.rw-hero p { max-width: 36em; margin: 0 auto 1.2em; font-size: 1.1em; }
+.wp-block-button__link, button, .button, input[type=submit] { border-radius: 999px !important; padding: .8em 1.8em !important; }
+.wp-block-button__link { background: #1F2A2E; color: #fff; }
+ul.products li.product { background: #fff; border: 1px solid #E6E1D8; border-radius: 14px; padding: 1em !important; }
+.price, .amount { color: #1F2A2E; font-weight: 600; }
+.rw-trust { border-top: 1px solid #E6E1D8; padding-top: 1.5em; margin-top: 2em; }
+.rw-trust h3 { font-size: 1.05em; margin-bottom: .2em; }
+.site-footer a { color: #E0A526; }
+@media (max-width: 768px) { .rw-trust { text-align: center; } }
+.home .entry-header, .home .entry-title { display: none; }
+.site-info .site-info-divider { display: none; }
+.rw-policies { text-align: center; font-size: .9em; margin-top: 1.5em; }

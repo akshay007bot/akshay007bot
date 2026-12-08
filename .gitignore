@@ -1,2 +1,9 @@
 __pycache__/
 *.pyc
+# dropship secrets and runtime data (never commit)
+dropship/infra/.env
+dropship/infra/backups/
+dropship/infra/config/woo-keys.env
+dropship/infra/config/business.env
+dropship/infra/config/wp-admin-login.txt
+__pycache__/

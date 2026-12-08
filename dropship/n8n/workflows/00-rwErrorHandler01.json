@@ -1,0 +1,62 @@
+{
+  "id": "rwErrorHandler01",
+  "name": "00 Error handler – tell me when an automation fails",
+  "active": false,
+  "nodes": [
+    {
+      "id": "err",
+      "name": "When any workflow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "send",
+      "name": "Send alert to ops",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.OPS_URL }}/event",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Ops-Token",
+              "value": "={{ $env.OPS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ key: 'n8n-fail-' + $json.workflow.id + '-' + $now.toFormat('yyyy-MM-dd-HH'), severity: 'critical', kind: 'failure', title: 'Automation failed: ' + $json.workflow.name, body: ($json.execution && $json.execution.error ? $json.execution.error.message : 'unknown error') }) }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "When any workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Send alert to ops",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
