@@ -28,7 +28,7 @@ def build(cfg=None, products=None):
 def make_handler(cfg, jobs):
     lock = threading.Lock()  # one job at a time: no double processing
     routes = {"/jobs/sync-orders": jobs.sync_orders, "/jobs/inventory": jobs.inventory,
-              "/jobs/health": jobs.health, "/jobs/daily-report": jobs.daily_report,
+              "/jobs/health": jobs.health, "/jobs/shipments": jobs.shipments, "/jobs/daily-report": jobs.daily_report,
               "/jobs/content": jobs.content_ideas}
 
     class H(BaseHTTPRequestHandler):

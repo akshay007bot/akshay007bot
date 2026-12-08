@@ -1,51 +1,82 @@
 # Implementation checklist
 
-Legend: ✅ done & tested · 🧪 built & tested in a local copy (needs your server/accounts to go live) · ⏳ waiting on you · ❌ not possible / not automated (with the safe alternative)
+Legend: ✅ done & tested here · 🧪 built & tested with stand-ins (needs your accounts to test for real) · ⏳ waiting on you · ❌ not possible within budget (with the closest safe alternative)
+
+## Automatic order flow (top priority)
+Supplier: **Qikink** (only supplier found with a working ordering API, see `research/PRODUCT-RESEARCH.md`).
+
+| # | Step | How | Evidence |
+|---|---|---|---|
+| 1 | Receive order | n8n every 5 min → ops reads WooCommerce orders | ✅ tested with real WooCommerce (earlier run) |
+| 2 | Verify payment | Must have a Razorpay payment id; optional direct Razorpay check: captured, INR, exact amount | ✅ unit tests `unverified_payment`, `razorpay_amount_mismatch` · ⏳ Razorpay test mode |
+| 3 | Check stock | Print-on-demand: no stock to run out of. Qikink "blank out of stock" comes back as an order error → alert | 🧪 |
+| 4 | Validate customer | Name, address, city, state, 6-digit PIN, Indian mobile, India only | ✅ `bad_address_held_for_approval_then_sent` |
+| 5 | Duplicate check | Same phone twice in 24 h → held for you; same order never sent twice (key `RW<order no>`, lookup before every create) | ✅ `duplicate_buyer…`, `goes_to_qikink_exactly_once`, `crash_after_send_never_creates_twice` |
+| 6 | Fraud / risk | High value (≥₹2,500), >5 items, disposable email, daily supplier spend limit (₹2,000) | ✅ `…spend_limit_are_flagged` |
+| 7 | Place supplier order | Qikink API `POST /api/order/create`, automatic for clean prepaid orders | 🧪 fake Qikink server; ✅ real sandbox reached and wrong keys correctly refused (8 Dec 2026) · ⏳ your sandbox keys |
+| 8 | Store supplier reference | Saved in the bot's database + private WooCommerce note | 🧪 |
+| 9 | Fulfilment status | Every 30 min `GET /api/order` | 🧪 · ⏳ confirm field names with Qikink |
+| 10 | Tracking | First AWB seen → customer email with courier + AWB, order completed | 🧪 `tracking_reaches_customer…` (no duplicate emails) |
+| 11 | Update store | Status + notes via WooCommerce API | ✅ |
+| 12 | Notify customer | WooCommerce emails (order received, processing, shipped with tracking, refunded) | ⏳ needs Brevo SMTP (Step 8); without it no email arrives (found in testing) |
+| 13 | Costs & profit | Product + ₹50 shipping + ₹40.12 COD fee + 2.36% gateway + GST (when registered) + ads/RTO expenses | ✅ `profit_separates…` |
+
+Failure handling, all tested with the fake server:
+- Qikink down → retried every 5 min, up to 5 tries, then 🟡 "Try again / Give up" ✅ `supplier_outage…`, `supplier_recovers…`
+- Wallet empty → 🚨 "top up the wallet yourself", retries automatically after ✅ `empty_wallet…`
+- Token expired → logs in again by itself ✅ `expired_token…`
+- Keys missing → orders wait, then go out automatically once keys are added ✅ `not_connected…`
+- Not shipped after 4 days / not delivered after 9 days → ⚠️ ✅ `late_shipment…`
+- RTO → ⚠️ and log the charge with `/expense` ✅
+- Cancelled/refunded after sending → 🟡 "cancel it in the Qikink dashboard" ✅ `cancel_after_sent…`
+- **COD:** off at launch. If you enable it: address checks + you confirm with the customer by phone → ✅ `cod_needs_confirmation…`
+  ❌ automatic customer confirmation (SMS/WhatsApp OTP) needs a paid SMS/WhatsApp API. Closest free option: your one-tap approval after a call.
+- ❌ cancelling at Qikink through the API: not documented. Alternative: the bot tells you and you cancel in the dashboard (asked Qikink, `SUPPLIER-EMAIL.md`).
 
 ## Infrastructure
 - 🧪 Docker stack: WordPress + WooCommerce, MariaDB, n8n, ops bot, Caddy (automatic HTTPS). Full stack ran locally on 8 Dec 2026.
 - 🧪 Only ports 80/443 open; n8n behind a password + its own login; bot API not reachable from the internet; SSH keys only; fail2ban; automatic security updates.
-- 🧪 Nightly backups (database, shop files, n8n, bot data), 14-day retention, optional off-site copy. Backup ran and archives were checked.
-- ⏳ Oracle Always Free server (Step 2). ⏳ Domain (Step 4, 💰 approval).
+- 🧪 Nightly backups (database, shop files, n8n, bot data), 14-day retention, optional off-site copy. A backup ran and the archives were checked.
+- ⏳ Oracle server (Step 3). ⏳ Domain (Step 5, 💰).
 
 ## Telegram command centre
-- 🧪 /start /help /status /orders /alerts /profit /inventory, plus /expense /track /pending. Tested against a simulated Telegram API.
-- ✅ Only your Telegram id is obeyed (unit test). Strangers are ignored and reported once a day.
-- ✅ Buttons only record decisions. **There is no code that pays, refunds or spends** (unit test checks refund approval never refunds).
+- 🧪 /start /help /status /orders /shipping /alerts /profit /inventory /expense /track /pending
+- ✅ Only your Telegram id is obeyed; strangers ignored and reported once a day.
+- ✅ Buttons only record decisions or retry a supplier order. **No code pays, refunds, or tops up anything.**
+- ✅ Successful orders are silent. Alerts only for problems, approvals and the daily report.
 - ✅ Double-tapping a button does nothing the second time.
-- ⏳ Real bot token (Step 1).
 
-## Automation (n8n, 6 workflows)
+## Automation (n8n)
 | # | Workflow | Status |
 |---|---|---|
-| 00 | Error handler → 🚨 Telegram | 🧪 a deliberately broken workflow produced exactly one alert |
-| 01 | New orders, payment check, COD approval, supplier-order request, cancellations (5 min) | 🧪 tested with real WooCommerce orders |
-| 02 | Supplier stock & price sync, auto-hide out-of-stock (6 h) | 🧪 live DeoDap data |
-| 03 | Health: website, n8n, order API, payment gateway, backups, disk, email (5 min) | 🧪 caught a real n8n crash during testing |
-| 04 | Daily report 9 PM | ✅ unit-tested |
+| 00 | Error handler → 🚨 Telegram | 🧪 a broken workflow produced exactly one alert |
+| 01 | Orders: payment check, risk checks, **automatic Qikink order**, retries, COD, cancellations (5 min) | 🧪 |
+| 02 | Products/prices (6 h) | 🧪 |
+| 03 | Health: website, n8n, order API, payment gateway, **Qikink API**, backups, disk, email (5 min) | 🧪 |
+| 04 | Daily report 9 PM | ✅ |
 | 05 | Weekly content drafts (never posted) | 🧪 |
+| 06 | **Shipping: status, tracking email, delays, RTO (30 min)** | 🧪 |
 
-Requested items and how each is covered:
-1. Product research & supplier monitoring: `research/scan_supplier.py` plus the 6-hourly stock/price check.
-2. Supplier enquiry tracking: draft ready (`docs/SUPPLIER-EMAIL.md`). ⏳ no email inbox connected, so tracking replies is manual.
-3. Inventory sync: ✅
-4. New order detection: ✅ 5. Payment verification: ✅ (blocks shipping without a Razorpay reference) 6. COD handling: ✅ (COD off; if enabled, every COD order needs your approval)
-7. Supplier order forwarding: ❌ **DeoDap has no ordering API.** Safe alternative: the bot sends you the exact products, link and address, and you place the order on DeoDap (about 2 min). You tap "Placed" and it records it.
-8. Shipping & tracking: ✅ `/track` emails the customer and completes the order.
-9. Customer notifications: ✅ WooCommerce emails. ⏳ needs free SMTP (Step 6). Without it, emails don't send (found in testing).
-10. FAQ support: FAQ, Track-order and Contact pages. ❌ no AI chat (an email inbox or WhatsApp API would be needed).
-11. Refund/cancellation escalation: ✅ approvals. Refunds are always done by you in WooCommerce.
-12. Daily sales & expense report: ✅
-13. Error detection & recovery: ✅ alerts. Containers restart themselves; the runbook covers the rest.
-14. Backup & health monitoring: ✅
+Every workflow reports failures to Telegram; every job is safe to run twice (unique keys); one job runs at a time.
+Of the 16 requested workflows, these share the 7 schedules above: support (FAQ/Track/Contact pages; ❌ no AI inbox, needs a paid email/WhatsApp API), refunds (approval reminders; refunds are always done by you), backups (server cron 02:30), recovery (retries + watchdog).
 
 ## Store
-- 🧪 Brand look, mobile-first Storefront theme, home page, 3 products (drafts, honest descriptions, country of origin), About, Contact + Grievance Officer, Shipping, Returns, Privacy (DPDP Act), Terms, FAQ, Track order.
-- 🧪 India-only, INR, free shipping, COD off, Razorpay installed but **off**, store in **"coming soon"** mode, only verified buyers can review.
-- ⏳ Product photos (DeoDap permission or 💰 samples). ⏳ Legal name/address. ⏳ GST check with a CA.
+- 🧪 Mobile-first Storefront theme, home page, About, Contact + Grievance Officer, Shipping, Returns (made-to-order rule), Privacy (DPDP), Terms, FAQ, Track order.
+- 🧪 India-only, INR, free shipping, COD off, Razorpay installed but **off**, **"coming soon"** mode, only verified buyers can review.
+- ✅ 3 original designs (`brand/designs/`), products saved as **drafts**.
+- ⏳ Mock-up photos from Qikink (Step 7). ⏳ Legal name/address. ⏳ CA advice on GST (`LEGAL-GST.md`). ⏳ Confirm blank origin/weight with Qikink.
 
-## Marketing
-- ✅ Strategy, audiences, 3 Reel scripts, ad copy, 4-week calendar (`marketing/MARKETING-PLAN.md`). Nothing gets published or paid without you.
+## Payments: see `PAYMENTS.md` (Razorpay chosen, test plan ready) ⏳ KYC + test mode.
+## Marketing: drafts only, nothing posted or paid without you (`marketing/MARKETING-PLAN.md`).
+## Finance: `/profit` shows revenue, refunds, product + shipping (incl. COD fee), GST (once registered), gross margin, gateway fees, expenses (ads, RTO…), net profit and estimated cash.
 
-## Finance
-- ✅ `/profit` shows revenue, refunds, product + shipping cost, **gross margin**, payment fees, expenses (ads, RTO, software, samples, domain), **net profit** and estimated cash. Product costs come from live supplier prices, so they're labelled as estimates.
+## Test log
+| Date | What | Result |
+|---|---|---|
+| 8 Dec 2026 | 24 automated tests (`cd ops && python3 -m unittest discover -s tests -t .`) incl. a fake Qikink HTTP server | 24/24 pass |
+| 8 Dec 2026 | Real Qikink sandbox, wrong keys | 401 "Invalid client_id or client_secret" handled: clear message, not retried forever |
+| 8 Dec 2026 | Earlier full-stack run (WooCommerce, n8n, bot, backups) | passed (DeoDap version; order flow since replaced) |
+| ⏳ | Qikink sandbox order with your keys | |
+| ⏳ | Razorpay test-mode payments | |
+| ⏳ | Real email delivery via Brevo | |
+| ⏳ | Server restart / workflow recovery on Oracle | |

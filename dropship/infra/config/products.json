@@ -1,32 +1,14 @@
 {
-  "_note": "Links each store product to its supplier listing. woo_product_id is filled in by store/setup-store.sh. supplier_cost_inr = DeoDap price checked live on 2026-12-08.",
+  "_note": "Links each store product to its Qikink product. woo_product_id is filled in by store/setup-store.sh. qikink_sku: copy it from Qikink → My Products after you upload the design (designs/ folder). supplier_cost_inr = Qikink catalogue price (checked 8 Dec 2026) + ₹17.70 box packing; shipping (₹50/500 g) and the COD fee are added by the bot. VERIFY before launch: blank origin, weight slab, exact capacity.",
   "products": [
-    {
-      "name": "Portable USB Blender 380 ml",
-      "supplier": "DeoDap",
-      "supplier_handle": "portable-usb-electric-juicer-blender-mixer-protein-shaker-380ml",
-      "supplier_url": "https://deodap.in/products/portable-usb-electric-juicer-blender-mixer-protein-shaker-380ml",
-      "supplier_cost_inr": 226,
-      "sell_price_inr": 799,
-      "woo_product_id": null
-    },
-    {
-      "name": "Stainless Steel Chopping Board (Large)",
-      "supplier": "DeoDap",
-      "supplier_handle": "large-stainless-steel-chopping-cutting-board-1-pc",
-      "supplier_url": "https://deodap.in/products/large-stainless-steel-chopping-cutting-board-1-pc",
-      "supplier_cost_inr": 177,
-      "sell_price_inr": 549,
-      "woo_product_id": null
-    },
-    {
-      "name": "Electric Mini Garlic & Veg Chopper 250 ml",
-      "supplier": "DeoDap",
-      "supplier_handle": "2374-electric-mini-garlic-chopper-250ml-3",
-      "supplier_url": "https://deodap.in/products/2374-electric-mini-garlic-chopper-250ml-3",
-      "supplier_cost_inr": 223,
-      "sell_price_inr": 549,
-      "woo_product_id": null
-    }
+    {"name": "Cutting Chai Club – Enamel Mug", "supplier": "qikink", "supplier_handle": "cutting-chai-club-enamel-mug",
+     "qikink_product": "Enamel Mug", "qikink_sku": null, "design": "brand/designs/cutting-chai-club.png",
+     "supplier_cost_inr": 248.7, "sell_price_inr": 499, "woo_product_id": null},
+    {"name": "Adrak · Elaichi · Masala – Ceramic Mug", "supplier": "qikink", "supplier_handle": "adrak-elaichi-masala-ceramic-mug",
+     "qikink_product": "Colour (Inner & Handle) Mug", "qikink_sku": null, "design": "brand/designs/adrak-elaichi-masala.png",
+     "supplier_cost_inr": 175.7, "sell_price_inr": 399, "woo_product_id": null},
+    {"name": "Pani Pi Lo – Steel Bottle 750 ml", "supplier": "qikink", "supplier_handle": "pani-pi-lo-steel-bottle-750",
+     "qikink_product": "Stainless Steel Bottle", "qikink_sku": null, "design": "brand/designs/pani-pi-lo.png",
+     "supplier_cost_inr": 312.7, "sell_price_inr": 599, "woo_product_id": null}
   ]
 }

@@ -1,31 +1,25 @@
-# Supplier enquiry (ready to send, after your approval)
+# Questions for Qikink (send after you create your account)
 
-**To:** care@deodap.com (address taken from DeoDap's shipping policy page)
-**From:** your business email
-**Subject:** Reseller enquiry – blind dropshipping for 3 products
+**To:** Qikink support (from your Qikink dashboard's support/chat, or the email shown on qikink.com/contact)
+**Subject:** API integration questions before launch – WooCommerce store
 
 ---
 
-Hello DeoDap team,
+Hello Qikink team,
 
-I'm starting a small online kitchen store in India (Rasoiware) and would like to resell these products, shipped directly to my customers:
+I'm launching a WooCommerce store (Rasoiware) and will send orders through your Custom API (`/api/order/create`). Before going live, could you please confirm:
 
-1. USB Rechargeable Juicer Blender 380 ml – portable-usb-electric-juicer-blender-mixer-protein-shaker-380ml
-2. Large Stainless Steel Cutting Board 31×20.5 cm – large-stainless-steel-chopping-cutting-board-1-pc
-3. Electric Mini Garlic Chopper 250 ml – 2374-electric-mini-garlic-chopper-250ml-3
-
-Could you please confirm:
-
-1. **Blind shipping:** can parcels go to my customer with no DeoDap invoice or price inside, and with my store name as the sender?
-2. **GST invoice:** can the invoice be issued to my business (GSTIN to follow), not to the end customer?
-3. **Product photos:** may I use your product photos and videos on my own website and social media?
-4. **Reseller pricing or ordering tools:** do you offer reseller rates, bulk order upload or an ordering API?
-5. **Defects:** for a faulty unit with my customer's unboxing video, do you replace it or refund it to me?
-6. **Dispatch:** what is the current dispatch time, and which courier do you use for Karnataka/Delhi?
+1. **Order lookup:** does `GET /api/order?order_number=<our number>` return that order's status, courier and AWB? Which field names hold the status, courier, AWB and tracking link?
+2. **Cancellation:** can an order be cancelled through the API, or only in the dashboard? Until when?
+3. **Wallet:** what does the API return when the wallet balance is too low? Is there an API to read the balance?
+4. **Live API access:** what's needed to enable the live Custom API for my account?
+5. **Products:** for the Enamel mug, Colour (inner & handle) mug and 750 ml Stainless steel bottle: country of origin of the blank, packed weight, and capacity.
+6. **Print files:** recommended print-area size in pixels for those three products.
+7. **Branding:** can my store name appear as the sender on the shipping label, with no Qikink invoice or price inside the parcel?
+8. **GST invoice:** is the invoice for your printing charges issued to my business (GSTIN to follow)?
 
 Thank you,
 [Your name]
-[Phone]
 
 ---
-When DeoDap replies, paste their answers to me and I'll update the store text and policies.
+When Qikink replies, paste the answers to me. Answers 1–3 let me finish tracking and wallet alerts exactly; 5 fixes the product labels and shipping cost.

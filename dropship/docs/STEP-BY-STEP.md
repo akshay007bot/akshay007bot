@@ -1,51 +1,65 @@
 # Your steps, one at a time
 
-Do **one step**, tell me "done", and I'll guide the next. Each one takes 5–15 minutes. Steps marked 💰 cost money and need your yes first.
+Do **one step**, tell me "done", and I'll guide the next. Steps marked 💰 cost money and need your yes first. **Never paste passwords, OTPs, API keys or tokens into chat.** You type them only on the server, in the files named below.
 
-### Step 1: Create your Telegram bot (free, 3 min)
-1. In Telegram, search **@BotFather** (blue tick) → tap **Start** → send `/newbot`.
-2. Name: `Rasoiware Ops`. Username: something ending in `bot`, e.g. `rasoiware_ops_bot`.
-3. BotFather replies with a **token** (looks like `123456:ABC...`). **Keep it secret. Don't paste it to me in chat.** You will paste it once, into the server, in Step 3.
-4. Search **@userinfobot** → Start. It shows your **Id** (a number). Note it down.
+### Step 1: Qikink account (free, ~10 min): this unlocks automatic fulfilment
+1. Sign up at https://qikink.com (free; no subscription).
+2. Dashboard → **Integration → Custom API** → request API access. Note the **Client ID** and **Client Secret** somewhere private (not in chat). You'll type them on the server in Step 4. We start in **sandbox** (test orders; nothing printed or charged).
+3. Send Qikink the questions in [SUPPLIER-EMAIL.md](SUPPLIER-EMAIL.md) and paste their reply to me.
 
-### Step 2: Oracle Cloud free server (free, ~15 min; card needed for identity check only)
-1. Go to https://signup.oraclecloud.com, choose home region **India South (Hyderabad)**. Reports say Hyderabad has more free capacity than Mumbai, and you can't change the region later.
-2. Card check: Oracle places a small temporary hold. Reports say **RuPay cards are often rejected**; use a Visa/Mastercard debit or credit card.
-3. After login: **Create a VM instance** → Image **Ubuntu 24.04** → Shape **Ampere VM.Standard.A1.Flex** (Always Free eligible) with 2 OCPU / 12 GB → **Save private key** → Create.
-   - If it says "out of capacity", try again later. Don't upgrade to a paid plan; tell me and we'll pick an alternative.
-4. Instance page → Subnet → Security List → **Add ingress rules** for ports **80** and **443** from `0.0.0.0/0`.
+### Step 2: Telegram bot (free, 3 min)
+1. In Telegram, search **@BotFather** (blue tick) → **Start** → `/newbot`. Name: `Rasoiware Ops`; username ending in `bot`.
+2. BotFather gives you a **token**. Keep it secret. Don't paste it to me.
+3. Search **@userinfobot** → Start. It shows your **Id** (a number).
 
-Free-tier limits changed in 2026. Oracle's docs say 4 cores/24 GB; news reports say 2 cores/12 GB. This setup fits in 2 cores/12 GB.
+### Step 3: Oracle Cloud free server (free, ~15 min; card for identity check only)
+1. https://signup.oraclecloud.com, home region **India South (Hyderabad)** (cannot be changed later).
+2. Use a Visa/Mastercard; RuPay cards are often rejected. Oracle places a small temporary hold.
+3. **Create a VM instance** → **Ubuntu 24.04** → shape **VM.Standard.A1.Flex** (Always Free) with 2 OCPU / 12 GB → **Save private key** → Create. "Out of capacity"? Try later; don't upgrade to paid.
+4. Instance → Subnet → Security List → **Add ingress rules** for ports **80** and **443** from `0.0.0.0/0`.
 
-### Step 3: Install everything (one command, ~10 min)
-Open the instance → **Cloud Shell** or SSH, then paste:
+### Step 4: Install everything (one command, ~10 min)
+Open the instance's **Cloud Shell** or SSH, then:
 ```bash
 git clone -b ccr-2bd0eacb-2m4qhz https://github.com/akshay007bot/akshay007bot.git && sudo bash akshay007bot/dropship/infra/install.sh
 ```
-It asks 4 questions: domain, dashboard address, Telegram token, Telegram id. Secrets you type stay only on the server, never in GitHub.
+It asks: domain, dashboard address, Telegram token, Telegram id. Then add the Qikink keys:
+```bash
+cd ~/akshay007bot/dropship/infra && sudo nano .env
+```
+Fill `QIKINK_CLIENT_ID=` and `QIKINK_CLIENT_SECRET=` (leave `QIKINK_LIVE=0`), save (Ctrl+O, Enter, Ctrl+X), then:
+```bash
+sudo docker compose up -d
+```
+Send `/status` to your bot: "Supplier API (Qikink)" should show ✅.
 
-### Step 4 💰: Buy the domain (~₹100–₹900 for year 1, needs your approval)
-1. First run the free trademark check: https://tmrsearch.ipindia.gov.in/estatus → Wordmark → `RASOIWARE`, class 21. Send me a screenshot.
-2. If it's clear, buy `rasoiware.in` at any registrar. Point an **A record** for `@`, `www` and `ops` to your server's public IP.
+### Step 5 💰: Domain (~₹100–₹900 for year 1, needs your approval)
+1. Free trademark check: https://tmrsearch.ipindia.gov.in/estatus → Wordmark → `RASOIWARE`, classes 21 (mugs, bottles) and 35. Send me a screenshot.
+2. If clear, buy `rasoiware.in`. Point **A records** for `@`, `www` and `ops` to your server IP.
 
-### Step 5: Build the shop (one command)
+### Step 6: Build the shop (one command)
 ```bash
 cd ~/akshay007bot/dropship/infra && sudo cp config/business.env.example config/business.env && sudo nano config/business.env
 ```
-Fill in your legal name, address, city, support email and grievance officer (you). Leave GSTIN empty for now. Then:
+Fill in legal name, address, city, support email and grievance officer (you). Leave GSTIN empty for now. Then:
 ```bash
 sudo docker compose run --rm wpcli sh /store/setup-store.sh
 ```
 
-### Step 6: Customer emails (free)
-Create a free **Brevo** account → SMTP & API → copy the SMTP login and key into `.env` (`SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`), then `sudo docker compose up -d`.
+### Step 7: Products at Qikink (free, ~15 min)
+1. In Qikink, create the 3 products (Enamel mug, Colour inner & handle mug, Stainless steel bottle 750 ml) and upload the matching print file from `brand/designs/` (I'll send you the 3 PNGs).
+2. Qikink shows mock-up photos. Download them; I add them to the store.
+3. Copy each product's **SKU** into `infra/config/products.json` (`qikink_sku`), then `sudo docker compose restart ops`. `/inventory` should show all 3 linked.
 
-### Step 7: Payments (free to open, 2.36% per sale)
-Razorpay account → KYC with PAN + bank → **Test mode** keys first. Put them in WordPress → WooCommerce → Payments → Razorpay. We do a test purchase together. **Live mode only after you approve.**
+### Step 8: Customer emails (free)
+Free **Brevo** account → verify your domain (Brevo shows 3 DNS records: add them at your registrar) → SMTP & API → put login and key in `.env` (`SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`) → `sudo docker compose up -d`. We then send one real test email.
 
-### Step 8: Legal check before going public
-- **GST:** selling goods from your own website to other states most likely needs GST registration (free at gst.gov.in). I found no turnover exemption for this. Please confirm with a CA (~₹500–₹1,500 one-time) before launch.
-- Send the supplier email in `docs/SUPPLIER-EMAIL.md`.
+### Step 9: Payments in test mode (free to open)
+Razorpay account → KYC (PAN + bank, done by you on Razorpay's site) → **Test mode** keys → WordPress → WooCommerce → Payments → Razorpay. Optional: put the same test keys in `.env` (`RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`) for the bot's extra payment check. We run the test plan in [PAYMENTS.md](PAYMENTS.md) together: success, failure, abandoned, duplicate, refund. Each test order flows into the **Qikink sandbox**.
 
-### Step 9: Launch approval
-I send you the final checklist. You reply "approve launch". Then we switch off "coming soon", publish the 3 products and turn on Razorpay live.
+### Step 10: Legal check
+Take [LEGAL-GST.md](LEGAL-GST.md) to a CA (~₹500–₹1,500 one-time) and tell me what they say about GST registration.
+
+### Step 11: Launch approval 💰
+1. Qikink: top up the wallet yourself (e.g. ₹1,000; this is your stock money) and ask Qikink to enable the **live** API. Live keys and product SKUs can differ from the sandbox ones: replace them in `.env` and `products.json`.
+2. I send you the final checklist. You reply "approve launch". Then we set `QIKINK_LIVE=1`, switch Razorpay to live, publish the 3 products and switch off "coming soon".

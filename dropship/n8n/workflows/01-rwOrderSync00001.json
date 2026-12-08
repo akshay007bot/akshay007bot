@@ -71,6 +71,6 @@
   },
   "pinData": {},
   "meta": {
-    "description": "New order detection, payment verification, COD handling, supplier-order request, cancellations."
+    "description": "New orders, payment verification, risk checks, automatic Qikink order placement with retries, COD confirmation, cancellations."
   }
 }

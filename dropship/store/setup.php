@@ -65,15 +65,15 @@ foreach (get_posts(['post_type' => 'page', 'name' => 'sample-page', 'numberposts
 foreach (get_posts(['post_type' => 'post', 'name' => 'hello-world', 'numberposts' => 1]) as $sp) wp_delete_post($sp->ID, true);
 
 $home = '<!-- wp:group {"className":"rw-hero"} --><div class="wp-block-group rw-hero">'
-      . '<!-- wp:heading {"level":1} --><h1>Small tools for a calmer Indian kitchen</h1><!-- /wp:heading -->'
-      . '<!-- wp:paragraph --><p>Three hand-picked gadgets that save real minutes every day. Free delivery across India. Honest prices, no fake "MRP".</p><!-- /wp:paragraph -->'
+      . '<!-- wp:heading {"level":1} --><h1>Chai-time things, designed in India</h1><!-- /wp:heading -->'
+      . '<!-- wp:paragraph --><p>Original designs on mugs and bottles for people who run on chai. Printed to order in India. Free delivery. Honest prices, no fake "MRP".</p><!-- /wp:paragraph -->'
       . '<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link" href="/shop/">Shop the range</a></div><!-- /wp:button --></div><!-- /wp:buttons -->'
       . '</div><!-- /wp:group -->'
       . '<!-- wp:shortcode -->[products limit="6" columns="3"]<!-- /wp:shortcode -->'
       . '<!-- wp:columns {"className":"rw-trust"} --><div class="wp-block-columns rw-trust">'
-      . '<!-- wp:column --><div class="wp-block-column"><h3>🚚 Free delivery</h3><p>Ships in 1–2 working days from warehouses in India.</p></div><!-- /wp:column -->'
+      . '<!-- wp:column --><div class="wp-block-column"><h3>🚚 Free delivery</h3><p>Printed in 2–3 working days, then usually 2–5 days to you.</p></div><!-- /wp:column -->'
       . '<!-- wp:column --><div class="wp-block-column"><h3>🔒 Secure payment</h3><p>UPI, cards and net-banking via Razorpay.</p></div><!-- /wp:column -->'
-      . '<!-- wp:column --><div class="wp-block-column"><h3>↩️ Easy replacement</h3><p>Damaged or faulty? Tell us within 48 hours.</p></div><!-- /wp:column -->'
+      . '<!-- wp:column --><div class="wp-block-column"><h3>↩️ Damage-free promise</h3><p>Damaged or misprinted? Tell us within 7 days for a free replacement.</p></div><!-- /wp:column -->'
       . '</div><!-- /wp:columns -->'
       . '<!-- wp:paragraph {"className":"rw-policies"} --><p class="rw-policies"><a href="/shipping/">Shipping</a> · <a href="/returns/">Returns &amp; refunds</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/about/">About</a> · <a href="/contact/">Contact</a></p><!-- /wp:paragraph -->';
 $hid = rw_page('home', 'Home', $home, $biz);
@@ -103,7 +103,7 @@ foreach (['storefront_heading_color' => '#1F2A2E', 'storefront_text_color' => '#
 wp_update_custom_css_post(file_get_contents('/store/brand.css'));
 
 // ---------- Products (saved as DRAFTS: nothing is for sale until you approve) ----------
-$cat = term_exists('Kitchen', 'product_cat') ?: wp_insert_term('Kitchen', 'product_cat');
+$cat = term_exists('Chai & drinkware', 'product_cat') ?: wp_insert_term('Chai & drinkware', 'product_cat');
 $catid = (int)(is_array($cat) ? $cat['term_id'] : $cat);
 $defs = json_decode(file_get_contents('/store/products/products.json'), true);
 $map_file = '/config/products.json';

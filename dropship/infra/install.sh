@@ -67,7 +67,7 @@ docker compose up -d --build
 for i in $(seq 1 40); do docker compose exec -T n8n wget -qO- http://127.0.0.1:5678/healthz >/dev/null 2>&1 && break; sleep 3; done
 # Load the automation workflows into n8n and switch them on
 docker compose exec -T n8n sh -c 'for f in /workflows/*.json; do n8n import:workflow --input="$f"; done' || true
-for id in rwErrorHandler01 rwOrderSync00001 rwInventory00001 rwHealth00000001 rwDailyReport001 rwContent0000001; do
+for id in rwErrorHandler01 rwOrderSync00001 rwInventory00001 rwHealth00000001 rwDailyReport001 rwContent0000001 rwShipments00001; do
   docker compose exec -T n8n n8n publish:workflow --id=$id || true
 done
 

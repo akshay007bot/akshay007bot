@@ -22,6 +22,9 @@ CREATE TABLE IF NOT EXISTS expenses (
 CREATE TABLE IF NOT EXISTS state (key TEXT PRIMARY KEY, value TEXT, ts REAL);
 """
 
+MIGRATIONS = [("attempts", "INTEGER DEFAULT 0"), ("submitted_ts", "REAL"), ("shipped_ts", "REAL"),
+              ("last_error", "TEXT"), ("flags", "TEXT")]
+
 
 class DB:
     def __init__(self, path):
@@ -30,6 +33,10 @@ class DB:
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA journal_mode=WAL")
         self.conn.executescript(SCHEMA)
+        cols = {r[1] for r in self.conn.execute("PRAGMA table_info(orders)")}
+        for col, typ in MIGRATIONS:  # add new columns to databases made by older versions
+            if col not in cols:
+                self.conn.execute(f"ALTER TABLE orders ADD COLUMN {col} {typ}")
         self.conn.commit()
 
     def q(self, sql, args=()):

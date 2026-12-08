@@ -1,4 +1,37 @@
-# Product research — 8 Dec 2026
+# Product & supplier research
+
+## Update 8 Dec 2026: why we moved from DeoDap to Qikink (automatic fulfilment)
+Your new top rule is "no manual supplier order placement". I checked each candidate supplier for a real ordering API or store integration. Results from their own websites:
+
+| Supplier | Automatic orders? | Verdict | Evidence |
+|---|---|---|---|
+| DeoDap | ❌ No API, no dropship program (its dropship pages return 404). All products tagged no-COD. | Rejected | deodap.in pages, Shopify product tags |
+| Roposo Clout | — | Rejected: service discontinued (April 2026) | Roposo announcement |
+| DropSetu | — | Rejected: waitlist, not yet operating | dropsetu site |
+| UNICSI | Shopify app; WooCommerce not confirmed; needs Shopify (over budget) | Not chosen until they confirm WooCommerce + costs in writing | unicsi site |
+| CJ Dropshipping | Has API, but ships from China (2–3 weeks) | Not suitable for India-fast delivery | — |
+| **Qikink** | ✅ Official REST API (order create, order lookup) and an official WooCommerce plugin (v1.1.2, 1,000+ installs) | **Chosen** | sandbox.qikink.com answered our API calls on 8 Dec 2026; wordpress.org plugin page; qikink.com pricing pages |
+
+Qikink is print-on-demand: nothing is bought upfront, each item is printed after an order, shipped in your brand name from India. Facts from qikink.com (8 Dec 2026): processing 2–3 days, delivery 2–5 days; shipping ₹50 per 500 g (surface), COD charge ₹40.12 per order; box packing ₹17.70; damage claims within 7 days with unboxing video; RTO parcels kept 100 days, reship handling ₹20 + GST; COD money remitted in about 4–7 days; costs are deducted from a prepaid wallet.
+
+**How orders reach Qikink:** our bot calls Qikink's API after payment and risk checks. We do *not* also install Qikink's WooCommerce plugin: two paths could ship the same order twice. One path = one source of truth.
+
+## The new range: original chai-culture designs (no copied art)
+| Product (Qikink blank) | Qikink price ₹ (+₹17.70 box) | Our price ₹ | Amazon.in median for similar ₹ | Profit/order before ads ₹* |
+|---|---|---|---|---|
+| Cutting Chai Club – Enamel mug | 231 → 248.70 | 499 | 399 (printed enamel mugs) | 188 |
+| Adrak · Elaichi · Masala – Colour mug | 158 → 175.70 | 399 | 220 (chai quote mugs) | 164 |
+| Pani Pi Lo – Steel bottle 750 ml | 295 → 312.70 | 599 | 395 (printed 750 ml steel bottles) | 222 (172 if it ships in the 1 kg slab) |
+
+\* our price − Qikink cost − ₹50 shipping − 2.36% Razorpay fee. Amazon medians from amazon.in search results on 8 Dec 2026 (sample of ~75 listings each).
+
+Honest view: our prices are **above** the Amazon median. That is normal for original-design brands, but it means sales depend on the designs and Reels, not on price. Start with these 3, watch `/profit`, and drop any design that doesn't sell in 4 weeks.
+
+**Still to verify before launch** (they affect cost and labels): blank country of origin, packed weight of the bottle, exact capacities. Questions are in `docs/SUPPLIER-EMAIL.md`.
+
+---
+
+## Earlier research (DeoDap, kept for reference)
 
 ## How I researched (all live data, nothing invented)
 1. **Supplier:** DeoDap (deodap.in), an Indian wholesaler shipping from Gujarat. Its public catalogue gave real prices for ~2,500 products.
