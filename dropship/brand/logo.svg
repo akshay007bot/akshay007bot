@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 140" role="img" aria-label="rasoiware">
+  <rect width="520" height="140" fill="#FAF7F2"/>
+  <text x="30" y="98" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="80" font-weight="600" fill="#1F2A2E" letter-spacing="-1">rasoıware</text>
+  <!-- steam-drop dot over the dotless i -->
+  <path d="M232 26 C232 26 220 40 220 48 a12 12 0 0 0 24 0 C244 40 232 26 232 26 Z" fill="#E0A526"/>
+</svg>
