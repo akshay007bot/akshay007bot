@@ -1,0 +1,11 @@
+# VOM · Exhibit 006 · The VOM Standard (Reel R3)
+
+40 s, 1080×1920, 30 fps, H.264 High + AAC 320k, −14 LUFS. Built only from VOM's own website photos (`photos/`).
+
+- `python build_reel.py` renders `out/VOM_The_Standard_Reel.mp4` (score is made by `score.py` on first run; delete `out/score.wav` to regenerate)
+- `python build_reel.py --preview [t …]` writes a key-frame sheet to `out/preview.jpg`
+- `python cover.py` writes `out/VOM_The_Standard_Cover.jpg`
+
+Use `/opt/creator/venv/bin/python` (numpy, scipy, opencv, pillow). Fonts: Michroma (OFL, `fonts/`), Inter, JetBrains Mono.
+Music and sound design are original, synthesised in `score.py` (no samples, no licensing needed).
+To swap in real footage later: replace entries in the shot list `S` in `build_reel.py`.
