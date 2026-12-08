@@ -10,6 +10,7 @@ import argparse, json, os, subprocess, urllib.request
 import numpy as np, soundfile as sf
 ap = argparse.ArgumentParser(); ap.add_argument('lines'); ap.add_argument('out')
 ap.add_argument('--voice', default='am_michael'); ap.add_argument('--speed', type=float, default=1.12); ap.add_argument('--gap-scale', type=float, default=0.7)
+ap.add_argument('--pronounce', default='{}', help='JSON dict of extra respellings')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 
 MD = next((d for d in ['/opt/creator/models/kokoro', '/opt/videostudio/models', os.path.expanduser('~/.cache/kokoro')]
@@ -23,8 +24,11 @@ from kokoro_onnx import Kokoro
 k = Kokoro(f'{MD}/kokoro-v1.0.onnx', f'{MD}/voices-v1.0.bin')
 
 sr = 24000; out = [np.zeros(int(0.15 * sr))]; t = 0.15; marks = []
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from spoken import speak
 for txt, gap in json.load(open(a.lines)):
-    w, sr = k.create(txt, voice=a.voice, speed=a.speed, lang='en-us')
+    said = speak(txt, json.loads(a.pronounce)); print('SAY', said)
+    w, sr = k.create(said, voice=a.voice, speed=a.speed, lang='en-us')
     env = np.abs(w); idx = np.where(env > 0.02 * env.max())[0]          # trim TTS edge silence
     w = w[max(0, idx[0] - int(0.03 * sr)):min(len(w), idx[-1] + int(0.08 * sr))]
     marks.append({'text': txt, 'start': round(t, 3), 'end': round(t + len(w) / sr, 3)})

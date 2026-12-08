@@ -18,7 +18,7 @@ lines = reel['lines']
 # ---------------- 1. voiceover (Kokoro, offline) + Whisper word timings ----------------
 if not (a.reuse_audio and os.path.exists(f'{AU}/words.json')):
     json.dump([[l['vo'], l.get('pause', 0.3)] for l in lines], open(f'{AU}/script_lines.json', 'w'))
-    run(PY, f'{LIB}/voiceover.py', f'{AU}/script_lines.json', AU, '--voice', reel.get('voice', 'am_michael'), '--speed', reel.get('speed', 1.1))
+    run(PY, f'{LIB}/voiceover.py', f'{AU}/script_lines.json', AU, '--voice', reel.get('voice', 'am_michael'), '--speed', reel.get('speed', 1.1), '--pronounce', json.dumps(reel.get('pronounce', {})))
 marks = json.load(open(f'{AU}/lines.json')); words = json.load(open(f'{AU}/words.json'))
 vo_end = marks[-1]['end']
 if vo_end > 40: print(f'!! VO is {vo_end:.1f}s — over 40 s. Cut words or raise "speed" (max 1.15) in reel.json.')
