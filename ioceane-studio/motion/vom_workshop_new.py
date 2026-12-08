@@ -12,16 +12,17 @@ starts = [0] + [m['start'] + OFF - .1 for m in marks[1:]]; END0 = starts[9]; DUR
 CTA_T = [w for w in words if w['w'].lower().startswith('motorsport')][-1]['e'] + OFF - .05
 V = lambda f, ss, x=.5, sp=1.0: ('v', f, ss, x, sp)
 P = lambda f, mode='push': ('p', FR + f, mode)
+K4 = SP + 'stock/k4/'
 MAP = [
-  [V(C + 'cv_garage-door-opening-8292.mp4', 22, .5), V(C + 'mk_65.mp4', 1.0, .45)],
-  [P('240.jpg', 'push'), P('938.jpg')],
-  [P('000.jpg', 'up'), V(C + 'cv_checking-the-oil-level-of-a-car-6558.mp4', 5, .38), V(C + 'mk_13260.mp4', 4, .55)],
-  [V(SP + 'vsl/v744.mov', 4, .5), V(C + 'mk_4716.mp4', 3, .5)],
-  [P('679.jpg'), V(C + 'mk_47082.mp4', 8, .55), P('288.jpg', 'pull')],
-  [V(C + 'mk_13270.mp4', 3, .42)],
-  [P('868.jpg', 'up'), P('739.jpg', 'pull')],
+  [V(K4 + 'mk_65.mp4', 1.0, .45), P('699.jpg', 'push')],
+  [P('240.jpg', 'push'), P('290.jpg', 'pull')],
+  [P('000.jpg', 'up'), P('083.jpg', 'push')],
+  [V(K4 + 'mk_4716.mp4', 3, .5), P('357.jpg', 'pull')],
+  [P('679.jpg'), P('681.jpg', 'up'), P('288.jpg', 'pull')],
+  [P('464.jpg', 'push')],
+  [P('868.jpg', 'up'), P('140.jpg', 'pull')],
   [P('503.jpg', 'push'), P('838.jpg', 'pull')],
-  [P('866.jpg', 'left'), V(C + 'mk_49.mp4', 4, .62), ('L', 3.6)],
+  [P('892.jpg', 'left'), V(K4 + 'mk_49.mp4', 4, .62), ('L', 3.6)],
 ]
 TXT = [["SOME CARS", "AREN'T SERVICED."], ["THEY'RE RESTORED,", "TO SPEC."], ["EVERY PART,", "INSPECTED."], ["EVERY BOLT, TORQUED", "TO FACTORY VALUE."],
        ["EVERY COMPONENT,", "REFITTED BY HAND."], ["ONE TECHNICIAN."], ["FACTORY PROCEDURE."], ["GENUINE PARTS."], ["SPECIALISTS IN", "THESE BRANDS."]]
@@ -77,17 +78,17 @@ for li, shots in enumerate(MAP):
         elif s[0] == 'v':
             _, f, ss, x, sp = s
             vf = (f"setpts={sp}*PTS,scale=-2:1920:flags=lanczos,crop=1080:1920:'(iw-1080)*{x}':0,"
-                  f"scale=1166:2074,crop=1080:1920:'(iw-1080)/2+sin(t*2.1)*6':'(ih-1920)/2+cos(t*1.7)*5',"
+                  f"scale=1112:1977:flags=lanczos,crop=1080:1920:'(iw-1080)/2+sin(t*2.1)*3':'(ih-1920)/2+cos(t*1.7)*2.5',unsharp=5:5:0.5,"
                   f"{GRADE},fps=30,trim=end_frame={n},setpts=PTS-STARTPTS")
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-t', str(d / sp + .5), '-i', f, '-an', '-vf', vf,
                 '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', '-pix_fmt', 'yuv420p', out], check=True)
         else:
             _, f, mode = s
-            z = {'push': "1.0+0.10*on/%d" % n, 'pull': "1.10-0.10*on/%d" % n}.get(mode, "1.08")
+            z = {'push': "1.0+0.06*on/%d" % n, 'pull': "1.06-0.06*on/%d" % n}.get(mode, "1.05")
             xx = {'left': "(iw-iw/zoom)*(1-on/%d)" % n}.get(mode, "iw/2-(iw/zoom/2)+sin(on/9)*4")
             yy = {'up': "(ih-ih/zoom)*(1-on/%d)" % n}.get(mode, "ih/2-(ih/zoom/2)+cos(on/7)*4")
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f, '-vf',
-                f"scale=2160:3840,zoompan=z='{z}':x='{xx}':y='{yy}':d={n}:s=1080x1920:fps=30,{GRADE},format=yuv420p",
+                f"scale=2160:3840,zoompan=z='{z}':x='{xx}':y='{yy}':d={n}:s=1080x1920:fps=30,{GRADE},unsharp=5:5:0.45,format=yuv420p",
                 '-frames:v', str(n), '-c:v', 'libx264', '-crf', '14', '-preset', 'fast', out], check=True)
         segs.append(out); t_acc += n / 30
 W, H = 1080, 1920
@@ -136,7 +137,7 @@ for li in range(len(TXT)):
     inp += ['-loop', '1', '-t', f'{DUR:.2f}', '-i', f'ov/t{li}.png']; k = li + 3
     fc.append(f"[{k}:v]format=rgba,fade=t=in:st={a:.2f}:d=0.35:alpha=1,fade=t=out:st={b - .3:.2f}:d=0.3:alpha=1[t{li}]")
     fc.append(f"{last}[t{li}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[v{li + 1}]"); last = f'[v{li + 1}]'
-fc.append(f"{last}vignette=angle=PI/5:mode=forward:enable='lt(t,{END0:.2f})',noise=alls=4:allf=t:enable='lt(t,{END0:.2f})',format=yuv420p[vout]")
+fc.append(f"{last}vignette=angle=PI/5:mode=forward:enable='lt(t,{END0:.2f})',format=yuv420p[vout]")
 subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-filter_complex', ';'.join(fc), '-map', '[vout]', '-t', f'{DUR:.2f}', '-c:v', 'libx264', '-crf', '13', '-preset', 'fast', 'video.mp4'], check=True)
 VPY = '/opt/creator/venv/bin/python'; MUS = '/home/user/akshay007bot/ioceane-studio/motion/music.py'
 cut = ','.join(f'{x:.2f}' for x in starts[1:])
@@ -147,7 +148,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'audio/vo_off.wav', '-i', '
     '-ar', '48000', 'audio/mix.wav'], check=True)
 mix = 'audio/mix.wav'
 for p in (1, 2):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'video.mp4', '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-b:v', '5800k', '-preset', 'slow',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'video.mp4', '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-b:v', '6400k', '-preset', 'slow',
         '-pass', str(p), '-passlogfile', 'x264', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', '-shortest',
         *(['-f', 'mp4', '/dev/null'] if p == 1 else ['VOM_Workshop_New.mp4'])], check=True)
 print('ok', len(segs), DUR)
