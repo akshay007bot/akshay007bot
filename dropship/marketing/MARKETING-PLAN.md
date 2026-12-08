@@ -8,9 +8,10 @@
 ## Audience suggestions (Meta Ads)
 | Audience | Age | Interests | Product |
 |---|---|---|---|
-| Office chai lovers | 22–35 | Tea, office life, memes, desi humour | Cutting Chai Club mug |
+| Office chai lovers | 22–35 | Tea, office life, memes, desi humour | Cutting Chai Club mug, tumbler |
+| Couples & gift buyers (Valentine's, anniversaries) | 21–35 | Relationships, gifts | Couple mug set |
 | Gift buyers (Diwali, Raksha Bandhan, birthdays, Secret Santa) | 20–40 | Gifts, home décor | Masala mug, bottle |
-| Gym / college / hostel | 18–28 | Fitness, college, hydration | Pani Pi Lo bottle |
+| Gym / college / office | 18–30 | Fitness, hydration, productivity | Time-marker sipper |
 Locations: Bengaluru, Mumbai, Pune, Hyderabad, Delhi NCR, Chennai. Placements: Reels + Stories only.
 
 ## Reel scripts (10–15 s, faceless)
@@ -18,24 +19,30 @@ Locations: Bengaluru, Mumbai, Pune, Hyderabad, Delhi NCR, Chennai. Placements: R
 - 0–2 s: clock hits 4:00. Text: *"4 PM. You know what time it is."*
 - 2–8 s: chai pours into the enamel mug, steam, two hands clink mugs.
 - 8–12 s: close-up of the print. Text: *"½ glass. Full gossip."*
-- 12–15 s: *"Cutting Chai Club mug · ₹499 · free delivery"*
+- 12–15 s: *"Cutting Chai Club mug · ₹449 · free delivery"*
 
-**Adrak · Elaichi · Masala: "Pick your side"**
-- 0–3 s: three spice jars on the counter. Text: *"Adrak, elaichi or masala? Comment 👇"*
-- 3–10 s: hand grates ginger, crushes cardamom; chai boils.
-- 10–14 s: mug turns to the camera. Text: *"My chai, my rules. ₹399"*
+**Couple set: "Better together"**
+- 0–3 s: two hands each holding a mug, apart. Text: *"Tag your adrak 👇"*
+- 3–9 s: chai poured into both; mugs turned so ADRAK and ELAICHI sit side by side.
+- 9–13 s: Text: *"Tu meri elaichi, main tera adrak. Set of 2 · ₹599"*
 
-**Pani Pi Lo: "Mummy's voice"**
-- 0–3 s: text *"POV: you haven't had water since breakfast"*; bottle placed on a desk.
-- 3–9 s: the bottle turns, revealing *"PANI PI LO!"*; sip.
-- 9–13 s: Text: *"Now Mummy's reminder comes with you. 750 ml steel · ₹599"*
+**Sipper: "Mummy's schedule"**
+- 0–3 s: text *"POV: Mummy designed your water bottle"*
+- 3–10 s: camera moves down the bottle, 8 AM → 8 PM lines, water level dropping.
+- 10–13 s: Text: *"750 ml · ₹599 · free delivery"*
+
+**Tumbler: "Iced chai era"**
+- 0–3 s: ice cubes clink into the tumbler. Text: *"Cold coffee? No. Iced chai."*
+- 3–9 s: chilled chai pours in; print turns to camera.
+- 9–12 s: Text: *"Iced Chai Era tumbler · ₹899"*
 
 Make any of them into a video with the free tool already in this repo: `make-short --script script.txt --bg clip.mp4`.
 
 ## Ad copy (primary text)
-- *Chai mug:* "For the 4 PM chai break that nobody skips. Original Cutting Chai Club design on an enamel mug, printed in India. ₹499, free delivery."
-- *Masala mug:* "Adrak, elaichi or full masala? Pick your side. Original design, printed to order. ₹399, free delivery."
-- *Bottle:* "The reminder every Indian mother gave you, on a 750 ml steel bottle. ₹599, free delivery."
+- *Chai mug:* "For the 4 PM chai break that nobody skips. Original Cutting Chai Club design on an enamel mug, printed in India. ₹449, free delivery."
+- *Couple set:* "Tu meri elaichi, main tera adrak. Two mugs that belong together, like chai. ₹599 for the set, free delivery."
+- *Tumbler:* "Desi at heart, cold in the cup. Iced Chai Era steel tumbler, ₹899."
+- *Sipper:* "Mummy's hydration schedule, from 8 AM to 8 PM, on a 750 ml sipper. ₹599, free delivery."
 Rules: no "best in India", no fake "70% OFF", no invented reviews, no other brands' or film characters' art or names.
 
 ## 4-week calendar

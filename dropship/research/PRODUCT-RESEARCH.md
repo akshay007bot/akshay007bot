@@ -16,18 +16,8 @@ Qikink is print-on-demand: nothing is bought upfront, each item is printed after
 
 **How orders reach Qikink:** our bot calls Qikink's API after payment and risk checks. We do *not* also install Qikink's WooCommerce plugin: two paths could ship the same order twice. One path = one source of truth.
 
-## The new range: original chai-culture designs (no copied art)
-| Product (Qikink blank) | Qikink price ₹ (+₹17.70 box) | Our price ₹ | Amazon.in median for similar ₹ | Profit/order before ads ₹* |
-|---|---|---|---|---|
-| Cutting Chai Club – Enamel mug | 231 → 248.70 | 499 | 399 (printed enamel mugs) | 188 |
-| Adrak · Elaichi · Masala – Colour mug | 158 → 175.70 | 399 | 220 (chai quote mugs) | 164 |
-| Pani Pi Lo – Steel bottle 750 ml | 295 → 312.70 | 599 | 395 (printed 750 ml steel bottles) | 222 (172 if it ships in the 1 kg slab) |
-
-\* our price − Qikink cost − ₹50 shipping − 2.36% Razorpay fee. Amazon medians from amazon.in search results on 8 Dec 2026 (sample of ~75 listings each).
-
-Honest view: our prices are **above** the Amazon median. That is normal for original-design brands, but it means sales depend on the designs and Reels, not on price. Start with these 3, watch `/profit`, and drop any design that doesn't sell in 4 weeks.
-
-**Still to verify before launch** (they affect cost and labels): blank country of origin, packed weight of the bottle, exact capacities. Questions are in `docs/SUPPLIER-EMAIL.md`.
+## The range
+Chosen by the full data analysis in **[PRODUCT-ANALYSIS.md](PRODUCT-ANALYSIS.md)**: Time-Marker Sipper ₹599, Iced Chai Era Tumbler ₹899, Adrak & Elaichi Couple Mug Set ₹599, Cutting Chai Club Enamel Mug ₹449.
 
 ---
 

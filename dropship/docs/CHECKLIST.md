@@ -63,7 +63,8 @@ Of the 16 requested workflows, these share the 7 schedules above: support (FAQ/T
 ## Store
 - 🧪 Mobile-first Storefront theme, home page, About, Contact + Grievance Officer, Shipping, Returns (made-to-order rule), Privacy (DPDP), Terms, FAQ, Track order.
 - 🧪 India-only, INR, free shipping, COD off, Razorpay installed but **off**, **"coming soon"** mode, only verified buyers can review.
-- ✅ 3 original designs (`brand/designs/`), products saved as **drafts**.
+- ✅ 4 products chosen by data (`research/PRODUCT-ANALYSIS.md`), 5 original print files (`brand/designs/`), products saved as **drafts**.
+- ✅ Product sets (couple mugs = 2 Qikink items in one order) and per-product shipping weights. Unit test `couple_set_becomes_two_qikink_items`.
 - ⏳ Mock-up photos from Qikink (Step 7). ⏳ Legal name/address. ⏳ CA advice on GST (`LEGAL-GST.md`). ⏳ Confirm blank origin/weight with Qikink.
 
 ## Payments: see `PAYMENTS.md` (Razorpay chosen, test plan ready) ⏳ KYC + test mode.
@@ -73,7 +74,7 @@ Of the 16 requested workflows, these share the 7 schedules above: support (FAQ/T
 ## Test log
 | Date | What | Result |
 |---|---|---|
-| 8 Dec 2026 | 24 automated tests (`cd ops && python3 -m unittest discover -s tests -t .`) incl. a fake Qikink HTTP server | 24/24 pass |
+| 8 Dec 2026 | 25 automated tests (`cd ops && python3 -m unittest discover -s tests -t .`) incl. a fake Qikink HTTP server | 25/25 pass |
 | 8 Dec 2026 | Real Qikink sandbox, wrong keys | 401 "Invalid client_id or client_secret" handled: clear message, not retried forever |
 | 8 Dec 2026 | Earlier full-stack run (WooCommerce, n8n, bot, backups) | passed (DeoDap version; order flow since replaced) |
 | ⏳ | Qikink sandbox order with your keys | |

@@ -13,7 +13,10 @@ from ops.main import build, make_handler
 
 OWNER = 111
 PRODUCTS = [{"name": "Chai Mug", "supplier": "qikink", "qikink_sku": "MUG-CHAI-01",
-             "supplier_cost_inr": 226, "sell_price_inr": 799, "woo_product_id": 10}]
+             "supplier_cost_inr": 226, "sell_price_inr": 799, "woo_product_id": 10},
+            {"name": "Couple Mugs", "supplier": "qikink", "supplier_cost_inr": 333.7, "sell_price_inr": 599,
+             "ship_inr": 100, "woo_product_id": 11,
+             "qikink_items": [{"sku": "MUG-ADRAK"}, {"sku": "MUG-ELAICHI"}]}]
 
 
 class FakeQikink:
@@ -181,6 +184,16 @@ class OpsTest(unittest.TestCase):
         self.assertEqual(self.db.q("SELECT COUNT(*) c FROM approvals")[0]["c"], 0)
         self.assertEqual(self.tg.sent, [])  # successful orders are silent
         self.assertIn(("note", 1, False), self.woo.calls)
+
+    def test_couple_set_becomes_two_qikink_items(self):
+        o = order()
+        o["line_items"] = [{"name": "Couple Mugs", "quantity": 1, "product_id": 11, "total": "599"}]
+        self.woo.orders = [o]
+        self.jobs.sync_orders()
+        lines = self.qk.creates[0]["line_items"]
+        self.assertEqual([l["sku"] for l in lines], ["MUG-ADRAK", "MUG-ELAICHI"])
+        self.assertEqual(lines[0]["price"], "300")
+        self.assertAlmostEqual(self.jobs.finance(0)["product_and_shipping_cost"], 333.7 + 100)
 
     def test_crash_after_send_never_creates_twice(self):
         self.woo.orders = [order()]

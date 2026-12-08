@@ -9,7 +9,7 @@
 | Test mode | Yes | Yes |
 | UPI / cards / net-banking / wallets | Yes | Yes |
 
-**Decision: Razorpay.** The fee difference is about ₹0.30 on a ₹499 order. Razorpay's plugin is already installed and tested in our stack. Switching later is a 10-minute change if Cashfree confirms a lower rate for your account in writing.
+**Decision: Razorpay.** The fee difference is about ₹0.30 on a ₹599 order. Razorpay's plugin is already installed and tested in our stack. Switching later is a 10-minute change if Cashfree confirms a lower rate for your account in writing.
 
 Sources: [Razorpay pricing blog](https://razorpay.com/blog/payment-gateway-pricing-by-business-category-india/), [Cashfree pricing](https://www.cashfree.com/payment-gateway-charges/), [Cashfree pricing docs](https://www.cashfree.com/docs/help/account/pricing), [Cashfree WooCommerce plugin](https://www.cashfree.com/woocommerce-payment-gateway-india/).
 

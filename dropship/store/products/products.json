@@ -1,26 +1,34 @@
 [
   {
-    "handle": "cutting-chai-club-enamel-mug",
-    "name": "Cutting Chai Club – Enamel Mug",
-    "price": "499",
-    "origin": "India",
-    "short": "A camp-style enamel mug for your daily cutting chai. Original Rasoiware design, printed to order in India.",
-    "description": "<p>For the 4 PM chai break that nobody skips. A classic enamel mug with our original <em>Cutting Chai Club</em> print.</p><h3>Details</h3><ul><li>Enamel-coated mug, approx. 350 ml</li><li>Original Rasoiware artwork, printed after you order</li><li>Light and hard to break, so it travels well</li></ul><h3>Care</h3><ul><li>Hand wash recommended to keep the print sharp</li><li>Not for microwave use (metal body)</li></ul><p>Printed to order: dispatch in 2–3 working days.</p>"
-  },
-  {
-    "handle": "adrak-elaichi-masala-ceramic-mug",
-    "name": "Adrak · Elaichi · Masala – Ceramic Mug",
-    "price": "399",
-    "origin": "India",
-    "short": "Your chai, your rules. A 330 ml ceramic mug with coloured handle and inside, printed with our original spice-box design.",
-    "description": "<p>Ginger, cardamom or full masala? Our original spice-box design for people who take their chai seriously.</p><h3>Details</h3><ul><li>Ceramic mug, approx. 330 ml (11 oz), coloured inside and handle</li><li>Original Rasoiware artwork, printed after you order</li></ul><h3>Care</h3><ul><li>Hand wash recommended to keep the print bright</li></ul><p>Printed to order: dispatch in 2–3 working days.</p>"
-  },
-  {
-    "handle": "pani-pi-lo-steel-bottle-750",
-    "name": "Pani Pi Lo – Steel Bottle 750 ml",
+    "handle": "pani-pi-lo-time-marker-sipper",
+    "name": "Pani Pi Lo – Time-Marker Sipper 750 ml",
     "price": "599",
     "origin": "India",
-    "short": "The reminder every Indian mother gave you, on a 750 ml stainless-steel bottle. Original design, printed to order.",
-    "description": "<p>\"Pani pi lo!\" Now it's on your desk all day. A stainless-steel bottle with our original hand-lettered print.</p><h3>Details</h3><ul><li>Stainless steel, approx. 750 ml</li><li>Original Rasoiware artwork, printed after you order</li></ul><h3>Care</h3><ul><li>Hand wash only; do not put in the dishwasher</li></ul><p>Printed to order: dispatch in 2–3 working days.</p>"
+    "short": "A 750 ml sipper with a desi hydration schedule printed on it, from \"8 AM: Uth gaye? Pehle pani\" to \"8 PM: Shabaash! Ab refill.\"",
+    "description": "<p>The reminder every Indian mother gave you, now on your desk all day. Six time markers keep you drinking water from morning to night.</p><h3>Details</h3><ul><li>Aluminium sipper bottle, approx. 750 ml</li><li>Original Rasoiware artwork with time markers, printed after you order</li><li>Light enough for office, college and gym bags</li></ul><h3>Care</h3><ul><li>For water and cold drinks</li><li>Hand wash only; not for the dishwasher</li></ul><p>Printed to order: dispatch in 2–3 working days.</p>"
+  },
+  {
+    "handle": "cutting-chai-club-enamel-mug",
+    "name": "Cutting Chai Club – Enamel Mug",
+    "price": "449",
+    "origin": "India",
+    "short": "A camp-style enamel mug for your daily cutting chai. Original Rasoiware design, printed to order in India.",
+    "description": "<p>For the 4 PM chai break that nobody skips. A classic enamel mug with our original <em>Cutting Chai Club</em> print: \"½ glass. Full gossip.\"</p><h3>Details</h3><ul><li>White enamel mug</li><li>Original Rasoiware artwork, printed after you order</li><li>Light and hard to break, so it travels well</li></ul><h3>Care</h3><ul><li>Hand wash recommended to keep the print sharp</li><li>Not for microwave use (metal body)</li></ul><p>Printed to order: dispatch in 2–3 working days.</p>"
+  },
+  {
+    "handle": "adrak-elaichi-couple-mug-set",
+    "name": "Adrak & Elaichi – Couple Mug Set (2 mugs)",
+    "price": "599",
+    "origin": "India",
+    "short": "\"Tu meri elaichi, main tera adrak.\" Two ceramic mugs that belong together, like chai. A gift for couples, best friends and siblings.",
+    "description": "<p>One mug says ADRAK, the other says ELAICHI. Separately they're good; together they make the perfect chai.</p><h3>Details</h3><ul><li>Set of 2 ceramic mugs, approx. 330 ml (11 oz) each, coloured inside and handle</li><li>Original Rasoiware artwork, printed after you order</li><li>A ready gift for anniversaries, Valentine's Day, Raksha Bandhan and housewarmings</li></ul><h3>Care</h3><ul><li>Hand wash recommended to keep the print bright</li></ul><p>Printed to order: dispatch in 2–3 working days. Both mugs ship together.</p>"
+  },
+  {
+    "handle": "iced-chai-era-tumbler",
+    "name": "Iced Chai Era – Steel Tumbler",
+    "price": "899",
+    "origin": "India",
+    "short": "Desi at heart, cold in the cup. A stainless-steel tumbler with our original Iced Chai Era print.",
+    "description": "<p>For cold coffee days that are secretly iced-chai days. Bold original print on a stainless-steel tumbler.</p><h3>Details</h3><ul><li>Stainless-steel tumbler</li><li>Original Rasoiware artwork, printed after you order</li></ul><h3>Care</h3><ul><li>Hand wash only</li></ul><p>Printed to order: dispatch in 2–3 working days.</p>"
   }
 ]

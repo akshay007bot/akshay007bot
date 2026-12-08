@@ -53,15 +53,17 @@ class Jobs:
         return {"synced": len(orders), "retried": self.retry_pending()}
 
     def _cost(self, items, cod=False):
-        cost, unknown = 0.0, []
+        cost, ship, unknown = 0.0, 0.0, []
         for it in items:
             p = self.by_woo_id.get(int(it.get("product_id") or 0))
-            if p and p.get("qikink_sku"):
+            if p and _skus(p):
                 cost += float(p["supplier_cost_inr"]) * int(it["quantity"])
+                # per-product shipping (Qikink charges per 500 g); summing is conservative
+                ship += float(p.get("ship_inr") or self.cfg.supplier_ship_inr) * int(it["quantity"])
             else:
                 unknown.append(it["name"])
         if items:
-            cost += self.cfg.supplier_ship_inr + (self.cfg.cod_fee_inr if cod else 0)
+            cost += max(ship, self.cfg.supplier_ship_inr) + (self.cfg.cod_fee_inr if cod else 0)
         return cost, unknown
 
     def process_order(self, o):
@@ -201,10 +203,12 @@ class Jobs:
         for it in items:
             p = self.by_woo_id[int(it["product_id"])]
             qty = int(it["quantity"])
-            line = {"search_from_my_products": 1, "sku": p["qikink_sku"], "quantity": str(qty),
-                    "price": str(round(float(it.get("total") or 0) / max(qty, 1)))}
-            line.update(p.get("qikink_line") or {})  # sandbox design fields, if any
-            lines.append(line)
+            parts = _skus(p)  # a set (e.g. couple mugs) is several Qikink products
+            unit = float(it.get("total") or 0) / max(qty, 1) / len(parts)
+            for sku, extra in parts:
+                line = {"search_from_my_products": 1, "sku": sku, "quantity": str(qty), "price": str(round(unit))}
+                line.update(extra)  # sandbox design fields, if any
+                lines.append(line)
         return {"order_number": qikink.order_number(r["number"]), "qikink_shipping": "1",
                 "gateway": "COD" if r["payment_method"] == "cod" else "Prepaid",
                 "total_order_value": str(round(r["total"])), "line_items": lines,
@@ -554,6 +558,14 @@ class Jobs:
         self.n.event(f"content-{week}", "info", "This week's content drafts (not published)",
                      "\n".join(f"• {i}" for i in ideas), kind="marketing")
         return {"ideas": ideas}
+
+
+def _skus(p):
+    """[(sku, extra_fields)] for a store product; empty if not linked to Qikink yet."""
+    if p.get("qikink_items"):
+        out = [(i.get("sku"), i.get("qikink_line") or {}) for i in p["qikink_items"]]
+        return out if all(sku for sku, _ in out) else []
+    return [(p["qikink_sku"], p.get("qikink_line") or {})] if p.get("qikink_sku") else []
 
 
 def _ts(iso):

@@ -47,9 +47,9 @@ sudo docker compose run --rm wpcli sh /store/setup-store.sh
 ```
 
 ### Step 7: Products at Qikink (free, ~15 min)
-1. In Qikink, create the 3 products (Enamel mug, Colour inner & handle mug, Stainless steel bottle 750 ml) and upload the matching print file from `brand/designs/` (I'll send you the 3 PNGs).
+1. In Qikink, create 5 products and upload the matching print file from `brand/designs/` (I'll send you the PNGs): Sipper bottle 750 ml ← `pani-pi-lo-time-marker.png`; White enamel mug ← `cutting-chai-club.png`; Color coffee mug ← `couple-adrak.png`; Color coffee mug ← `couple-elaichi.png`; Tumbler ← `iced-chai-era.png`.
 2. Qikink shows mock-up photos. Download them; I add them to the store.
-3. Copy each product's **SKU** into `infra/config/products.json` (`qikink_sku`), then `sudo docker compose restart ops`. `/inventory` should show all 3 linked.
+3. Copy each product's **SKU** into `infra/config/products.json` (`qikink_sku`; for the couple set, the two mug SKUs go in `qikink_items`), then `sudo docker compose restart ops`. `/inventory` should show all 4 products linked.
 
 ### Step 8: Customer emails (free)
 Free **Brevo** account → verify your domain (Brevo shows 3 DNS records: add them at your registrar) → SMTP & API → put login and key in `.env` (`SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`) → `sudo docker compose up -d`. We then send one real test email.
@@ -62,4 +62,4 @@ Take [LEGAL-GST.md](LEGAL-GST.md) to a CA (~₹500–₹1,500 one-time) and tell
 
 ### Step 11: Launch approval 💰
 1. Qikink: top up the wallet yourself (e.g. ₹1,000; this is your stock money) and ask Qikink to enable the **live** API. Live keys and product SKUs can differ from the sandbox ones: replace them in `.env` and `products.json`.
-2. I send you the final checklist. You reply "approve launch". Then we set `QIKINK_LIVE=1`, switch Razorpay to live, publish the 3 products and switch off "coming soon".
+2. I send you the final checklist. You reply "approve launch". Then we set `QIKINK_LIVE=1`, switch Razorpay to live, publish the 4 products and switch off "coming soon".
