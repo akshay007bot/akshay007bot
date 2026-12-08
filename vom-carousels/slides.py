@@ -201,6 +201,7 @@ def c1():
     a = render_bg('cover', ev=1.15)
     a = np.concatenate([np.zeros((230 * S, W)), a[:H - 230 * S]])
     a = np.concatenate([a[:820 * S] * ramp(820 * S, 0.0, 1.0) ** 1.4, a[820 * S:]])
+    a[-240 * S:] *= ramp(240 * S, 1.0, 0.12)
     img = canvas(a); d = ImageDraw.Draw(img)
     chrome(img, '002', 1, n, SER1)
     y = 210 * S
@@ -208,13 +209,13 @@ def c1():
     big = F(DISP, 68)
     for ln in ('THE MUSEUM', 'OF SMALL', 'FAILURES.'):
         text(d, (M - 4 * S, y), ln, big, WHITE, 0.06); y += big.size * 1.22
-    y += 22 * S
+    y += 40 * S
     para(d, (M, y), 'Every exhibit here was once ignored.', F(INTER_L, 34), 900 * S, (215, 215, 215))
     text(d, (W - M, H - M - 92 * S), 'ENTER  →', F(MONO, 18), WHITE, 0.2, anchor='r')
     save(img, os.path.join(OUT, 'C1', '01_cover.png'))
     # 02-07 exhibits
     for i, (shot, exh, l1, l2, cause, lesson) in enumerate(C1):
-        a = render_bg(shot, ev=1.45 if shot == 'tyre' else 1.0)
+        a = render_bg(shot, ev={'tyre': 1.45, 'battery': 1.3}.get(shot, 1.0))
         a = np.concatenate([a[:300 * S] * ramp(300 * S, 0.25, 1.0), a[300 * S:]])
         a[-520 * S:] *= ramp(520 * S, 1.0, 0.35)
         img = canvas(a); chrome(img, '002', i + 2, n, SER1)
@@ -274,7 +275,7 @@ def c2():
     big = F(DISP, 64)
     for ln in ('BEFORE YOU', 'HAND OVER', 'YOUR KEYS.'):
         text(d, (M - 4 * S, y), ln, big, WHITE, 0.06); y += big.size * 1.22
-    y += 22 * S
+    y += 40 * S
     para(d, (M, y), '7 questions to ask any workshop. Including us.', F(INTER_L, 34), 900 * S, (215, 215, 215))
     text(d, (W - M, H - M - 92 * S), 'SWIPE  →', F(MONO, 18), WHITE, 0.2, anchor='r')
     save(img, os.path.join(OUT, 'C2', '01_cover.png'))
