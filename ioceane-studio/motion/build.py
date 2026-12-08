@@ -53,7 +53,7 @@ elif not (a.reuse_audio and (AU / "marks.json").exists()):
     lines = [[vo_text(s["vo"], c), s.get("pause", .35)] for s in scenes]
     (AU / "lines.json").write_text(json.dumps(lines))
     subprocess.run([VPY, str(HERE / "voice.py"), str(AU / "lines.json"), str(AU), spec.get("voice", "am_michael"),
-                    str(spec.get("speed", 1.05))], check=True, env=VENV)
+                    str(spec.get("speed", 1.05)), str(spec.get("bass", 2.5))], check=True, env=VENV)
 marks = json.loads((AU / "marks.json").read_text())
 words = json.loads((AU / "words.json").read_text())
 # captions: the script's own words (correct spelling), timed by Whisper where counts match, else by length
@@ -83,7 +83,7 @@ print(f"duration {DUR}s")
 
 # ---- 2. music + sfx
 if not (a.reuse_audio and (AU / "music.wav").exists()):
-    hits = spec.get("hits") or [0.05, scenes[1]["t0"], scenes[-1]["t0"]]
+    hits = spec.get("hits") or ([0.05] + [scenes[i]["t0"] for i, x in enumerate(scenes) if x.get("hit")] if any(x.get("hit") for x in scenes) else [0.05, scenes[1]["t0"], scenes[-1]["t0"]])
     subprocess.run([VPY, str(HERE / "music.py"), str(AU / "music.wav"), "--dur", str(DUR), "--bpm", str(spec.get("bpm", 100)),
                     "--mood", spec.get("mood", "dark"), "--drop", str(scenes[1]["t0"]),
                     "--hits", ",".join(f"{h:.2f}" for h in hits),
