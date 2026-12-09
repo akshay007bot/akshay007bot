@@ -1,4 +1,5 @@
 """Tiny JSON HTTP helper (standard library only, so nothing extra to install)."""
+import base64
 import json
 import urllib.error
 import urllib.parse
@@ -14,7 +15,7 @@ class HTTPError(Exception):
         self.body = body
 
 
-def request(method, url, params=None, body=None, headers=None, timeout=20):
+def request(method, url, params=None, body=None, headers=None, timeout=20, form=None, auth=None):
     if params:
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     data = None
@@ -24,6 +25,11 @@ def request(method, url, params=None, body=None, headers=None, timeout=20):
     if body is not None:
         data = json.dumps(body).encode()
         h["Content-Type"] = "application/json"
+    elif form is not None:
+        data = urllib.parse.urlencode(form).encode()
+        h["Content-Type"] = "application/x-www-form-urlencoded"
+    if auth:  # (user, password) -> HTTP basic auth
+        h["Authorization"] = "Basic " + base64.b64encode(f"{auth[0]}:{auth[1]}".encode()).decode()
     req = urllib.request.Request(url, data=data, headers=h, method=method)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:

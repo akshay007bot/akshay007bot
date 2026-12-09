@@ -15,7 +15,8 @@ HELP = """<b>Rasoiware control panel</b>
 /inventory – supplier stock and prices
 /expense 250 ads Instagram boost – record money you spent
    (categories: ads, rto, software, samples, domain, other)
-/track 1023 Delhivery 1234567890 – save tracking and email the customer
+/shipping – where every order is (supplier, courier, tracking)
+/track 1023 Delhivery 1234567890 – enter tracking by hand (only if automatic tracking fails)
 /pending – approvals waiting for you
 /help – this list
 
@@ -68,7 +69,7 @@ class Bot:
         fn = {"/start": self.c_help, "/help": self.c_help, "/status": self.c_status,
               "/orders": self.c_orders, "/alerts": self.c_alerts, "/profit": self.c_profit,
               "/inventory": self.c_inventory, "/expense": self.c_expense, "/track": self.c_track,
-              "/pending": self.c_pending}.get(cmd)
+              "/pending": self.c_pending, "/shipping": self.c_shipping}.get(cmd)
         reply = fn(parts[1:]) if fn else "I don't know that command. Send /help."
         self.tg.send(reply)
         return reply
@@ -116,7 +117,8 @@ class Bot:
                        f"Revenue (money customers paid): ₹{f['revenue']:.0f}\n"
                        f"Refunds: ₹{f['refunds']:.0f}\n"
                        f"Product + supplier shipping (est.): ₹{f['product_and_shipping_cost']:.0f}\n"
-                       f"= Gross margin: ₹{f['gross_margin']:.0f}\n"
+                       + (f"GST inside sales (est.): ₹{f['gst_in_sales_est']:.0f}\n" if f["gst_in_sales_est"] else "")
+                       + f"= Gross margin: ₹{f['gross_margin']:.0f}\n"
                        f"Payment fees (est.): ₹{f['gateway_fees_est']:.0f}\n"
                        f"Expenses: {exp}\n"
                        f"= <b>Net profit: ₹{f['net_profit']:.0f}</b>")
@@ -125,11 +127,38 @@ class Bot:
                    f"(starting ₹{self.cfg.starting_capital:.0f} + net profit)")
         return "\n\n".join(out)
 
+    STATE_TEXT = {"new": "new", "review": "waiting for your approval", "payment-wait": "checking payment",
+                  "payment-failed": "PAYMENT NOT VERIFIED", "submitting": "sending to supplier",
+                  "retry": "supplier retry pending", "waiting-supplier": "supplier not connected",
+                  "failed": "SUPPLIER ORDER FAILED", "submitted": "at Qikink, printing",
+                  "shipped": "shipped", "delivered": "delivered", "rto": "RETURNING (RTO)",
+                  "cancelled": "cancelled", "refund-pending": "refund pending"}
+
+    def c_shipping(self, _):
+        rows = self.db.q("SELECT * FROM orders ORDER BY created DESC LIMIT 15")
+        if not rows:
+            return "No orders yet."
+        counts = {}
+        for r in self.db.q("SELECT fulfil_state, COUNT(*) c FROM orders GROUP BY fulfil_state"):
+            counts[r["fulfil_state"]] = r["c"]
+        out = ["<b>Shipping</b> · " + ", ".join(f"{self.STATE_TEXT.get(k, k)}: {v}" for k, v in counts.items())]
+        for r in rows:
+            out.append(f"#{r['number']}: {esc(self.STATE_TEXT.get(r['fulfil_state'], r['fulfil_state']))}"
+                       + (f" · Qikink {esc(r['supplier_ref'])}" if r["supplier_ref"] else "")
+                       + (f" · {esc(r['tracking'])}" if r["tracking"] else "")
+                       + (f"\n   ⚠️ {esc(r['last_error'][:120])}" if r["last_error"] else ""))
+        return "\n".join(out)
+
     def c_inventory(self, _):
         if not self.jobs.products:
             return "No products linked yet."
-        out = ["<b>Supplier stock</b>"]
+        out = ["<b>Products</b>"]
         for p in self.jobs.products:
+            if str(p.get("supplier", "deodap")).lower() != "deodap":
+                out.append(f"• {esc(p['name'])}: print-on-demand (always available), supplier ₹"
+                           f"{p['supplier_cost_inr']}, you sell ₹{p.get('sell_price_inr', '?')}"
+                           + ("" if p.get("woo_product_id") else " · not linked to the store yet"))
+                continue
             h = p["supplier_handle"]
             av = self.db.get(f"avail:{h}")
             price = self.db.get(f"price:{h}")

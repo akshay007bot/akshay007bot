@@ -1,32 +1,19 @@
 {
-  "_note": "Links each store product to its supplier listing. woo_product_id is filled in by store/setup-store.sh. supplier_cost_inr = DeoDap price checked live on 2026-12-08.",
+  "_note": "Links each store product to its Qikink product(s). woo_product_id is filled in by store/setup-store.sh. qikink_sku / qikink_items[].sku: copy from Qikink → My Products after uploading the design in brand/designs/. supplier_cost_inr = Qikink card price (8 Dec 2026, print included for drinkware) + ₹17.70 box packing. ship_inr = Qikink ₹50 per 500 g, estimated per unit. VERIFY with Qikink before launch: weights, tumbler lid/straw, blank origin.",
   "products": [
-    {
-      "name": "Portable USB Blender 380 ml",
-      "supplier": "DeoDap",
-      "supplier_handle": "portable-usb-electric-juicer-blender-mixer-protein-shaker-380ml",
-      "supplier_url": "https://deodap.in/products/portable-usb-electric-juicer-blender-mixer-protein-shaker-380ml",
-      "supplier_cost_inr": 226,
-      "sell_price_inr": 799,
-      "woo_product_id": null
-    },
-    {
-      "name": "Stainless Steel Chopping Board (Large)",
-      "supplier": "DeoDap",
-      "supplier_handle": "large-stainless-steel-chopping-cutting-board-1-pc",
-      "supplier_url": "https://deodap.in/products/large-stainless-steel-chopping-cutting-board-1-pc",
-      "supplier_cost_inr": 177,
-      "sell_price_inr": 549,
-      "woo_product_id": null
-    },
-    {
-      "name": "Electric Mini Garlic & Veg Chopper 250 ml",
-      "supplier": "DeoDap",
-      "supplier_handle": "2374-electric-mini-garlic-chopper-250ml-3",
-      "supplier_url": "https://deodap.in/products/2374-electric-mini-garlic-chopper-250ml-3",
-      "supplier_cost_inr": 223,
-      "sell_price_inr": 549,
-      "woo_product_id": null
-    }
+    {"name": "Pani Pi Lo – Time-Marker Sipper 750 ml", "supplier": "qikink", "supplier_handle": "pani-pi-lo-time-marker-sipper",
+     "qikink_product": "Sipper Bottle 750 ml (aluminium)", "qikink_sku": null, "design": "brand/designs/pani-pi-lo-time-marker.png",
+     "supplier_cost_inr": 312.7, "ship_inr": 50, "sell_price_inr": 599, "woo_product_id": null},
+    {"name": "Cutting Chai Club – Enamel Mug", "supplier": "qikink", "supplier_handle": "cutting-chai-club-enamel-mug",
+     "qikink_product": "White Enamel Mug", "qikink_sku": null, "design": "brand/designs/cutting-chai-club.png",
+     "supplier_cost_inr": 248.7, "ship_inr": 50, "sell_price_inr": 449, "woo_product_id": null},
+    {"name": "Adrak & Elaichi – Couple Mug Set (2 mugs)", "supplier": "qikink", "supplier_handle": "adrak-elaichi-couple-mug-set",
+     "qikink_product": "2 × Color Coffee Mug", "qikink_items": [
+       {"sku": null, "design": "brand/designs/couple-adrak.png"},
+       {"sku": null, "design": "brand/designs/couple-elaichi.png"}],
+     "supplier_cost_inr": 333.7, "ship_inr": 100, "sell_price_inr": 599, "woo_product_id": null},
+    {"name": "Iced Chai Era – Steel Tumbler", "supplier": "qikink", "supplier_handle": "iced-chai-era-tumbler",
+     "qikink_product": "Tumbler Bottle (stainless steel)", "qikink_sku": null, "design": "brand/designs/iced-chai-era.png",
+     "supplier_cost_inr": 536.7, "ship_inr": 100, "sell_price_inr": 899, "woo_product_id": null}
   ]
 }

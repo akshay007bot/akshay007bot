@@ -10,7 +10,7 @@ Checks done on 8 Dec 2026 (not legal clearance):
 - Backup name: **Nook & Knife** (`nookandknife.in`/`.com` unregistered, no brand found).
 
 ## Positioning
-"Small tools that make a busy Indian kitchen calmer." For working people, hostel/PG students and young couples in metro and tier-2 cities who cook in small kitchens with little time.
+"Chai-time things, designed in India." Original, warm, a bit funny designs about Indian kitchen life (cutting chai, the masala dabba, "pani pi lo"), printed to order on mugs and bottles. For working people, hostel/PG students and young couples in metro and tier-2 cities who cook in small kitchens with little time.
 We are not the cheapest (Amazon is). We win on: a tight, curated range; honest demo videos; clear delivery promise; easy WhatsApp-free email support.
 
 ## Voice
@@ -34,4 +34,4 @@ Never: fake urgency ("only 2 left!" unless true), fake MRP "discounts", fake rev
 Word-mark "rasoiware" in Fraunces lowercase, charcoal, with a small turmeric dot above the "i" shaped like a steam drop. Works in one colour. File: `brand/logo.svg` (starter version — replace with a designer's version later if you like).
 
 ## Photography & creative
-Real product, real Indian kitchen counters (steel, granite), natural daylight, hands in frame, no stock-photo models. First 3 seconds of every Reel show the product working.
+Qikink mock-ups at first; real photos once we have a sample. Real Indian kitchen counters (steel, granite), natural daylight, hands in frame, chai pouring, no stock-photo models. Print files and their source are in `brand/designs/` (`node render.js` re-renders them).

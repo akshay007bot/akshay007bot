@@ -1,4 +1,4 @@
-# Rasoiware: automated India dropshipping business
+# Rasoiware: automated India print-on-demand store
 
 **Start here.** Everything for the business lives in this folder.
 
@@ -9,18 +9,27 @@
 | Products, suppliers, real prices & margins | [research/PRODUCT-RESEARCH.md](research/PRODUCT-RESEARCH.md) |
 | Brand: name checks, colours, fonts, voice | [brand/BRAND.md](brand/BRAND.md) |
 | Marketing plan, Reel scripts, ad copy | [marketing/MARKETING-PLAN.md](marketing/MARKETING-PLAN.md) |
-| Email to the supplier (send after approval) | [docs/SUPPLIER-EMAIL.md](docs/SUPPLIER-EMAIL.md) |
+| Questions for Qikink | [docs/SUPPLIER-EMAIL.md](docs/SUPPLIER-EMAIL.md) |
+| Payments: Razorpay vs Cashfree, test plan | [docs/PAYMENTS.md](docs/PAYMENTS.md) |
+| GST & legal: questions for your CA | [docs/LEGAL-GST.md](docs/LEGAL-GST.md) |
+| Print files (original designs) | [brand/designs/](brand/designs/) |
 | What to do when an alert arrives | [docs/RUNBOOK.md](docs/RUNBOOK.md) |
 
 ## How it works
 ```
-Customer → rasoiware.in (WooCommerce, Razorpay) ──┐
-                                                  │ every 5 min
-n8n (scheduler) ──► ops bot ──► Telegram (only you) ◄── your taps & commands
-                       │
-                       └─► DeoDap (live stock & price, every 6 h)
-You: place the supplier order when the bot asks (2 min), tap "Placed", send /track.
+Customer pays on rasoiware.in (WooCommerce + Razorpay)
+   │ every 5 min
+n8n ──► ops bot: payment verified? address valid? duplicate? risk? spend limit?
+            │ all clear                         │ anything odd
+            ▼                                   ▼
+      Qikink API: order placed            Telegram: you tap Send / Cancel
+      (prints, packs, ships in 2–3 days)
+            │ every 30 min
+            ▼
+      AWB found → customer gets tracking email, order completed
+      delay / RTO / failure → Telegram alert
 ```
+You don't place supplier orders. You only see problems, approvals and a daily report.
 Everything runs on one free Oracle Cloud server in Docker, so your laptop can be off.
 
 ## Money so far: ₹0
@@ -31,7 +40,8 @@ Everything runs on one free Oracle Cloud server in Docker, so your laptop can be
 | Domain rasoiware.in | ~₹100–900/yr | 💰 needs approval |
 | Razorpay | 2.36% per sale | no monthly fee |
 | Email (Brevo free) | ₹0 | 300 emails/day |
-| Samples (optional) | ~₹700 | 💰 needs approval |
+| Qikink | ₹0/month; you pay per order from a prepaid wallet | wallet top-up is your money for stock |
+| Samples (optional, for real photos) | ~₹250–400 each | 💰 needs approval |
 
 ## For developers
 - `ops/`: Python bot and automation service (standard library only). Tests: `cd ops && python3 -m unittest discover -s tests -t .`
