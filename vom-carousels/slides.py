@@ -124,7 +124,7 @@ def render_bg(name, ev=1.0, contrast=1.2):
 
 def photo_bg(name, box_h, focus=(0.5, 0.5), ev=1.0, contrast=1.25):
     """client photo, cover-cropped to the top box_h px, graded monochrome."""
-    im = Image.open(os.path.join(REEL, 'photos', name)).convert('RGB')
+    im = Image.open(name if os.path.isabs(name) else os.path.join(REEL, 'photos', name)).convert('RGB')
     sc = max(W / im.width, box_h / im.height); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
     x0 = int((im.width - W) * focus[0]); y0 = int((im.height - box_h) * focus[1])
     a = np.array(im.crop((x0, y0, x0 + W, y0 + box_h)), float) / 255

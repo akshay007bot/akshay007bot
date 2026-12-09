@@ -12,28 +12,31 @@ from slides import (S, W, H, M, WHITE, GREY, F, DISP, INTER_L, INTER_R, INTER_M,
 
 N = 8
 EXH = '002'
+ALBUM = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photos', 'album')
+A = lambda n: os.path.join(ALBUM, f'{n}.jpg')   # client iCloud album 'VOM Car Pix', by index
+
 SIGNALS = [
-    ('brake_caliper_service.jpg', (0.45, 0.45), 'THE SQUEAL.',
+    (A('205'), (0.5, 0.5), 'THE SQUEAL.',
      'A high, thin squeal when you brake.',
      'Often the pad’s wear indicator touching the disc.',
      'Pads and discs measured against the manufacturer’s minimum thickness.'),
-    ('texa_diagnostic_scanner.jpg', (0.5, 0.5), 'THE LIGHT.',
+    (A('538'), (0.5, 0.5), 'THE LIGHT.',
      'A warning symbol that stays on after start-up.',
      'A sensor has reached its limit, or a system has logged a fault.',
      'Fault memory read with manufacturer-level diagnostics.'),
-    ('mercedes_engine_service.jpg', (0.5, 0.3), 'THE SLOW START.',
+    (A('75'), (0.5, 0.5), 'THE SLOW START.',
      'The engine turns over slower on cold mornings.',
      'The battery is losing capacity.',
      'Battery tested; a new one registered to the car where required.'),
-    ('service_warning_gauge.jpg', (0.62, 0.5), 'THE REMINDER.',
+    (A('22'), (0.5, 0.5), 'THE REMINDER.',
      'A service message on the instrument cluster.',
      'The car has calculated its own service due date.',
      'Serviced to the manufacturer’s schedule, then reset correctly.'),
-    ('chassis_alignment_jig.jpg', (0.5, 0.5), 'THE PULL.',
+    (A('89'), (0.5, 0.5), 'THE PULL.',
      'The steering drifts, or the wheel sits off-centre.',
      'The alignment has shifted, often after a pothole.',
      'Four-wheel alignment set to factory values.'),
-    ('valvetronic_engine.jpg', (0.5, 0.45), 'THE SMELL.',
+    (A('697'), (0.5, 0.45), 'THE SMELL.',
      'A burning-oil smell after a drive.',
      'Often a small leak reaching hot engine parts.',
      'The leak traced to its source; seals replaced to factory torque.'),
@@ -78,7 +81,7 @@ def chrome(img, idx):
 
 def cover():
     a = np.zeros((H, W)); ph_h = 760 * S
-    p = photo_bg('bmw_front_workshop.jpg', ph_h, focus=(0.5, 0.5), ev=0.85)
+    p = photo_bg(A('59'), ph_h, focus=(0.5, 0.5), ev=0.85)
     p *= ramp(ph_h, 0.0, 1.0) ** 1.2
     p[-260 * S:] *= ramp(260 * S, 1.0, 0.18)
     a[H - ph_h:] = p
@@ -124,7 +127,7 @@ def signal(i, ph, foc, title, notice, means, vom):
 
 
 def end():
-    a = photo_bg('workshop_service_bays.jpg', H, focus=(0.55, 0.5), ev=0.5)
+    a = photo_bg(A('689'), H, focus=(0.55, 0.5), ev=0.5)
     img = canvas(vignette(a * ramp(H, 0.5, 0.22), 0.6)); d = ImageDraw.Draw(img)
     chrome(img, N)
     dial(img, W / 2, 330 * S, 120 * S, 1.0, alpha=200)
