@@ -10,7 +10,7 @@ ffmpeg -v error -y -i "$VO" -i "$MU" -filter_complex "[0]aformat=channel_layouts
 J=$(ffmpeg -hide_banner -i $W/pre.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/{/,/}/p')
 g(){ echo "$J" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"; }
 ffmpeg -v error -y -i $W/pre.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true" -ar 48000 $W/mix.wav
-VF="vignette=angle=PI/5:mode=forward,noise=alls=6:allf=t,format=yuv420p"
+VF="split[m][g];[g]gblur=sigma=28[gb];[m][gb]blend=all_mode=screen:all_opacity=0.12,vignette=angle=PI/4.6:mode=forward,noise=alls=8:allf=t,format=yuv420p"   # soft bloom + film vignette + grain
 ffmpeg -v error -y -framerate $FPS -i "$F/%05d.jpg" -vf "$VF" -c:v libx264 -preset slow -b:v 5200k -pass 1 -passlogfile $W/p -an -f mp4 /dev/null
 ffmpeg -v error -y -framerate $FPS -i "$F/%05d.jpg" -i $W/mix.wav -vf "$VF" -map 0:v -map 1:a -c:v libx264 -preset slow -b:v 5200k -maxrate 8000k -bufsize 10000k -pass 2 -passlogfile $W/p -profile:v high -pix_fmt yuv420p -r $FPS -c:a aac -b:a 192k -ar 48000 -movflags +faststart -t $DUR "$OUT" 2>&1 | grep -v "2pass stats" || true
 ls -la "$OUT"; ffmpeg -hide_banner -i "$OUT" -af ebur128=peak=true -f null - 2>&1 | grep -E " I:| Peak:" | tail -2

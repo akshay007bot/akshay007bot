@@ -44,20 +44,26 @@ for i, (l, m) in enumerate(zip(lines, marks)):
     n = len(toks); size = 132 if n <= 4 else 112 if n <= 7 else 92 if n <= 11 else 78
     if l['type'] == 'chapter': size = min(size, 84)
     sc = {k: v for k, v in l.items() if k not in ('vo', 'pause', 'text', 'accent')}
-    sc.update({'t0': round(t0, 3), 'words': out, 'size': l.get('size', size), 'photo': photo_i})
+    sc.update({'t0': round(t0, 3), 'words': out, 'size': l.get('size', size), 'photo': l.get('photo', photo_i)})
     if l['world'] != 'io' and l['type'] != 'chapter': photo_i += 1
     scenes.append(sc)
-end_t0 = round(vo_end + .4, 2); DUR = round(end_t0 + 3.4, 2)
-scenes.append({'type': 'end', 'world': 'both', 't0': end_t0, 'words': [], 'photo': photo_i})
+if scenes[-1]['type'] == 'end':   # an iOceane sign-off line voiced over the end card
+    tag = re.sub(r'^\s*iOceane[.,:!]?\s*', '', screen_text(lines[-1])).strip()
+    scenes[-1].update({'words': [], 'world': 'both', 'photo': photo_i, 'tagline': lines[-1].get('tagline', tag)})
+    end_t0 = scenes[-1]['t0']; DUR = round(max(end_t0 + 3.4, vo_end + 1.6), 2)
+else:
+    end_t0 = round(vo_end + .4, 2); DUR = round(end_t0 + 3.4, 2)
+    scenes.append({'type': 'end', 'world': 'both', 't0': end_t0, 'words': [], 'photo': photo_i})
 
 # ---------------- 3. music bed + sound design ----------------
 def first(tp, d): return next((s['t0'] for s in scenes if s['type'] == tp), d)
 hook_end = first('challenge', scenes[1]['t0'] if len(scenes) > 2 else 3)
 drop_end = first('chapter', hook_end + 2.5)
 main_end = first('cta', end_t0 - 3)
+cut = next((s['t0'] for s in scenes if not s.get('full')), 0) if scenes[0].get('full') else 0   # the slash cuts in after the cold open
 if not (a.reuse_audio and os.path.exists(f'{AU}/music.wav')):
     run(PY, f'{LIB}/music.py', f'{AU}/music_bed.wav', '--dur', DUR, '--hook-end', hook_end, '--drop-end', drop_end,
-        '--main-end', main_end, '--hats', round((drop_end + main_end) / 2, 2), '--impacts', f'0.1,{hook_end},{drop_end},{end_t0 + .2}')
+        '--main-end', main_end, '--hats', round((drop_end + main_end) / 2, 2), '--impacts', ','.join(str(v) for v in sorted({0.1, hook_end, drop_end, end_t0 + .2} | ({cut} if cut else set()))), '--bpm', reel.get('music_bpm', 96))
     x, sr = sf.read(f'{AU}/music_bed.wav'); rng = np.random.default_rng(3); n = len(x)
     from scipy.signal import butter, sosfilt
     def whoosh(at, amp=.12, L=.55):
@@ -69,6 +75,19 @@ if not (a.reuse_audio and os.path.exists(f'{AU}/music.wav')):
     def tick(at, amp=.05):
         i0 = int(at * sr); k = min(int(.025 * sr), n - i0)
         if k > 0: x[i0:i0 + k] += (rng.standard_normal(k) * np.exp(-np.arange(k) / sr * 260) * amp)[:, None]
+    def hiss(t0, t1, amp=.035):   # steam / sizzle bed under the food shots
+        i0, i1 = int(t0 * sr), min(n, int(t1 * sr)); k = i1 - i0
+        if k <= 0: return
+        tt = np.arange(k) / sr; env = np.clip(tt / .4, 0, 1) * np.clip((k / sr - tt) / .4, 0, 1) * (.75 + .25 * np.sin(tt * 2.3))
+        cr = (rng.random(k) > .9985) * rng.random(k) * 3                      # tiny crackles
+        sig = sosfilt(butter(2, [2500, 9000], 'band', fs=sr, output='sos'), rng.standard_normal(k) + cr) * env * amp
+        x[i0:i1] += np.stack([sig, np.roll(sig, 90)], 1)
+    steam_ph = {int(k) for k in (reel.get('steam') or {})}
+    for i, s in enumerate(scenes[:-1]):
+        if s['world'] != 'io' and s.get('photo', -1) % max(1, len(prep.get('photos', []))) in steam_ph: hiss(s['t0'], scenes[i + 1]['t0'])
+    if cut:   # sub drop where the slash cuts in
+        i0 = int(cut * sr); k = min(int(1.8 * sr), n - i0); tt = np.arange(k) / sr
+        x[i0:i0 + k] += (np.sin(2 * np.pi * (32 + 50 * np.exp(-tt * 6)) * tt) * np.exp(-tt * 2.5) * .5)[:, None]
     prev = None
     for s in scenes:
         if s['world'] != prev: whoosh(s['t0'])          # the seam moves: whoosh
@@ -81,18 +100,21 @@ if not (a.reuse_audio and os.path.exists(f'{AU}/music.wav')):
 if os.path.exists(OV): shutil.rmtree(OV)
 shutil.copytree(f'{LIB}/template', OV)
 shutil.copy(f'{ROOT}/assets/ioceane_logo_white_trim.png', f'{OV}/io_logo.png')
-for f in prep.get('photos', []) + list(prep.get('shots', {}).values()) + ([prep['client_logo']] if prep.get('client_logo') else []):
+if reel.get('cinematic') and not os.path.exists(f'{W}/assets/depth.json'): run(PY, f'{LIB}/depth.py', W)
+depth = json.load(open(f'{W}/assets/depth.json')) if reel.get('cinematic') and os.path.exists(f'{W}/assets/depth.json') else {}
+for f in [v for d in depth.values() for v in d.values()] + prep.get('photos', []) + prep.get('extra', []) + list(prep.get('shots', {}).values()) + ([prep['client_logo']] if prep.get('client_logo') else []):
     os.makedirs(os.path.dirname(f'{OV}/{f}'), exist_ok=True); shutil.copy(f'{W}/assets/{f}', f'{OV}/{f}')
 # equal visual size for the two logos: match area, cap width/height
 lw, lh = prep.get('client_logo_size') or (400, 200); asp = lw / lh
 io_h = 110; io_w = io_h * 3.6  # iOceane wordmark aspect ~3.6
 target_area = io_w * io_h
 ch = min(230, max(90, (target_area / asp) ** .5)); cw = ch * asp
+if asp < 1.4: ch = 300; cw = ch * asp   # square / stacked marks need more height to look as big as a wordmark
 if cw > 430: cw = 430; ch = cw / asp
-data = {**reel, 'palette': pal, 'client_font': reel.get('client_font') or prep.get('client_font') or 'Playfair Display',
+data = {**reel, 'depth': depth, 'palette': pal, 'client_font': reel.get('client_font') or prep.get('client_font') or 'Playfair Display',
         'scenes': scenes, 'photos': prep.get('photos', []), 'shots': prep.get('shots', {}),
         'client_logo': prep.get('client_logo') or 'io_logo.png', 'client_logo_dark': prep.get('client_logo_dark', False),
-        'client_logo_pill_h': round(min(46, 300 / asp) if asp > 1 else 52), 'lockup_style': f'width:{round(cw)}px;height:{round(ch)}px;object-fit:contain',
+        'client_logo_pill_h': round(min(46, 300 / asp) if asp > 1.4 else 74), 'lockup_style': f'width:{round(cw)}px;height:{round(ch)}px;object-fit:contain',
         'io_lockup_h': io_h, 'duration': DUR}
 data.pop('lines', None); data.pop('caption', None)
 open(f'{OV}/reel_data.js', 'w').write('window.REEL=' + json.dumps(data, ensure_ascii=False) + ';')

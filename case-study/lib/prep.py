@@ -37,6 +37,7 @@ if logo_src and os.path.exists(logo_src):
         h, l, s = colorsys.rgb_to_hls(*(p / 255))
         if s > 0.35 and 0.18 < l < 0.82: k = tuple((p // 24) * 24 + 12); cols[k] = cols.get(k, 0) + 1
     out['logo_color'] = hexc(max(cols, key=cols.get)) if cols else None
+    if cols and sum(cols.values()) > 0.3 * len(pix[:: max(1, len(pix) // 6000)]): out['client_logo_dark'] = False  # a colourful logo (e.g. red) reads fine on dark
 else:
     out['client_logo'] = None
     print('!! no client logo found: put a PNG/SVG at research/logo_src.png and re-run prep')

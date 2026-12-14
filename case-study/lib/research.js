@@ -96,7 +96,8 @@ function sections(text) {
 
   if (clientUrl) {
     for (const [suffix, vp] of [['desk', { width: 1440, height: 900 }], ['mob', { width: 390, height: 844 }]]) {
-      const q = await ctx.newPage({ viewport: vp, deviceScaleFactor: suffix === 'desk' ? 1.5 : 2.5 });
+      const vctx = await b.newContext({ userAgent: suffix === 'mob' ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' : UA, viewport: vp, deviceScaleFactor: suffix === 'desk' ? 1.5 : 2.5, isMobile: suffix === 'mob', hasTouch: suffix === 'mob' });
+      const q = await vctx.newPage();
       await q.goto(clientUrl, { waitUntil: 'networkidle', timeout: 60000 }).catch(e => console.log('client nav', e.message));
       await q.waitForTimeout(2000); await scroll(q);
       // hide cookie bars / chat widgets that ruin screenshots
@@ -119,10 +120,11 @@ function sections(text) {
           return { heading_font: h && h.fontFamily, body_font: body && body.fontFamily, heading_rgb: h && rgb(h.color), body_bg_rgb: rgb(bg), button_rgb: btns[0] ? rgb(btns[0]) : null };
         });
         info.client_style = style;
-        const imgs = await q.evaluate(() => [...document.images].map(i => ({ src: i.currentSrc || i.src, w: i.naturalWidth, h: i.naturalHeight, alt: i.alt || '', cls: (i.className || '') + ' ' + (i.id || ''), logo: /logo/i.test((i.currentSrc || '') + i.alt + i.className + i.id + ((i.closest('a') || {}).className || '')) })));
+        const imgs = await q.evaluate(() => [...document.images].map(i => ({ src: i.currentSrc || i.src, w: i.naturalWidth, h: i.naturalHeight, alt: i.alt || '', cls: (i.className || '') + ' ' + (i.id || ''), logo: /logo/i.test((i.currentSrc || '') + i.alt + i.className + i.id + ((i.closest('a') || {}).className || '')), top: i.getBoundingClientRect().top + scrollY, home: !!i.closest('header, nav, a[href="/"], a[href$="://' + location.host + '/"]') })));
         const bg = await q.evaluate(() => [...document.querySelectorAll('*')].map(e => getComputedStyle(e).backgroundImage).filter(s => s.startsWith('url(')).map(s => s.slice(5, -2)));
         // logo: prefer svg/png in header with "logo"
-        const logos = imgs.filter(i => i.logo).sort((a, b) => (/\.svg/i.test(b.src) - /\.svg/i.test(a.src)) || (b.w - a.w));
+        let logos = imgs.filter(i => i.logo).sort((a, b) => (/\.svg/i.test(b.src) - /\.svg/i.test(a.src)) || (b.w - a.w));
+        if (!logos.length) logos = imgs.filter(i => i.w >= 60 && i.top < 260).sort((a, b) => b.home - a.home);   // header image as the logo
         if (logos[0]) {
           const ext = (logos[0].src.match(/\.(svg|png|webp|jpe?g)/i) || ['.png'])[0].toLowerCase();
           if (await fetchTo(ctx, logos[0].src, path.join(R, 'logo_src' + ext))) info.logo = 'logo_src' + ext;
@@ -137,7 +139,7 @@ function sections(text) {
           if (await fetchTo(ctx, src, f)) { info.photos.push('photos/' + path.basename(f)); k++; }
         }
       }
-      await q.close();
+      await vctx.close();
     }
   }
   fs.writeFileSync(path.join(R, 'research.json'), JSON.stringify(info, null, 1));

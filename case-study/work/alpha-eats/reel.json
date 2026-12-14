@@ -1,0 +1,194 @@
+{
+ "slug": "alpha-eats",
+ "client": "Alpha Eats",
+ "client_url": "https://alphaeats.in/",
+ "case_study_url": "https://ioceane.com/case-studies/alpha-eats",
+ "status": "approved by owner request (Dec 14): make it",
+ "concept": "Make healthy look hungry. Healthy food rarely looks like a craving on a delivery app, so we gave Alpha Eats a brand, a site and food photography that do.",
+ "keyword": "HUNGRY",
+ "layout": "slash",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "whatsapp": "+91 90199 31101",
+ "palette": {
+  "client_bg": "#0A0A0A",
+  "client_accent": "#FF1E1E",
+  "client_ink": "#FFFFFF",
+  "client_is_light": false
+ },
+ "client_font": "Archivo",
+ "lines": [
+  {
+   "pause": 0.55,
+   "type": "hook",
+   "world": "client",
+   "vo": "Healthy food has an image problem.",
+   "accent": [
+    "problem."
+   ],
+   "photo": 2,
+   "full": true
+  },
+  {
+   "pause": 0.6,
+   "type": "line",
+   "world": "client",
+   "vo": "It rarely looks like something you crave.",
+   "accent": [
+    "crave."
+   ],
+   "photo": 4,
+   "full": true
+  },
+  {
+   "pause": 0.3,
+   "type": "intro",
+   "world": "both",
+   "vo": "Alpha Eats. Protein-packed fast food, built for the gym crowd.",
+   "sub": "Eat Alpha. Live Limitless.",
+   "facts": [
+    {
+     "n": 7,
+     "suffix": "",
+     "label": "Day plan"
+    },
+    {
+     "n": 15,
+     "suffix": "",
+     "label": "Day plan"
+    },
+    {
+     "n": 30,
+     "suffix": "",
+     "label": "Day plan"
+    }
+   ],
+   "photo": 3
+  },
+  {
+   "pause": 0.45,
+   "type": "challenge",
+   "world": "client",
+   "label": "The challenge",
+   "vo": "On a delivery app, they had seconds to stand out.",
+   "accent": [
+    "seconds"
+   ],
+   "photo": 0
+  },
+  {
+   "pause": 0.2,
+   "type": "chapter",
+   "world": "both",
+   "label": "01 · Brand identity",
+   "vo": "So we built a bold identity. Black, red, and pure energy.",
+   "device": "laptop",
+   "scroll": 0.0,
+   "photo": 1
+  },
+  {
+   "pause": 0.2,
+   "type": "chapter",
+   "world": "both",
+   "label": "02 · Website",
+   "vo": "A dark, fast site, with Swiggy orders and meal plans one tap away.",
+   "device": "phone",
+   "scroll": 0.0,
+   "photo": 2
+  },
+  {
+   "pause": 0.2,
+   "type": "chapter",
+   "world": "both",
+   "label": "03 · Menu & photography",
+   "vo": "We art-directed every dish. Steam, fresh ingredients, nutrition up front.",
+   "device": "phone",
+   "shot": "menu_bowls.jpg",
+   "scroll": 0.0,
+   "photo": 3
+  },
+  {
+   "pause": 0.45,
+   "type": "chapter",
+   "world": "both",
+   "label": "04 · Growth",
+   "vo": "Then subscriptions and a franchise page, so the brand can scale.",
+   "device": "laptop",
+   "scroll": 0.62,
+   "photo": 1
+  },
+  {
+   "pause": 0.3,
+   "type": "proof",
+   "world": "io",
+   "label": "The result",
+   "vo": "Same healthy food. Now it looks like a craving.",
+   "accent": [
+    "craving."
+   ],
+   "facts": []
+  },
+  {
+   "pause": 0.2,
+   "type": "cta",
+   "world": "both",
+   "vo": "Does your food look as good as it tastes?",
+   "accent": [
+    "tastes?"
+   ],
+   "photo": 2
+  },
+  {
+   "pause": 0.3,
+   "type": "end",
+   "world": "both",
+   "vo": "Eye-Ocean. We make it look that good."
+  }
+ ],
+ "caption": {
+  "hook": "Healthy food has an image problem. It rarely looks like something you crave.",
+  "client_facts": "protein-packed smoothies, salads, wraps and rice bowls for gym-goers and busy professionals, on Swiggy or 7, 15 and 30-day meal plans",
+  "problem": "In a crowded delivery app, they had seconds to stand out.",
+  "steps": [
+   "Brand identity: bold, black and red, built on energy",
+   "Website: dark, fast, Swiggy orders and meal plans one tap away",
+   "Menu & photography: steam, fresh ingredients, nutrition up front",
+   "Growth: subscriptions and a franchise page, ready to scale"
+  ],
+  "payoff": "Same healthy food. Now it looks like a craving.",
+  "question": "Does your food look as good as it tastes?",
+  "tags": [
+   "#AlphaEats",
+   "#HealthyFood",
+   "#HealthyFastFood",
+   "#FoodBranding",
+   "#RestaurantMarketing",
+   "#FoodPhotography",
+   "#WebsiteDesign",
+   "#BrandIdentity",
+   "#BangaloreFood"
+  ]
+ },
+ "confirm": [
+  "Alpha Eats has approved being featured (logo, website, menu and food photos).",
+  "The hero and wrap photos come from alphaeats.in; confirm they're licensed for reuse (they may be stock images).",
+  "WhatsApp +91 90199 31101 is correct.",
+  "Someone replies to every \"HUNGRY\" comment."
+ ],
+ "cinematic": true,
+ "music_bpm": 84,
+ "steam": {
+  "0": [
+   35,
+   98
+  ],
+  "2": [
+   36,
+   56
+  ],
+  "3": [
+   50,
+   24
+  ]
+ }
+}
