@@ -65,11 +65,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;
 .trio b{display:block;font-family:'Sora';font-weight:800;font-size:60px;background:var(--io);-webkit-background-clip:text;background-clip:text;color:transparent}
 .trio i{font-style:normal;font-family:'JetBrains Mono';font-size:19px;letter-spacing:.2em;color:rgba(255,255,255,.7)}
 .sc{position:absolute;inset:0;opacity:0;z-index:10}
+/* iOceane HUD: fills the iOceane half while the client's world tells the story */
+#iohud{position:absolute;left:90px;right:90px;z-index:9;opacity:0}
+#iohud .k{font-family:'JetBrains Mono';font-size:22px;letter-spacing:.26em;text-transform:uppercase;color:var(--mint)}
+#iohud .n{font-family:'Sora';font-weight:700;font-size:54px;letter-spacing:-.03em;margin:14px 0 34px}
+#iohud .st{display:flex;align-items:center;gap:22px;margin:16px 0;font-family:'JetBrains Mono';font-size:21px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+#iohud .st i{font-style:normal;width:44px;color:rgba(255,255,255,.35)}
+#iohud .st b{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+#iohud .st b u{position:absolute;inset:0;background:var(--io);transform-origin:left;transform:scaleX(0)}
 </style></head><body>
 <div class="layer" id="io"><div class="grid" id="iogrid"></div><div class="g1" id="g1"></div><div class="g2" id="g2"></div></div>
 <div class="layer" id="client"><div id="photos"></div><div class="shade" id="shade"></div></div>
 <div id="seam"></div>
 <div id="scenes"></div>
+<div id="iohud"></div>
 <div id="pill"></div>
 <script>
 const R = window.REEL, W = 1080, H = 1920;
@@ -82,12 +91,12 @@ const css = document.documentElement.style;
 css.setProperty('--cbg', R.palette.client_bg); css.setProperty('--cink', R.palette.client_ink);
 css.setProperty('--cacc', R.palette.client_accent);
 const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), L = c => .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
-css.setProperty('--cacc-hi', L(hx(R.palette.client_accent)) < .35 ? `color-mix(in srgb, ${R.palette.client_accent} 45%, white)` : R.palette.client_accent); css.setProperty('--cfont', `'${R.client_font}',serif`);
+css.setProperty('--cacc-hi', L(hx(R.palette.client_accent)) < .12 ? `color-mix(in srgb, ${R.palette.client_accent} 45%, white)` : R.palette.client_accent); css.setProperty('--cfont', `'${R.client_font}',serif`);
 const lightClient = R.palette.client_is_light && !R.photos.length; // text sits on photos -> light text
 
 // ---- seam geometry: seam y (fraction of height that is client world, from top) + tilt in px ----
 const LAY = R.layout; // split | diagonal | alternate
-const TILT = LAY === 'diagonal' ? 210 : 0;
+const TILT = LAY === 'diagonal' ? 210 : LAY === 'slash' ? -380 : 0;   // slash: a steep cut rising left to right
 const target = w => LAY === 'alternate' ? ({ client: 1.04, io: -0.04, both: .5 })[w] : ({ client: .66, io: .34, both: .5 })[w];
 
 // ---- photos (client world) ----
@@ -115,7 +124,7 @@ R.scenes.forEach((s, k) => {
       (s.label ? `<div style="margin-bottom:34px"><span class="mono">${esc(s.label)}</span></div>` : '') + words(s) + `</div></div>`;
   } else if (s.type === 'intro') {
     h += `<div class="cw"><div class="txt" data-anchor="client" style="font-family:var(--cfont);font-weight:700;font-size:84px;letter-spacing:-.01em"><span class="${lightClient ? 'ink-dark' : 'ink-light'}">${words(s)}</span>` +
-      (s.sub ? `<div class="mono" style="margin-top:26px;font-size:24px">${esc(s.sub)}</div>` : '') + `</div></div>`;
+      (s.sub ? `<div style="margin-top:30px"><span class="mono" style="font-size:24px">${esc(s.sub)}</span></div>` : '') + `</div></div>`;
     if (s.facts && s.facts.length) {
       h += `<div class="iw"><div class="stats" data-anchor="io" style="height:200px">` + s.facts.map((f, j) =>
         `<div><b data-n="${f.n}" data-suf="${esc(f.suffix || '')}" data-t="${s.t0 + .5 + j * .35}">0</b><i class="mono" style="color:rgba(255,255,255,.75);font-size:21px">${esc(f.label)}</i></div>`).join('') + `</div></div>`;
@@ -123,8 +132,8 @@ R.scenes.forEach((s, k) => {
   } else if (s.type === 'chapter') {
     h += `<div class="iw"><div class="txt big ink-light" data-anchor="io" style="font-size:${size}px"><div class="chap mono" style="margin-bottom:30px"><i></i>${esc(s.label)}</div><br>${words(s)}</div></div>`;
     const dev = s.device || 'laptop';
-    if (dev === 'laptop') h += `<div class="laptop" data-dev="client" style="top:0"><div class="lscreen"><img src="${R.shots.desk}" data-scroll="${s.scroll || 0}"></div><div class="lbase"></div></div>`;
-    else h += `<div class="phone" data-dev="client" style="left:390px;top:0"><div class="notch"></div><img src="${R.shots.mob}" data-scroll="${s.scroll || 0}"></div>`;
+    if (dev === 'laptop') h += `<div class="laptop" data-dev="client" style="top:0"><div class="lscreen"><img src="${s.shot || R.shots.desk}" data-scroll="${s.scroll || 0}"></div><div class="lbase"></div></div>`;
+    else h += `<div class="phone" data-dev="client" style="left:390px;top:0"><div class="notch"></div><img src="${s.shot || R.shots.mob}" data-scroll="${s.scroll || 0}"></div>`;
   } else if (s.type === 'proof') {
     h += `<div class="iw"><div class="txt big ink-light" data-anchor="io" style="font-size:${size}px">` + (s.label ? `<div class="mono" style="margin-bottom:30px">${esc(s.label)}</div>` : '') + words(s) + `</div>`;
     if (s.facts && s.facts.length) h += `<div class="stats" data-anchor="io2" style="height:200px">` + s.facts.map((f, j) =>
@@ -135,22 +144,27 @@ R.scenes.forEach((s, k) => {
     h += `<div class="iw"><div class="txt" data-anchor="io" style="font-size:30px"><div class="mono" style="margin-bottom:30px;color:#fff">Comment</div><span class="kw" id="kw${k}">${esc(R.keyword)}</span></div></div>`;
   } else if (s.type === 'end') {
     const cl = `<img src="${R.client_logo}" style="${R.lockup_style}">`;
-    h += `<div class="lockup" style="top:560px"><div>${R.client_logo_dark ? `<div class="cream">${cl}</div>` : cl}</div><div class="lx"></div><div><img src="io_logo.png" style="height:${R.io_lockup_h}px"></div></div>`;
-    h += `<div class="txt mono" style="top:820px;color:rgba(255,255,255,.85);font-size:28px;letter-spacing:.22em">Strategy · Content · Ads · Websites</div>`;
-    h += `<div class="trio" style="top:960px"><div><b>150+</b><i>Projects</i></div><div><b>120+</b><i>Clients</i></div><div><b>15+</b><i>Years</i></div></div>`;
-    h += `<div class="txt" style="top:1230px;font-family:'Sora';font-weight:700;font-size:54px">ioceane.com</div>`;
-    h += `<div class="txt mono" style="top:1320px;color:rgba(255,255,255,.75);font-size:26px;letter-spacing:.14em">WhatsApp ${esc(R.whatsapp)}</div>`;
-    h += `<div class="txt" style="top:1450px"><span class="kw" style="font-size:46px;padding:20px 40px">Comment “${esc(R.keyword)}”</span></div>`;
+    // one centred column, so a tall stacked logo pushes everything down instead of overlapping
+    h += `<div class="endcol" style="position:absolute;left:0;right:0;top:0;bottom:120px;display:flex;flex-direction:column;align-items:center;justify-content:center">` +
+      `<div class="lockup" style="position:relative;top:auto">${R.client_logo_dark ? `<div class="cream">${cl}</div>` : `<div>${cl}</div>`}<div class="lx"></div><div><img src="io_logo.png" style="height:${R.io_lockup_h}px"></div></div>` +
+      `<div class="mono" style="margin-top:60px;color:rgba(255,255,255,.85);font-size:28px;letter-spacing:.22em">Strategy · Content · Ads · Websites</div>` +
+      `<div class="trio" style="position:relative;left:auto;right:auto;width:860px;margin-top:70px"><div><b>150+</b><i>Projects</i></div><div><b>120+</b><i>Clients</i></div><div><b>15+</b><i>Years</i></div></div>` +
+      `<div style="margin-top:90px;font-family:'Sora';font-weight:700;font-size:54px">ioceane.com</div>` +
+      `<div class="mono" style="margin-top:20px;color:rgba(255,255,255,.75);font-size:26px;letter-spacing:.14em">WhatsApp ${esc(R.whatsapp)}</div>` +
+      `<div style="margin-top:60px"><span class="kw" style="font-size:46px;padding:20px 40px">Comment “${esc(R.keyword)}”</span></div></div>`;
   }
   d.innerHTML = h; host.appendChild(d); s.el = d;
 });
+// HUD content: the chapters to come, as a case file
+const CH = R.scenes.filter(s => s.type === 'chapter');
+$('#iohud').innerHTML = `<div class="k">iOceane case file</div><div class="n">${esc(R.client)}</div>` + CH.map((c, i) => `<div class="st"><i>${String(i + 1).padStart(2, '0')}</i><span style="width:330px">${esc((c.label || '').replace(/^\d+\s*·\s*/, ''))}</span><b><u id="hu${i}"></u></b></div>`).join('');
 const sceneAt = t => { let k = 0; R.scenes.forEach((s, i) => { if (t >= s.t0) k = i; }); return k; };
 
 // seam position over time: eased move into each scene's target, starting 0.25 s before the scene
 function seamAt(t) {
   let y = target(R.scenes[0].world);
   for (const s of R.scenes) {
-    const to = s.type === 'end' ? (LAY === 'alternate' ? -0.04 : -0.06) : target(s.world);
+    const to = s.type === 'end' ? (LAY === 'alternate' ? -0.04 : -(Math.abs(TILT) / 2 + 60) / H) : target(s.world);   // clear the frame fully, even for a steep cut
     const st = s.t0 - .25, dur = s.type === 'end' ? 1.1 : .7;
     if (t >= st) y = y + (to - y) * ease((t - st) / dur);
   }
@@ -185,6 +199,13 @@ window.render = function (t) {
   $('#shade').style.background = lightClient ? 'linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.55))' : 'radial-gradient(ellipse 120% 70% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.25))';
   $('#shade').style.opacity = 1;
   // pill
+  { // HUD: visible in the iOceane half during client-world scenes; bars scan in like a loading case file
+    const hud = $('#iohud'), cur = R.scenes[k], show = LAY !== 'alternate' && cur.world === 'client' && CH.length;
+    const nx = R.scenes[k + 1], t1 = nx ? nx.t0 : 1e9;
+    hud.style.opacity = show ? clamp((t - cur.t0 + .1) / .4) * (1 - clamp((t - t1 + .15) / .25)) : 0;
+    const iTop0 = Math.max(yp - TILT / 2, yp + TILT / 2) + 40; hud.style.top = Math.round((iTop0 + H - 110) / 2 - hud.offsetHeight / 2) + 'px';
+    CH.forEach((c, i) => { $('#hu' + i).style.transform = `scaleX(${clamp((t - 1.2 - i * 1.4) / 2.4) * .35})`; });
+  }
   const pill = $('#pill'), endS = R.scenes[R.scenes.length - 1];
   pill.style.opacity = clamp((t - .3) / .5) * (1 - clamp((t - endS.t0) / .4));
   // regions (px)

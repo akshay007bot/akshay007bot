@@ -44,7 +44,7 @@ for i, (l, m) in enumerate(zip(lines, marks)):
     n = len(toks); size = 132 if n <= 4 else 112 if n <= 7 else 92 if n <= 11 else 78
     if l['type'] == 'chapter': size = min(size, 84)
     sc = {k: v for k, v in l.items() if k not in ('vo', 'pause', 'text', 'accent')}
-    sc.update({'t0': round(t0, 3), 'words': out, 'size': l.get('size', size), 'photo': photo_i})
+    sc.update({'t0': round(t0, 3), 'words': out, 'size': l.get('size', size), 'photo': l.get('photo', photo_i)})
     if l['world'] != 'io' and l['type'] != 'chapter': photo_i += 1
     scenes.append(sc)
 end_t0 = round(vo_end + .4, 2); DUR = round(end_t0 + 3.4, 2)
@@ -81,18 +81,19 @@ if not (a.reuse_audio and os.path.exists(f'{AU}/music.wav')):
 if os.path.exists(OV): shutil.rmtree(OV)
 shutil.copytree(f'{LIB}/template', OV)
 shutil.copy(f'{ROOT}/assets/ioceane_logo_white_trim.png', f'{OV}/io_logo.png')
-for f in prep.get('photos', []) + list(prep.get('shots', {}).values()) + ([prep['client_logo']] if prep.get('client_logo') else []):
+for f in prep.get('photos', []) + prep.get('extra', []) + list(prep.get('shots', {}).values()) + ([prep['client_logo']] if prep.get('client_logo') else []):
     os.makedirs(os.path.dirname(f'{OV}/{f}'), exist_ok=True); shutil.copy(f'{W}/assets/{f}', f'{OV}/{f}')
 # equal visual size for the two logos: match area, cap width/height
 lw, lh = prep.get('client_logo_size') or (400, 200); asp = lw / lh
 io_h = 110; io_w = io_h * 3.6  # iOceane wordmark aspect ~3.6
 target_area = io_w * io_h
 ch = min(230, max(90, (target_area / asp) ** .5)); cw = ch * asp
+if asp < 1.4: ch = 300; cw = ch * asp   # square / stacked marks need more height to look as big as a wordmark
 if cw > 430: cw = 430; ch = cw / asp
 data = {**reel, 'palette': pal, 'client_font': reel.get('client_font') or prep.get('client_font') or 'Playfair Display',
         'scenes': scenes, 'photos': prep.get('photos', []), 'shots': prep.get('shots', {}),
         'client_logo': prep.get('client_logo') or 'io_logo.png', 'client_logo_dark': prep.get('client_logo_dark', False),
-        'client_logo_pill_h': round(min(46, 300 / asp) if asp > 1 else 52), 'lockup_style': f'width:{round(cw)}px;height:{round(ch)}px;object-fit:contain',
+        'client_logo_pill_h': round(min(46, 300 / asp) if asp > 1.4 else 74), 'lockup_style': f'width:{round(cw)}px;height:{round(ch)}px;object-fit:contain',
         'io_lockup_h': io_h, 'duration': DUR}
 data.pop('lines', None); data.pop('caption', None)
 open(f'{OV}/reel_data.js', 'w').write('window.REEL=' + json.dumps(data, ensure_ascii=False) + ';')
