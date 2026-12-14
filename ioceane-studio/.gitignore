@@ -3,3 +3,6 @@ work/
 __pycache__/
 motion/reels/
 motion/img/
+# per-client film configs + specs hold client contact details (like pack/)
+motion/films/
+__pycache__/
