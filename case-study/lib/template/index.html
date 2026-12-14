@@ -65,6 +65,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;
 .trio b{display:block;font-family:'Sora';font-weight:800;font-size:60px;background:var(--io);-webkit-background-clip:text;background-clip:text;color:transparent}
 .trio i{font-style:normal;font-family:'JetBrains Mono';font-size:19px;letter-spacing:.2em;color:rgba(255,255,255,.7)}
 .sc{position:absolute;inset:0;opacity:0;z-index:10}
+/* cinematic layers */
+#client .ph .d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+#steam{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+#steam i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 68%);filter:blur(26px);will-change:transform,opacity}
+.bar{position:absolute;left:0;right:0;height:150px;background:#000;z-index:18}
+#leak{position:absolute;inset:-200px;z-index:17;mix-blend-mode:screen;pointer-events:none;opacity:0}
+.cine .big{letter-spacing:.04em}
 /* iOceane HUD: fills the iOceane half while the client's world tells the story */
 #iohud{position:absolute;left:90px;right:90px;z-index:9;opacity:0}
 #iohud .k{font-family:'JetBrains Mono';font-size:22px;letter-spacing:.26em;text-transform:uppercase;color:var(--mint)}
@@ -75,10 +82,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;
 #iohud .st b u{position:absolute;inset:0;background:var(--io);transform-origin:left;transform:scaleX(0)}
 </style></head><body>
 <div class="layer" id="io"><div class="grid" id="iogrid"></div><div class="g1" id="g1"></div><div class="g2" id="g2"></div></div>
-<div class="layer" id="client"><div id="photos"></div><div class="shade" id="shade"></div></div>
+<div class="layer" id="client"><div id="photos"></div><div class="shade" id="shade"></div><div id="steam"></div></div>
 <div id="seam"></div>
 <div id="scenes"></div>
 <div id="iohud"></div>
+<div id="leak"></div><div class="bar" id="barT" style="top:0"></div><div class="bar" id="barB" style="bottom:0"></div>
 <div id="pill"></div>
 <script>
 const R = window.REEL, W = 1080, H = 1920;
@@ -101,7 +109,17 @@ const target = w => LAY === 'alternate' ? ({ client: 1.04, io: -0.04, both: .5 }
 
 // ---- photos (client world) ----
 const P = R.photos.length ? R.photos : [];
-P.forEach((src, i) => { const d = document.createElement('div'); d.className = 'ph'; d.id = 'ph' + i; d.style.backgroundImage = `url('${src}')`; $('#photos').appendChild(d); });
+const DEP = R.depth || {};
+P.forEach((src, i) => {
+  const d = document.createElement('div'); d.className = 'ph'; d.id = 'ph' + i;
+  if (DEP[i]) d.innerHTML = `<img class="d bg" src="${DEP[i].bg}"><img class="d fg" src="${DEP[i].fg}">`;   // 2.5D: background + cut-out subject
+  else d.style.backgroundImage = `url('${src}')`;
+  $('#photos').appendChild(d);
+});
+// steam: soft puffs rising from a point per photo (R.steam = {photoIndex: [x%, y%]}), deterministic in t
+const STEAM = R.steam || {}, NP = 22;
+for (let j = 0; j < NP; j++) { const e = document.createElement('i'); e.id = 'st' + j; $('#steam').appendChild(e); }
+const rnd = j => { const x = Math.sin(j * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 // ---- pill ----
 const clogo = `<img src="${R.client_logo}" style="height:${R.client_logo_pill_h}px">`;
@@ -147,6 +165,7 @@ R.scenes.forEach((s, k) => {
     // one centred column, so a tall stacked logo pushes everything down instead of overlapping
     h += `<div class="endcol" style="position:absolute;left:0;right:0;top:0;bottom:120px;display:flex;flex-direction:column;align-items:center;justify-content:center">` +
       `<div class="lockup" style="position:relative;top:auto">${R.client_logo_dark ? `<div class="cream">${cl}</div>` : `<div>${cl}</div>`}<div class="lx"></div><div><img src="io_logo.png" style="height:${R.io_lockup_h}px"></div></div>` +
+      (s.tagline ? `<div class="tag" style="margin-top:56px;font-family:'Sora';font-weight:600;font-size:50px;letter-spacing:-.01em;text-align:center;max-width:900px">${esc(s.tagline)}</div>` : '') +
       `<div class="mono" style="margin-top:60px;color:rgba(255,255,255,.85);font-size:28px;letter-spacing:.22em">Strategy · Content · Ads · Websites</div>` +
       `<div class="trio" style="position:relative;left:auto;right:auto;width:860px;margin-top:70px"><div><b>150+</b><i>Projects</i></div><div><b>120+</b><i>Clients</i></div><div><b>15+</b><i>Years</i></div></div>` +
       `<div style="margin-top:90px;font-family:'Sora';font-weight:700;font-size:54px">ioceane.com</div>` +
@@ -161,11 +180,14 @@ $('#iohud').innerHTML = `<div class="k">iOceane case file</div><div class="n">${
 const sceneAt = t => { let k = 0; R.scenes.forEach((s, i) => { if (t >= s.t0) k = i; }); return k; };
 
 // seam position over time: eased move into each scene's target, starting 0.25 s before the scene
+const FULL = (Math.abs(TILT) / 2 + 80) / H;
+const tgt = s => s.full ? 1 + FULL : target(s.world);   // full: the client world fills the frame (cold open)
 function seamAt(t) {
-  let y = target(R.scenes[0].world);
+  let y = tgt(R.scenes[0]);
   for (const s of R.scenes) {
-    const to = s.type === 'end' ? (LAY === 'alternate' ? -0.04 : -(Math.abs(TILT) / 2 + 60) / H) : target(s.world);   // clear the frame fully, even for a steep cut
-    const st = s.t0 - .25, dur = s.type === 'end' ? 1.1 : .7;
+    const to = s.type === 'end' ? (LAY === 'alternate' ? -0.04 : -(Math.abs(TILT) / 2 + 60) / H) : tgt(s);   // clear the frame fully, even for a steep cut
+    const prevFull = R.scenes[R.scenes.indexOf(s) - 1] && R.scenes[R.scenes.indexOf(s) - 1].full;
+    const st = s.t0 - .25, dur = s.type === 'end' ? 1.1 : prevFull && !s.full ? .45 : .7;   // the first slash cuts in fast
     if (t >= st) y = y + (to - y) * ease((t - st) / dur);
   }
   return y;
@@ -191,7 +213,16 @@ window.render = function (t) {
   const k = sceneAt(t);
   if (P.length) {
     P.forEach((_, i) => { $('#ph' + i).style.opacity = 0; });
-    const showPh = (idx, op, tt) => { const e = $('#ph' + (idx % P.length)); e.style.opacity = Math.max(+e.style.opacity, op); e.style.transform = `scale(${1.06 + .07 * clamp(tt / 6)}) translate(${(idx % 2 ? -1 : 1) * 14 * clamp(tt / 6)}px,0)`; };
+    const showPh = (idx, op, tt) => {
+      const i = idx % P.length, e = $('#ph' + i), p = clamp(tt / 7), dir = i % 2 ? -1 : 1;
+      e.style.opacity = Math.max(+e.style.opacity, op);
+      if (DEP[i]) {   // dolly: background drifts slowly, the food pushes toward camera faster (always covers its own spot)
+        e.style.transform = 'none';
+        e.querySelector('.bg').style.transform = `scale(${1.05 + .035 * p}) translate(${dir * 10 * p}px,0)`;
+        e.querySelector('.fg').style.transform = `scale(${1.05 + .11 * p}) translate(${dir * 10 * p}px,${-6 * p}px)`;
+        e.querySelector('.fg').style.transformOrigin = '50% 62%';
+      } else e.style.transform = `scale(${1.06 + .07 * p}) translate(${dir * 14 * p}px,0)`;
+    };
     const s = R.scenes[k], fade = clamp((t - s.t0) / .6);
     showPh(s.photo, 1, t - s.t0);
     if (k > 0 && fade < 1) showPh(R.scenes[k - 1].photo, 1 - fade, t - R.scenes[k - 1].t0);
@@ -199,8 +230,30 @@ window.render = function (t) {
   $('#shade').style.background = lightClient ? 'linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.55))' : 'radial-gradient(ellipse 120% 70% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.25))';
   $('#shade').style.opacity = 1;
   // pill
+  { // steam over the current photo, if it has a source point
+    const cur = R.scenes[k], sp = STEAM[cur.photo % Math.max(1, P.length)], sop = sp ? clamp((t - cur.t0 + .2) / .6) : 0;
+    for (let j = 0; j < NP; j++) {
+      const e = $('#st' + j), life = 5 + rnd(j) * 3, ph = ((t + rnd(j + 9) * life) % life) / life;   // 0..1 through each puff's life
+      const sz = 160 + ph * 520, x = sp ? sp[0] / 100 * W + (rnd(j + 3) - .5) * 160 + Math.sin(t * .6 + j) * 50 * ph : 0;
+      const yy = sp ? sp[1] / 100 * H - ph * 760 : 0;
+      e.style.width = e.style.height = sz + 'px';
+      e.style.transform = `translate(${x - sz / 2}px,${yy - sz / 2}px)`;
+      e.style.opacity = sop * Math.sin(Math.PI * ph) * .32;
+    }
+  }
+  { // letterbox bars while the cold open is full-frame; they slide away as the slash cuts in
+    const firstCut = (R.scenes.find(s => !s.full) || { t0: 0 }).t0, has = R.scenes[0].full;
+    const p = has ? 1 - ease((t - firstCut + .2) / .5) : 0;
+    $('#barT').style.transform = `translateY(${-150 * (1 - p)}px)`; $('#barB').style.transform = `translateY(${150 * (1 - p)}px)`;
+  }
+  { // light leak: a warm flare sweeps across on every cut
+    let v = 0, xx = 0;
+    R.scenes.forEach((s, i) => { if (!i) return; const d = (t - s.t0 + .1) / .45; if (d > -1 && d < 2.2) { const g = Math.exp(-d * d * 1.6) * (d > 0 ? Math.exp(-d) : 1); if (g > v) { v = g; xx = (i % 2 ? -1 : 1) * (d * 700 - 300); } } });
+    const lk = $('#leak'); lk.style.opacity = v * .55;
+    lk.style.background = `radial-gradient(ellipse 50% 30% at ${50 + xx / 14}% 45%, ${R.palette.client_accent}88, rgba(255,140,60,.25) 45%, transparent 70%)`;
+  }
   { // HUD: visible in the iOceane half during client-world scenes; bars scan in like a loading case file
-    const hud = $('#iohud'), cur = R.scenes[k], show = LAY !== 'alternate' && cur.world === 'client' && CH.length;
+    const hud = $('#iohud'), cur = R.scenes[k], show = LAY !== 'alternate' && cur.world === 'client' && !cur.full && CH.length;
     const nx = R.scenes[k + 1], t1 = nx ? nx.t0 : 1e9;
     hud.style.opacity = show ? clamp((t - cur.t0 + .1) / .4) * (1 - clamp((t - t1 + .15) / .25)) : 0;
     const iTop0 = Math.max(yp - TILT / 2, yp + TILT / 2) + 40; hud.style.top = Math.round((iTop0 + H - 110) / 2 - hud.offsetHeight / 2) + 'px';
@@ -217,7 +270,12 @@ window.render = function (t) {
     if (op <= 0) return;
     e.querySelectorAll('[data-anchor]').forEach(el => {
       const an = el.dataset.anchor;
-      if (an === 'client') setRegion(el, LAY === 'alternate' && s.world === 'client' ? 260 : cTop, LAY === 'alternate' && s.world === 'client' ? H - 260 : cBot);
+      if (an === 'client' && s.full) {   // cold open: big type in the lower third, tracking in slowly
+        setRegion(el, H * .56, H - 230);
+        const pr = clamp((t - s.t0) / Math.max(1, t1 - s.t0));
+        el.style.letterSpacing = (.06 - .08 * eout(pr)) + 'em';
+      }
+      else if (an === 'client') setRegion(el, LAY === 'alternate' && s.world === 'client' ? 260 : cTop, LAY === 'alternate' && s.world === 'client' ? H - 260 : cBot);
       else if (an === 'io') {
         if (s.type === 'proof' && s.facts && s.facts.length) setRegion(el, iTop, iTop + (iBot - iTop) * .55);
         else if (s.type === 'intro') setRegion(el, iTop, iBot);
@@ -254,6 +312,7 @@ window.render = function (t) {
     if (s.type === 'end') {
       const p = eout((t - s.t0 - .2) / .8);
       e.querySelector('.lockup').style.transform = `translateY(${(1 - p) * 60}px)`; e.querySelector('.lockup').style.opacity = p;
+      const tg = e.querySelector('.tag'); if (tg) { const q = eout((t - s.t0 - .6) / .7); tg.style.opacity = q; tg.style.transform = `translateY(${(1 - q) * 30}px)`; tg.style.letterSpacing = `${.08 - .09 * q}em`; }
     }
   });
 };

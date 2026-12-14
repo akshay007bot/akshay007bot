@@ -19,22 +19,26 @@
  "client_font": "Archivo",
  "lines": [
   {
-   "pause": 0.3,
+   "pause": 0.55,
    "type": "hook",
    "world": "client",
    "vo": "Healthy food has an image problem.",
    "accent": [
     "problem."
-   ]
+   ],
+   "photo": 2,
+   "full": true
   },
   {
-   "pause": 0.45,
+   "pause": 0.6,
    "type": "line",
    "world": "client",
    "vo": "It rarely looks like something you crave.",
    "accent": [
     "crave."
-   ]
+   ],
+   "photo": 4,
+   "full": true
   },
   {
    "pause": 0.3,
@@ -58,7 +62,8 @@
      "suffix": "",
      "label": "Day plan"
     }
-   ]
+   ],
+   "photo": 3
   },
   {
    "pause": 0.45,
@@ -68,7 +73,8 @@
    "vo": "On a delivery app, they had seconds to stand out.",
    "accent": [
     "seconds"
-   ]
+   ],
+   "photo": 0
   },
   {
    "pause": 0.2,
@@ -78,7 +84,7 @@
    "vo": "So we built a bold identity. Black, red, and pure energy.",
    "device": "laptop",
    "scroll": 0.0,
-   "photo": 4
+   "photo": 1
   },
   {
    "pause": 0.2,
@@ -99,7 +105,7 @@
    "device": "phone",
    "shot": "menu_bowls.jpg",
    "scroll": 0.0,
-   "photo": 0
+   "photo": 3
   },
   {
    "pause": 0.45,
@@ -109,7 +115,7 @@
    "vo": "Then subscriptions and a franchise page, so the brand can scale.",
    "device": "laptop",
    "scroll": 0.62,
-   "photo": 3
+   "photo": 1
   },
   {
    "pause": 0.3,
@@ -130,7 +136,13 @@
    "accent": [
     "tastes?"
    ],
-   "photo": 1
+   "photo": 2
+  },
+  {
+   "pause": 0.3,
+   "type": "end",
+   "world": "both",
+   "vo": "Eye-Ocean. We make it look that good."
   }
  ],
  "caption": {
@@ -162,5 +174,21 @@
   "The hero and wrap photos come from alphaeats.in; confirm they're licensed for reuse (they may be stock images).",
   "WhatsApp +91 90199 31101 is correct.",
   "Someone replies to every \"HUNGRY\" comment."
- ]
+ ],
+ "cinematic": true,
+ "music_bpm": 84,
+ "steam": {
+  "0": [
+   35,
+   98
+  ],
+  "2": [
+   36,
+   56
+  ],
+  "3": [
+   50,
+   24
+  ]
+ }
 }
