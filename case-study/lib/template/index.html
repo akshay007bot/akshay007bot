@@ -28,10 +28,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;
 .w{display:inline-block;will-change:transform,opacity,filter;margin:0 .12em}
 .acc{font-style:italic}
 .cw .acc{color:var(--cacc-hi)}
-.iw .acc{background:var(--io);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
-.mono{font-family:'JetBrains Mono',monospace;font-weight:500;text-transform:uppercase;letter-spacing:.26em;font-size:26px}
+.iw .acc{background:var(--io);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500;text-transform:uppercase;letter-spacing:.22em;font-size:30px}
 .cw .mono{display:inline-block;background:var(--cbg);color:var(--cacc);padding:12px 22px;border-radius:8px;letter-spacing:.22em} .iw .mono{color:var(--mint)}
-.ink-dark{color:var(--cink)} .ink-light{color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+.ink-dark{color:var(--cink)} .ink-light{color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.75),0 4px 18px rgba(0,0,0,.6),0 8px 50px rgba(0,0,0,.55)}
 /* pill */
 #pill{position:absolute;left:50%;top:70px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;padding:18px 36px;border-radius:70px;background:rgba(14,16,20,.78);border:1px solid rgba(255,255,255,.16);white-space:nowrap;z-index:20}
 #pill .chipbg{display:flex;align-items:center;border-radius:40px;padding:6px 14px}
@@ -53,7 +53,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;
 .stats b{display:block;font-weight:800;font-size:118px;letter-spacing:-.05em;line-height:1}
 .iw .stats b{font-family:'Sora';background:var(--io);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cw .stats b{font-family:var(--cfont);color:var(--cacc)}
-.stats i{font-style:normal;display:block;margin-top:14px;font-size:22px}
+.stats i{font-style:normal;display:block;margin-top:14px;font-size:26px}
 /* keyword chip */
 .kw{display:inline-block;padding:26px 54px;border-radius:80px;background:var(--io);color:#06121a;font-family:'Sora';font-weight:800;font-size:72px;letter-spacing:-.01em;box-shadow:0 0 80px rgba(0,252,168,.35)}
 /* end card */
@@ -63,7 +63,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;
 .cream{background:#F7F3EA;border-radius:26px;padding:18px 26px}
 .trio{position:absolute;left:110px;right:110px;display:flex;justify-content:space-between;text-align:center}
 .trio b{display:block;font-family:'Sora';font-weight:800;font-size:60px;background:var(--io);-webkit-background-clip:text;background-clip:text;color:transparent}
-.trio i{font-style:normal;font-family:'JetBrains Mono';font-size:19px;letter-spacing:.2em;color:rgba(255,255,255,.7)}
+.trio i{font-style:normal;font-family:'JetBrains Mono';font-size:24px;letter-spacing:.16em;color:rgba(255,255,255,.88)}
 .sc{position:absolute;inset:0;opacity:0;z-index:10}
 /* cinematic layers */
 #client .ph .d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
@@ -74,10 +74,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;
 .cine .big{letter-spacing:.04em}
 /* iOceane HUD: fills the iOceane half while the client's world tells the story */
 #iohud{position:absolute;left:90px;right:90px;z-index:9;opacity:0}
-#iohud .k{font-family:'JetBrains Mono';font-size:22px;letter-spacing:.26em;text-transform:uppercase;color:var(--mint)}
+#iohud .k{font-family:'JetBrains Mono';font-size:27px;letter-spacing:.26em;text-transform:uppercase;color:var(--mint)}
 #iohud .n{font-family:'Sora';font-weight:700;font-size:54px;letter-spacing:-.03em;margin:14px 0 34px}
-#iohud .st{display:flex;align-items:center;gap:22px;margin:16px 0;font-family:'JetBrains Mono';font-size:21px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-#iohud .st i{font-style:normal;width:44px;color:rgba(255,255,255,.35)}
+#iohud .st{display:flex;align-items:center;gap:22px;margin:16px 0;font-family:'JetBrains Mono';font-size:25px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+#iohud .st i{font-style:normal;width:50px;color:rgba(255,255,255,.6)}
 #iohud .st b{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
 #iohud .st b u{position:absolute;inset:0;background:var(--io);transform-origin:left;transform:scaleX(0)}
 </style></head><body>
@@ -142,10 +142,10 @@ R.scenes.forEach((s, k) => {
       (s.label ? `<div style="margin-bottom:34px"><span class="mono">${esc(s.label)}</span></div>` : '') + words(s) + `</div></div>`;
   } else if (s.type === 'intro') {
     h += `<div class="cw"><div class="txt" data-anchor="client" style="font-family:var(--cfont);font-weight:700;font-size:84px;letter-spacing:-.01em"><span class="${lightClient ? 'ink-dark' : 'ink-light'}">${words(s)}</span>` +
-      (s.sub ? `<div style="margin-top:30px"><span class="mono" style="font-size:24px">${esc(s.sub)}</span></div>` : '') + `</div></div>`;
+      (s.sub ? `<div style="margin-top:30px"><span class="mono" style="font-size:30px">${esc(s.sub)}</span></div>` : '') + `</div></div>`;
     if (s.facts && s.facts.length) {
       h += `<div class="iw"><div class="stats" data-anchor="io" style="height:200px">` + s.facts.map((f, j) =>
-        `<div><b data-n="${f.n}" data-suf="${esc(f.suffix || '')}" data-t="${s.t0 + .5 + j * .35}">0</b><i class="mono" style="color:rgba(255,255,255,.75);font-size:21px">${esc(f.label)}</i></div>`).join('') + `</div></div>`;
+        `<div><b data-n="${f.n}" data-suf="${esc(f.suffix || '')}" data-t="${s.t0 + .5 + j * .35}">0</b><i class="mono" style="color:rgba(255,255,255,.9);font-size:26px">${esc(f.label)}</i></div>`).join('') + `</div></div>`;
     }
   } else if (s.type === 'chapter') {
     h += `<div class="iw"><div class="txt big ink-light" data-anchor="io" style="font-size:${size}px"><div class="chap mono" style="margin-bottom:30px"><i></i>${esc(s.label)}</div><br>${words(s)}</div></div>`;
@@ -155,7 +155,7 @@ R.scenes.forEach((s, k) => {
   } else if (s.type === 'proof') {
     h += `<div class="iw"><div class="txt big ink-light" data-anchor="io" style="font-size:${size}px">` + (s.label ? `<div class="mono" style="margin-bottom:30px">${esc(s.label)}</div>` : '') + words(s) + `</div>`;
     if (s.facts && s.facts.length) h += `<div class="stats" data-anchor="io2" style="height:200px">` + s.facts.map((f, j) =>
-      `<div><b data-n="${f.n}" data-suf="${esc(f.suffix || '')}" data-pre="${esc(f.prefix || '')}" data-t="${s.t0 + .3 + j * .4}">0</b><i class="mono" style="color:rgba(255,255,255,.75);font-size:21px">${esc(f.label)}</i></div>`).join('') + `</div>`;
+      `<div><b data-n="${f.n}" data-suf="${esc(f.suffix || '')}" data-pre="${esc(f.prefix || '')}" data-t="${s.t0 + .3 + j * .4}">0</b><i class="mono" style="color:rgba(255,255,255,.9);font-size:26px">${esc(f.label)}</i></div>`).join('') + `</div>`;
     h += `</div>`;
   } else if (s.type === 'cta') {
     h += `<div class="cw"><div class="txt big ${lightClient ? 'ink-dark' : 'ink-light'}" data-anchor="client" style="font-size:${size}px">${words(s)}</div></div>`;
@@ -227,7 +227,9 @@ window.render = function (t) {
     showPh(s.photo, 1, t - s.t0);
     if (k > 0 && fade < 1) showPh(R.scenes[k - 1].photo, 1 - fade, t - R.scenes[k - 1].t0);
   }
-  $('#shade').style.background = lightClient ? 'linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.55))' : 'radial-gradient(ellipse 120% 70% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.25))';
+  $('#shade').style.background = lightClient ? 'linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.55))'
+    : R.scenes[k].full ? 'linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.72) 62%,rgba(0,0,0,.85) 100%)'
+    : 'linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.62) 24%,rgba(0,0,0,.3) 42%,rgba(0,0,0,.2) 100%)';
   $('#shade').style.opacity = 1;
   // pill
   { // steam over the current photo, if it has a source point
@@ -238,7 +240,8 @@ window.render = function (t) {
       const yy = sp ? sp[1] / 100 * H - ph * 760 : 0;
       e.style.width = e.style.height = sz + 'px';
       e.style.transform = `translate(${x - sz / 2}px,${yy - sz / 2}px)`;
-      e.style.opacity = sop * Math.sin(Math.PI * ph) * .32;
+      const z0 = cur.full ? H * .5 : 0, z1 = cur.full ? H : 660, dz = yy < z0 ? z0 - yy : yy > z1 ? yy - z1 : 0;   // keep steam out of the text zone
+      e.style.opacity = sop * Math.sin(Math.PI * ph) * .24 * clamp(dz / 380);
     }
   }
   { // letterbox bars while the cold open is full-frame; they slide away as the slash cuts in
