@@ -50,7 +50,7 @@ class Film:
     def starts(self):
         t, out = 0, []
         for s in self.shots:
-            if s['tin'] == 'dissolve' and out: t -= s['td']
+            if s['tin'] in ('dissolve', 'fadeblack', 'fadewhite') and out: t -= s['td']
             out.append(t); t += s['dur']
         return out, t
 
