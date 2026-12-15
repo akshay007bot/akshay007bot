@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Meta Ads replica</title>
+<link rel="stylesheet" href="meta.css">
+<script src="common.js"></script><script src="art.js"></script>
+</head><body>
+
+<!-- ============ Shared left rail (cloned per screen by JS) ============ -->
+<template id="rail-t">
+  <div class="rail"><div class="logo">∞</div>
+    <div class="ri" data-r="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg></div>
+    <div class="ri" data-r="ads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></div>
+    <div class="ri" data-r="ev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="14" r="2"/><path d="M7 16l4-6M13 10l4 3"/></svg></div>
+    <div class="ri" data-r="aud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M21 20c0-3-1.5-5-4-5.6"/></svg></div>
+    <div class="ri" data-r="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+    <div class="ri" data-r="biz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div>
+  </div>
+</template>
+
+<!-- ================= BUSINESS PORTFOLIO: create ================= -->
+<div class="screen" id="s-bizcreate">
+  <div class="rail-slot" data-on="home"></div>
+  <div class="main">
+    <div class="top"><h1>Meta Business Suite</h1><div class="sp"></div><span class="muted">business.facebook.com</span></div>
+    <div style="padding:40px 60px;display:flex;gap:30px">
+      <div class="card" style="flex:1;padding:40px">
+        <h2 style="font-size:28px;margin-bottom:10px">Manage your business in one place</h2>
+        <p class="muted" style="font-size:16px;line-height:1.5;max-width:560px">A business portfolio keeps your Facebook Page, Instagram account, ad accounts, pixels and payment methods together, with permissions for your team.</p>
+        <div style="margin-top:26px"><span class="btn blue big" id="biz-start" onclick="show('m-biz')">Create a business portfolio</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="overlay hide" id="m-biz"><div class="modal" style="width:560px">
+    <div class="mhd">Create a business portfolio<span class="x">×</span></div>
+    <div class="mbd">
+      <p class="muted">Your business portfolio name should match your public business name.</p>
+      <label class="lb">Business portfolio name</label><input class="inp" id="biz-name" data-bind="bizName" placeholder="e.g. Bloom Kurtis">
+      <label class="lb">Your name</label><div class="field-row"><input class="inp" id="biz-first" placeholder="First name"><input class="inp" id="biz-last" placeholder="Surname"></div>
+      <label class="lb">Business email</label><input class="inp" id="biz-email" placeholder="name@yourbusiness.com">
+      <p class="muted small" style="margin-top:10px">We'll send a confirmation link to this email address.</p>
+    </div>
+    <div class="mft"><span class="btn">Cancel</span><span class="btn blue" id="biz-submit" onclick="go('biz')">Create</span></div>
+  </div></div>
+</div>
+
+<!-- ================= BUSINESS SETTINGS ================= -->
+<div class="screen" id="s-biz">
+  <div class="rail-slot" data-on="biz"></div>
+  <div class="main">
+    <div class="top"><h1>Business settings</h1><span class="pill" data-text="bizName">Bloom Kurtis</span><div class="sp"></div><span class="muted">Business portfolio ID: 7718 2049 5530</span></div>
+    <div style="flex:1;display:flex;min-height:0">
+      <div class="biznav">
+        <div class="bh">Users</div><div class="bi">People</div><div class="bi">Partners</div><div class="bi">System users</div>
+        <div class="bh">Accounts</div><div class="bi" id="bn-pages" onclick="S.bz='pages';refresh()">Pages</div><div class="bi on" id="bn-adacc">Ad accounts</div><div class="bi">Instagram accounts</div><div class="bi">WhatsApp accounts</div>
+        <div class="bh">Data sources</div><div class="bi">Datasets and pixels</div><div class="bi">Catalogues</div><div class="bi">Domains</div>
+        <div class="bh">Billing and payments</div><div class="bi" id="bn-pay" onclick="go('pay')">Payment methods</div>
+      </div>
+      <div style="flex:1;padding:22px;display:flex;gap:18px">
+        <div class="card" style="width:440px;padding:0;align-self:flex-start">
+          <div style="display:flex;align-items:center;padding:16px 18px;border-bottom:1px solid #dadde1"><b style="font-size:18px">Ad accounts</b><div class="sp"></div>
+            <div class="dd" id="biz-add" style="min-width:0;background:#0a66ff;color:#fff;border-color:#0a66ff" onclick="openDD(this,event)"><span class="val">+ Add</span>
+              <div class="menu" style="left:auto;right:0;color:#1c2b33">
+                <div class="opt-i">Add an ad account<small>Add an ad account you already own.</small></div>
+                <div class="opt-i">Request access to an ad account<small>Use another business's ad account.</small></div>
+                <div class="opt-i" id="add-new-acc" onclick="closeDD();event.stopPropagation();show('m-adacc')">Create a new ad account<small>Make a new ad account for this business portfolio.</small></div>
+              </div></div></div>
+          <div style="padding:14px 18px" class="muted" data-show="!accDone">No ad accounts yet.</div>
+          <div id="acc-row" data-show="accDone" style="padding:14px 18px;background:#e7f0ff;display:flex;gap:12px;align-items:center">
+            <div class="ico" style="width:36px;height:36px;border-radius:8px;background:#0a66ff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700">A</div>
+            <div><b data-text="accName">Bloom Kurtis Ads</b><div class="muted small">ID: 3048 6612 0941 · INR · Asia/Kolkata</div></div></div>
+        </div>
+        <div class="card" style="flex:1;align-self:flex-start" data-show="accDone">
+          <h3 data-text="accName">Bloom Kurtis Ads</h3><div class="muted">Owned by: Bloom Kurtis · Ad account ID: 3048 6612 0941</div>
+          <div style="display:flex;gap:10px;margin:16px 0"><span class="btn">Assign partners</span><span class="btn">Add people</span><span class="btn blue">Open in Ads Manager</span></div>
+          <table class="tbl"><tr><th>People</th><th>Access</th></tr><tr><td>Akshay (you)</td><td>Full control · Manage ad account</td></tr></table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="overlay hide" id="m-adacc"><div class="modal" style="width:600px">
+    <div class="mhd">Create a new ad account<span class="x">×</span></div>
+    <div class="mbd">
+      <label class="lb" style="margin-top:0">Ad account name</label><input class="inp" id="aa-name" data-bind="accName" placeholder="Ad account name">
+      <label class="lb">Time zone</label>
+      <div class="dd full" id="aa-tz" onclick="openDD(this,event)"><span class="val">(GMT-07:00) America/Los_Angeles</span><div class="menu">
+        <div class="opt-i">(GMT+04:00) Asia/Dubai</div><div class="opt-i" id="tz-ist" onclick="choose(event,this)">(GMT+05:30) Asia/Kolkata</div><div class="opt-i">(GMT+08:00) Asia/Singapore</div></div></div>
+      <label class="lb">Currency</label>
+      <div class="dd full" id="aa-cur" onclick="openDD(this,event)"><span class="val">US Dollar</span><div class="menu">
+        <div class="opt-i">US Dollar</div><div class="opt-i" id="cur-inr" onclick="choose(event,this)">Indian Rupee</div><div class="opt-i">Euro</div></div></div>
+      <div class="help">Time zone and currency can't be changed later. Choose the time zone where you check your reports, and the currency you'll pay in.</div>
+      <label class="lb">This ad account will be used for</label>
+      <div class="rad sel" data-g="aafor" data-v="mine" onclick="pick(this)">My business portfolio<small>Bloom Kurtis</small></div>
+      <div class="rad" data-g="aafor" data-v="client" onclick="pick(this)">Another business or client</div>
+    </div>
+    <div class="mft"><span class="btn">Cancel</span><span class="btn blue" id="aa-create" onclick="show('m-adacc',false);show('m-people')">Create</span></div>
+  </div></div>
+  <div class="overlay hide" id="m-people"><div class="modal" style="width:600px">
+    <div class="mhd">Add people to <span data-text="accName" style="margin-left:6px">Bloom Kurtis Ads</span><span class="x">×</span></div>
+    <div class="mbd">
+      <div style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eceef1"><div class="av" style="width:36px;height:36px">A</div><b>Akshay (you)</b></div>
+      <label class="lb">Access</label>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0"><div><b>Full control</b><div class="muted small">Manage ad account, campaigns, payments and permissions</div></div><span class="sw" id="pp-full" onclick="tog(this)"></span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0"><div><b>Partial access</b><div class="muted small">Create and manage ads only</div></div><span class="sw"></span></div>
+    </div>
+    <div class="mft"><span class="btn blue" id="pp-assign" onclick="S.accDone=true;show('m-people',false)">Assign</span></div>
+  </div></div>
+</div>
+
+<!-- ================= PAYMENT ================= -->
+<div class="screen" id="s-pay">
+  <div class="rail-slot" data-on="biz"></div>
+  <div class="main">
+    <div class="top"><h1>Payment settings</h1><span class="pill" data-text="accName">Bloom Kurtis Ads</span><div class="sp"></div></div>
+    <div style="padding:22px;display:flex;gap:18px;align-items:flex-start">
+      <div class="card" style="flex:1">
+        <h3>Payment methods</h3><div class="desc">Add a way to pay for your ads. In India you can use a card, UPI or net banking.</div>
+        <div data-show="!payDone" class="muted" style="padding:16px 0">No payment method added.</div>
+        <div data-show="payDone" style="display:flex;gap:12px;align-items:center;padding:14px;border:1px solid #dadde1;border-radius:8px;margin:12px 0"><div class="ico" style="width:44px;height:30px;border-radius:4px;background:#5f259f;color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center">UPI</div><div><b>UPI · akshay@okbank</b><div class="muted small">Prepaid funds · Default</div></div></div>
+        <span class="btn" id="pay-add" onclick="show('m-pay')"><span class="plus">+</span> Add payment method</span>
+      </div>
+      <div class="card" style="width:420px">
+        <h3>Prepaid funds</h3><div class="desc">Ads are paid from this balance. Add funds before your campaigns run.</div>
+        <div style="font-size:30px;font-weight:700;margin:10px 0" id="bal">₹0.00</div>
+        <span class="btn blue" id="pay-funds" onclick="show('m-funds')">Add funds</span>
+      </div>
+    </div>
+  </div>
+  <div class="overlay hide" id="m-pay"><div class="modal" style="width:560px">
+    <div class="mhd">Add payment method<span class="x">×</span></div>
+    <div class="mbd">
+      <div class="rad" data-g="paym" data-v="card" onclick="pick(this)">Credit or debit card<small>Visa, Mastercard, RuPay. Automatic payments.</small></div>
+      <div class="rad" id="pm-upi" data-g="paym" data-v="upi" onclick="pick(this)">UPI<small>Google Pay, PhonePe, Paytm and other UPI apps. Prepaid funds.</small></div>
+      <div class="rad" data-g="paym" data-v="nb" onclick="pick(this)">Net banking<small>Pay from your bank account. Prepaid funds.</small></div>
+      <div data-show="paym=upi"><label class="lb">UPI ID</label><input class="inp" id="pay-upi" placeholder="yourname@bank"></div>
+    </div>
+    <div class="mft"><span class="btn">Cancel</span><span class="btn blue" id="pay-save" onclick="S.payDone=true;show('m-pay',false)">Save</span></div>
+  </div></div>
+  <div class="overlay hide" id="m-funds"><div class="modal" style="width:520px">
+    <div class="mhd">Add funds<span class="x">×</span></div>
+    <div class="mbd"><label class="lb" style="margin-top:0">Amount</label><input class="inp" id="fund-amt" placeholder="₹"><p class="muted small" style="margin-top:8px">GST of 18% is added to your ad spend in India.</p></div>
+    <div class="mft"><span class="btn blue" id="fund-pay" onclick="$('#bal').textContent='₹'+$('#fund-amt').value.replace('₹','')+'.00';show('m-funds',false)">Pay with UPI</span></div>
+  </div></div>
+</div>
+
+<!-- ================= EVENTS MANAGER ================= -->
+<div class="screen" id="s-ev">
+  <div class="rail-slot" data-on="ev"></div>
+  <div class="main">
+    <div class="top"><h1>Events Manager</h1><span class="pill">Bloom Kurtis</span><div class="sp"></div><span class="btn green" id="ev-connect" onclick="show('m-ev1')"><span class="plus">+</span> Connect data</span></div>
+    <div style="flex:1;display:flex;min-height:0">
+      <div class="biznav" style="width:300px"><div class="bh">Data sources</div>
+        <div data-show="!evName" class="muted" style="padding:10px 12px">No data sources yet</div>
+        <div class="bi on" data-show="evName" style="display:flex;gap:10px;align-items:center"><span class="dot"></span><div><b data-text="evName">Bloom Kurtis Pixel</b><div class="muted small">Dataset · ID 8412 5507 3316</div></div></div>
+      </div>
+      <div style="flex:1;padding:22px;overflow:auto" id="ev-main">
+        <div data-show="!evDone" class="card" style="text-align:center;padding:60px">
+          <div style="font-size:54px">🔗</div><h2 style="margin:10px 0">Connect your website to Meta</h2>
+          <p class="muted" style="font-size:15px;max-width:620px;margin:0 auto">A dataset (pixel) tells Meta when people view products, add to cart and buy on your website, so it can show your ads to people who are likely to buy.</p></div>
+        <div data-show="evDone" id="ev-overview">
+          <div style="display:flex;gap:6px;margin-bottom:14px"><span class="tab on" style="flex:none;border-radius:8px">Overview</span><span class="tab" style="flex:none;border-radius:8px;background:#fff" id="ev-test">Test events</span><span class="tab" style="flex:none;border-radius:8px;background:#fff">Diagnostics</span><span class="tab" style="flex:none;border-radius:8px;background:#fff">Settings</span></div>
+          <div class="card"><h3>Events received · Last 7 days</h3>
+            <div class="bars" style="height:140px"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:66%"></i><i style="height:85%"></i><i style="height:92%"></i></div></div>
+          <div class="card" style="padding:0"><table class="tbl">
+            <tr><th>Events</th><th>Integration</th><th>Event match quality</th><th class="num">Total events</th><th>Last received</th></tr>
+            <tr id="evr-pv"><td><span class="dot"></span><b>PageView</b></td><td>Browser · Server</td><td>—</td><td class="num">12,480</td><td>2 minutes ago</td></tr>
+            <tr id="evr-vc"><td><span class="dot"></span><b>ViewContent</b></td><td>Browser · Server</td><td>7.1 Good</td><td class="num">4,126</td><td>4 minutes ago</td></tr>
+            <tr id="evr-atc"><td><span class="dot"></span><b>AddToCart</b></td><td>Browser · Server</td><td>7.4 Good</td><td class="num">812</td><td>9 minutes ago</td></tr>
+            <tr id="evr-ic"><td><span class="dot"></span><b>InitiateCheckout</b></td><td>Browser · Server</td><td>7.9 Good</td><td class="num">260</td><td>21 minutes ago</td></tr>
+            <tr id="evr-purchase"><td><span class="dot"></span><b>Purchase</b></td><td>Browser · Server</td><td id="emq"><b style="color:#1a7f37">8.3 Great</b></td><td class="num">94</td><td>36 minutes ago</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="overlay hide" id="m-ev1"><div class="modal" style="width:760px">
+    <div class="mhd">Connect a new data source<span class="x">×</span></div>
+    <div class="mbd"><p class="muted" style="margin-bottom:14px">Choose where your customers take action.</p>
+      <div class="grid2">
+        <div class="tile" id="src-web" data-g="src" data-v="web" onclick="pick(this)"><div class="ti-ic">🌐</div><div><b>Web</b><span>Measure actions people take on your website.</span></div></div>
+        <div class="tile" data-g="src" data-v="app" onclick="pick(this)"><div class="ti-ic">📱</div><div><b>App</b><span>Measure installs and in-app actions.</span></div></div>
+        <div class="tile" data-g="src" data-v="off" onclick="pick(this)"><div class="ti-ic">🏬</div><div><b>Offline</b><span>Shop and phone sales from your CRM.</span></div></div>
+        <div class="tile" data-g="src" data-v="msg" onclick="pick(this)"><div class="ti-ic">💬</div><div><b>Messaging</b><span>Actions in WhatsApp and Messenger chats.</span></div></div>
+      </div></div>
+    <div class="mft"><span class="btn">Cancel</span><span class="btn blue" id="ev1-next" onclick="show('m-ev1',false);show('m-ev2')">Next</span></div>
+  </div></div>
+  <div class="overlay hide" id="m-ev2"><div class="modal" style="width:600px">
+    <div class="mhd">Name your dataset<span class="x">×</span></div>
+    <div class="mbd"><p class="muted">A dataset holds the events from your website (it includes your Meta Pixel).</p>
+      <label class="lb">Dataset name</label><input class="inp" id="ev-name" data-bind="evName" placeholder="Dataset name">
+      <label class="lb">Website URL</label><input class="inp" id="ev-url" placeholder="https://"></div>
+    <div class="mft"><span class="btn">Cancel</span><span class="btn blue" id="ev2-create" onclick="show('m-ev2',false);show('m-ev3')">Create</span></div>
+  </div></div>
+  <div class="overlay hide" id="m-ev3"><div class="modal" style="width:820px">
+    <div class="mhd">Connect website activity<span class="x">×</span></div>
+    <div class="mbd">
+      <b style="font-size:15px">How do you want to send events?</b>
+      <div class="rad" id="how-capi" data-g="evhow" data-v="capi" onclick="pick(this)"><div><b>Conversions API and Meta Pixel</b> <span class="tag g">Recommended</span><small>Pixel sends events from the browser; Conversions API sends them from your server. Together they catch events that ad blockers and iPhone privacy settings miss.</small></div></div>
+      <div class="rad" data-g="evhow" data-v="pixel" onclick="pick(this)"><div><b>Meta Pixel only</b><small>Browser events only. Easier, but less accurate.</small></div></div>
+      <b style="font-size:15px;display:block;margin-top:14px">Choose a setup method</b>
+      <div class="grid2" style="margin-top:10px">
+        <div class="tile" id="setup-partner" data-g="evset" data-v="partner" onclick="pick(this)"><div class="ti-ic">🧩</div><div><b>Partner integration</b><span>Shopify, WooCommerce, WordPress, Wix, Google Tag Manager. No code needed.</span></div></div>
+        <div class="tile" id="setup-manual" data-g="evset" data-v="manual" onclick="pick(this)"><div class="ti-ic">⌨️</div><div><b>Install code manually</b><span>Paste the pixel code into the &lt;head&gt; of every page.</span></div></div>
+      </div>
+      <div data-show="evset=partner" style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <span class="btn" id="p-shopify">🛍 Shopify</span><span class="btn">WooCommerce</span><span class="btn">WordPress</span><span class="btn">Wix</span><span class="btn">Google Tag Manager</span></div>
+      <div data-show="evset=manual" style="margin-top:14px"><pre class="code" id="ev-code">&lt;!-- Meta Pixel Code --&gt;
+&lt;script&gt;
+!function(f,b,e,v,n,t,s){...}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '841255073316');
+fbq('track', 'PageView');
+&lt;/script&gt;
+&lt;!-- On the thank-you page: --&gt;
+&lt;script&gt; fbq('track', 'Purchase', {value: 1299, currency: 'INR'}); &lt;/script&gt;</pre></div>
+    </div>
+    <div class="mft"><span class="btn">Back</span><span class="btn blue" id="ev3-next" onclick="S.evDone=true;show('m-ev3',false)">Continue</span></div>
+  </div></div>
+</div>
+
+<!-- ================= ADS MANAGER HOME ================= -->
+<div class="screen" id="s-home">
+  <div class="rail-slot" data-on="ads"></div>
+  <div class="main">
+    <div class="top"><h1>Ads Manager</h1><span class="pill">Bloom Kurtis Ads (3048661209)</span><div class="sp"></div>
+      <span class="muted small">Updated just now</span><span class="pill" id="date-pill" data-text="dateRange">This month: 1 Dec 2026 – 2 Dec 2026</span></div>
+    <div class="searchbar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a8d91" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search and filter</div>
+    <div class="tabs">
+      <div class="tab on" id="tab-camp" onclick="setView('camp')">▣ Campaigns<span data-show="selCamp" class="tag" style="margin-left:auto">1 selected</span></div>
+      <div class="tab" id="tab-adset" onclick="setView('adset')">▦ Ad sets<span data-show="selCamp" class="muted small" style="margin-left:auto">for 1 campaign</span></div>
+      <div class="tab" id="tab-ad" onclick="setView('ad')">▢ Ads</div>
+    </div>
+    <div class="tabbody">
+      <div class="toolbar">
+        <span class="btn green" id="create-btn" onclick="show('m-create')"><span class="plus">+</span> Create</span>
+        <span class="btn">⧉ Duplicate</span><span class="btn">✎ Edit</span>
+        <span class="btn" id="ab-btn" onclick="show('m-ab')">⚗ A/B test</span>
+        <span class="btn" id="rules-btn" onclick="show('m-rule')">⚙ Rules</span>
+        <div class="sp"></div>
+        <div class="dd" id="cols-dd" style="min-width:0" onclick="openDD(this,event)">Columns: <span class="val">Performance</span><div class="menu" style="left:auto;right:0">
+          <div class="mh">Your saved presets</div><div class="opt-i" id="col-funnel" onclick="choose(event,this)" data-v="Sales funnel">Sales funnel</div>
+          <div class="mh">Standard presets</div>
+          <div class="opt-i" id="col-perf" onclick="choose(event,this)">Performance</div>
+          <div class="opt-i" id="col-clicks" onclick="choose(event,this)">Performance and clicks</div>
+          <div class="opt-i" onclick="choose(event,this)">Engagement</div><div class="opt-i" onclick="choose(event,this)">Delivery</div><div class="opt-i" onclick="choose(event,this)">Video engagement</div>
+          <div class="opt-i" id="col-custom" onclick="event.stopPropagation();closeDD();show('m-cols')">Customise columns…</div></div></div>
+        <div class="dd" id="bd-dd" style="min-width:0" onclick="openDD(this,event)">Breakdown<span class="val" style="display:none">None</span><div class="menu" style="left:auto;right:0">
+          <div class="mh">By delivery</div><div class="opt-i" id="bd-age" onclick="choose(event,this)">Age</div><div class="opt-i" onclick="choose(event,this)">Gender</div><div class="opt-i" onclick="choose(event,this)">Age and gender</div><div class="opt-i" onclick="choose(event,this)">Region</div>
+          <div class="opt-i" id="bd-plc" onclick="choose(event,this)">Placement</div><div class="opt-i" onclick="choose(event,this)">Platform</div><div class="opt-i" onclick="choose(event,this)">Impression device</div>
+          <div class="mh">By time</div><div class="opt-i" onclick="choose(event,this)">Day</div><div class="opt-i" onclick="choose(event,this)">Week</div>
+          <div class="opt-i" id="bd-none" onclick="choose(event,this)" data-v="None">None</div></div></div>
+        <span class="btn">Reports ▾</span><span class="btn">Export ▾</span>
+      </div>
+      <div class="tblwrap"><table class="tbl" id="am-table"><thead id="am-head"></thead><tbody id="am-body"></tbody><tfoot id="am-foot"></tfoot></table></div>
+    </div>
+  </div>
+
+  <!-- create campaign -->
+  <div class="overlay hide" id="m-create"><div class="modal" style="width:980px">
+    <div class="mhd">Create new campaign<span class="x">×</span></div>
+    <div class="mbd" style="display:flex;gap:26px">
+      <div style="width:400px">
+        <label class="lb" style="margin-top:0">Buying type</label>
+        <div class="dd full" id="buytype" onclick="openDD(this,event)"><span class="val">Auction</span><div class="menu"><div class="opt-i" onclick="choose(event,this)">Auction</div><div class="opt-i" onclick="choose(event,this)">Reservation</div></div></div>
+        <label class="lb">Choose a campaign objective</label>
+        <div class="objrow" id="obj-awareness" data-g="obj" data-v="awareness" onclick="pick(this)"><span class="oi">📣</span>Awareness</div>
+        <div class="objrow" id="obj-traffic" data-g="obj" data-v="traffic" onclick="pick(this)"><span class="oi">🖱</span>Traffic</div>
+        <div class="objrow" id="obj-engagement" data-g="obj" data-v="engagement" onclick="pick(this)"><span class="oi">💬</span>Engagement</div>
+        <div class="objrow" id="obj-leads" data-g="obj" data-v="leads" onclick="pick(this)"><span class="oi">🔽</span>Leads</div>
+        <div class="objrow" id="obj-app" data-g="obj" data-v="app" onclick="pick(this)"><span class="oi">📲</span>App promotion</div>
+        <div class="objrow" id="obj-sales" data-g="obj" data-v="sales" onclick="pick(this)"><span class="oi">🛍</span>Sales</div>
+      </div>
+      <div style="flex:1;border-left:1px solid #dadde1;padding-left:26px" id="obj-info">
+        <div data-show="!obj" style="padding-top:120px;text-align:center" class="muted">Select an objective to learn more.</div>
+        <div data-show="obj=awareness"><div style="font-size:56px">📣</div><h2>Awareness</h2><p class="muted" style="margin:8px 0 14px;font-size:15px;line-height:1.5">Show your ads to people who are most likely to remember them.</p><b>Good for:</b><div class="stat">Reach</div><div class="stat">Brand awareness</div><div class="stat">Video views</div><div class="stat">Store location awareness</div></div>
+        <div data-show="obj=traffic"><div style="font-size:56px">🖱</div><h2>Traffic</h2><p class="muted" style="margin:8px 0 14px;font-size:15px;line-height:1.5">Send people to a destination, like your website, app, Instagram profile or Facebook event.</p><b>Good for:</b><div class="stat">Link clicks</div><div class="stat">Landing page views</div><div class="stat">Instagram profile visits</div><div class="stat">Messenger, WhatsApp and calls</div></div>
+        <div data-show="obj=engagement"><div style="font-size:56px">💬</div><h2>Engagement</h2><p class="muted" style="margin:8px 0 14px;font-size:15px;line-height:1.5">Get more messages, purchases through messaging, video views, post engagement, Page likes or event responses.</p><b>Good for:</b><div class="stat">Messages (WhatsApp, Messenger, Instagram)</div><div class="stat">Video views</div><div class="stat">Post engagement</div><div class="stat">Conversions</div></div>
+        <div data-show="obj=leads"><div style="font-size:56px">🔽</div><h2>Leads</h2><p class="muted" style="margin:8px 0 14px;font-size:15px;line-height:1.5">Collect leads for your business or brand.</p><b>Good for:</b><div class="stat">Instant forms</div><div class="stat">Messages</div><div class="stat">Conversions</div><div class="stat">Calls</div></div>
+        <div data-show="obj=app"><div style="font-size:56px">📲</div><h2>App promotion</h2><p class="muted" style="margin:8px 0 14px;font-size:15px;line-height:1.5">Find new people to install your app and continue using it.</p><b>Good for:</b><div class="stat">App installs</div><div class="stat">App events</div></div>
+        <div data-show="obj=sales"><div style="font-size:56px">🛍</div><h2>Sales</h2><p class="muted" style="margin:8px 0 14px;font-size:15px;line-height:1.5">Find people likely to purchase your product or service.</p><b>Good for:</b><div class="stat">Conversions</div><div class="stat">Catalogue sales</div><div class="stat">Messages</div><div class="stat">Calls</div></div>
+      </div>
+    </div>
+    <div class="mft"><span class="link" style="margin-right:auto">About campaign objectives</span><span class="btn" onclick="show('m-create',false)">Cancel</span><span class="btn blue" id="create-continue" onclick="startEditor()">Continue</span></div>
+  </div></div>
+
+  <!-- customise columns -->
+  <div class="overlay hide" id="m-cols"><div class="modal" style="width:900px">
+    <div class="mhd">Customise columns<span class="x">×</span></div>
+    <div class="mbd" style="display:flex;gap:20px">
+      <div style="width:200px"><div class="biznav" style="width:auto;border:0;padding:0"><div class="bi on">Performance</div><div class="bi">Engagement</div><div class="bi">Conversions</div><div class="bi">Settings</div></div></div>
+      <div style="flex:1"><input class="inp" placeholder="Search" style="margin-bottom:10px">
+        <div class="grid2"><div class="cb on">Amount spent</div><div class="cb on">Impressions</div><div class="cb on">Frequency</div><div class="cb on">CTR (link click-through rate)</div><div class="cb on">CPC (cost per link click)</div><div class="cb">CPM (cost per 1,000 impressions)</div><div class="cb on" id="cc-atc">Adds to cart</div><div class="cb on">Purchases</div><div class="cb on">Cost per purchase</div><div class="cb on" id="cc-roas">Purchase ROAS</div></div>
+        <div style="margin-top:16px;display:flex;gap:10px;align-items:center"><div class="cb on" id="cc-save">Save as preset</div><input class="inp" id="cc-name" style="width:260px" value="Sales funnel"></div></div>
+      <div style="width:220px;border-left:1px solid #dadde1;padding-left:16px"><b>10 columns selected</b><div class="muted small" style="line-height:2;margin-top:8px">Campaign name<br>Delivery<br>Amount spent<br>Impressions<br>Frequency<br>CTR (link)<br>CPC (link)<br>Adds to cart<br>Purchases<br>Cost per purchase<br>Purchase ROAS</div></div>
+    </div>
+    <div class="mft"><span class="btn">Cancel</span><span class="btn blue" id="cc-apply" onclick="show('m-cols',false);$('#cols-dd .val').textContent='Sales funnel';S.cols_dd='Sales funnel';refresh()">Apply</span></div>
+  </div></div>
+
+  <!-- automated rule -->
+  <div class="overlay hide" id="m-rule"><div class="modal" style="width:760px">
+    <div class="mhd">Create rule: Custom rule<span class="x">×</span></div>
+    <div class="mbd">
+      <label class="lb" style="margin-top:0">Rule name</label><input class="inp" id="rule-name" placeholder="Rule name">
+      <label class="lb">Apply rule to</label><div class="dd full" id="rule-apply" onclick="openDD(this,event)"><span class="val">All active campaigns</span><div class="menu"><div class="opt-i" onclick="choose(event,this)">All active campaigns</div><div class="opt-i" id="ra-adsets" onclick="choose(event,this)">All active ad sets</div><div class="opt-i" onclick="choose(event,this)">All active ads</div></div></div>
+      <label class="lb">Action</label><div class="dd full" id="rule-action" onclick="openDD(this,event)"><span class="val">Turn off ad sets</span><div class="menu"><div class="opt-i" id="act-off" onclick="choose(event,this)">Turn off ad sets</div><div class="opt-i" id="act-inc" onclick="choose(event,this)">Increase daily budget by 20%</div><div class="opt-i" onclick="choose(event,this)">Decrease daily budget by 20%</div><div class="opt-i" onclick="choose(event,this)">Send notification only</div></div></div>
+      <label class="lb">Conditions <span class="muted small">(ALL of the following must match)</span></label>
+      <div class="field-row" style="margin-bottom:8px" id="rule-c1"><div class="dd" style="min-width:230px"><span class="val">Cost per result</span></div><div class="dd" style="min-width:120px"><span class="val">is greater than</span></div><input class="inp" id="rule-v1" style="width:160px" placeholder="₹"></div>
+      <div class="field-row" id="rule-c2"><div class="dd" style="min-width:230px"><span class="val">Impressions</span></div><div class="dd" style="min-width:120px"><span class="val">is greater than</span></div><input class="inp" id="rule-v2" style="width:160px"></div>
+      <div class="field-row" style="margin-top:14px"><div style="flex:1"><label class="lb">Time range</label><div class="dd full" id="rule-time"><span class="val">Last 3 days</span></div></div><div style="flex:1"><label class="lb">Schedule</label><div class="dd full"><span class="val">Continuously (about every 30 minutes)</span></div></div></div>
+    </div>
+    <div class="mft"><span class="btn">Cancel</span><span class="btn blue" id="rule-create" onclick="show('m-rule',false)">Create</span></div>
+  </div></div>
+
+  <!-- A/B test -->
+  <div class="overlay hide" id="m-ab"><div class="modal" style="width:820px">
+    <div class="mhd">Create A/B test<span class="x">×</span></div>
+    <div class="mbd">
+      <b style="font-size:15px">What do you want to test?</b>
+      <div class="grid2" style="margin-top:10px">
+        <div class="tile" id="ab-creative" data-g="abvar" data-v="creative" onclick="pick(this)"><div class="ti-ic">🖼</div><div><b>Creative</b><span>Video vs image, different hooks or offers.</span></div></div>
+        <div class="tile" data-g="abvar" data-v="aud" onclick="pick(this)"><div class="ti-ic">👥</div><div><b>Audience</b><span>Broad vs interests vs lookalike.</span></div></div>
+        <div class="tile" data-g="abvar" data-v="plc" onclick="pick(this)"><div class="ti-ic">📍</div><div><b>Placement</b><span>Reels only vs Advantage+ placements.</span></div></div>
+        <div class="tile" data-g="abvar" data-v="custom" onclick="pick(this)"><div class="ti-ic">⚙</div><div><b>Custom</b><span>Any other setting.</span></div></div>
+      </div>
+      <div class="field-row" style="margin-top:6px"><div style="flex:1"><label class="lb">Key metric</label><div class="dd full" id="ab-metric"><span class="val">Cost per result</span></div></div><div style="flex:1"><label class="lb">Test duration</label><div class="dd full"><span class="val">7 days</span></div></div></div>
+      <div class="help">Meta splits your audience into random groups that don't overlap, so each version gets a fair test. Change only ONE thing at a time.</div>
+    </div>
+    <div class="mft"><span class="btn">Cancel</span><span class="btn blue" id="ab-create" onclick="show('m-ab',false)">Publish test</span></div>
+  </div></div>
+
+  <!-- budget popover -->
+  <div class="popover hide" id="pop-budget" style="width:340px">
+    <b>Daily budget</b><div class="muted small" style="margin:4px 0 10px">Increase slowly: about 20% every 2–3 days.</div>
+    <input class="inp" id="pop-inp" value="₹1,500.00">
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><span class="btn">Cancel</span><span class="btn blue" id="pop-save" onclick="saveBudget()">Save</span></div>
+  </div>
+</div>
+
+<!-- ================= EDITOR ================= -->
+<div class="screen" id="s-ed">
+  <div class="rail-slot" data-on="ads"></div>
+  <div class="main">
+    <div class="ed-top"><b style="font-size:17px">Ads Manager</b><span class="muted">›</span><b data-text="campName">New Sales Campaign</b>
+      <div class="sp"></div><span class="saved">✓ Draft saved</span><span class="btn">Review</span></div>
+    <div class="ed-body">
+      <div class="tree">
+        <div class="ti" id="tr-camp" onclick="lvl('camp')"><span class="ico">▣</span><span class="nm" data-text="campName">New Sales Campaign</span></div>
+        <div class="ti l2" id="tr-adset" onclick="lvl('adset')"><span class="ico">▦</span><span class="nm" data-text="adsetName">New Sales Ad Set</span></div>
+        <div class="ti l3" id="tr-ad" onclick="lvl('ad')"><span class="ico">▢</span><span class="nm" data-text="adName">New Sales Ad</span></div>
+      </div>
+
+      <!-- ---------- CAMPAIGN LEVEL ---------- -->
+      <div class="center" id="c-col" data-show="lv=camp">
+        <div class="card" id="c-namecard"><h3>Campaign name</h3><div class="field-row" style="margin-top:8px"><input class="inp" id="c-name" data-bind="campName" value="New Sales Campaign"><span class="link" style="white-space:nowrap">Create template</span></div></div>
+        <div class="card" id="c-sac"><h3>Special ad categories</h3><div class="desc">Declare if your ads are related to financial products and services, employment, housing, or social issues, elections or politics. Requirements differ by country.</div>
+          <div class="dd full" id="c-sac-dd" onclick="openDD(this,event)"><span class="val">No categories declared</span><div class="menu"><div class="opt-i" onclick="choose(event,this)">Financial products and services</div><div class="opt-i" onclick="choose(event,this)">Employment</div><div class="opt-i" onclick="choose(event,this)">Housing</div><div class="opt-i" onclick="choose(event,this)">Social issues, elections or politics</div><div class="opt-i" onclick="choose(event,this)" data-v="No categories declared">None</div></div></div></div>
+        <div class="card" id="c-details"><h3>Campaign details</h3>
+          <div class="stat"><span class="muted">Buying type</span><b>Auction</b></div>
+          <div class="stat" id="c-objline"><span class="muted">Campaign objective</span><b data-text="objName">Sales</b></div>
+          <span class="link" style="display:inline-block;margin-top:10px">Show more options ▾</span></div>
+        <div class="card" id="c-advplus"><h3>Advantage+ campaign <span class="tag g" data-show="cbo">On</span></h3><div class="desc">Meta automatically uses its best settings for budget, audience and placements. You can still change each one.</div>
+          <div style="display:flex;gap:16px;margin-top:6px"><span><span class="dot" data-cls-on="cbo"></span>Advantage+ campaign budget</span><span><span class="dot"></span>Advantage+ audience</span><span><span class="dot"></span>Advantage+ placements</span></div></div>
+        <div class="card" id="c-budgetcard"><div style="display:flex;align-items:center"><h3>Advantage+ campaign budget</h3><div class="sp"></div><span class="sw on" id="cbo" onclick="tog(this)"></span></div>
+          <div class="desc">Meta shares your budget across ad sets to get more results, putting more money where it performs best. (Also called CBO.)</div>
+          <div data-show="cbo">
+            <label class="lb">Budget</label>
+            <div class="field-row"><div class="dd" id="c-budtype" onclick="openDD(this,event)" style="min-width:200px"><span class="val">Daily budget</span><div class="menu"><div class="opt-i" onclick="choose(event,this)">Daily budget<small>Average you spend every day.</small></div><div class="opt-i" id="bt-life" onclick="choose(event,this)">Lifetime budget<small>Total you spend for the whole campaign.</small></div></div></div>
+              <input class="inp" id="c-budget" value="₹1,000.00" style="width:220px"><span class="muted">INR</span></div>
+            <p class="muted small" style="margin-top:8px">You'll spend an average of this amount each day. Some days may be up to 75% higher, but never more than 7× in a week.</p>
+            <label class="lb">Campaign bid strategy</label>
+            <div class="dd full" id="c-bid" onclick="openDD(this,event)"><span class="val">Highest volume</span><div class="menu">
+              <div class="opt-i" id="bid-hv" onclick="choose(event,this)"><b>Highest volume</b><small>Get the most results for your budget. Best to start.</small></div>
+              <div class="opt-i" id="bid-cpr" onclick="choose(event,this)"><b>Cost per result goal</b><small>Keep the average cost per result around a target you set.</small></div>
+              <div class="opt-i" id="bid-roas" onclick="choose(event,this)"><b>ROAS goal</b><small>Aim for a return on ad spend, e.g. 3× (needs purchase value).</small></div>
+              <div class="opt-i" id="bid-cap" onclick="choose(event,this)"><b>Bid cap</b><small>Set the maximum bid in each auction. For advanced users.</small></div></div></div>
+          </div></div>
+        <div class="card" id="c-ab"><div style="display:flex;align-items:center"><h3>A/B test</h3><div class="sp"></div><span class="sw" id="sw-ab" onclick="tog(this)"></span></div><div class="desc">Test two versions of your ads to see which one works best.</div></div>
+      </div>
+
+      <!-- ---------- AD SET LEVEL ---------- -->
+      <div class="center" id="as-col" data-show="lv=adset">
+        <div class="card"><h3>Ad set name</h3><input class="inp" id="as-name" data-bind="adsetName" value="New Sales Ad Set" style="margin-top:8px"></div>
+
+        <!-- conversion -->
+        <div class="card" id="as-conv" data-show="!obj=awareness">
+          <h3 data-show="obj=sales|obj=leads|obj=app">Conversion</h3><h3 data-show="obj=traffic|obj=engagement">Traffic / Engagement</h3>
+          <label class="lb">Conversion location</label>
+          <div data-show="obj=sales">
+            <div class="rad sel" id="cl-web" data-g="cl" data-v="web" onclick="pick(this)">Website<small>Send people to your website.</small></div>
+            <div class="rad" data-g="cl" data-v="app" onclick="pick(this)">App</div>
+            <div class="rad" data-g="cl" data-v="webapp" onclick="pick(this)">Website and app</div>
+            <div class="rad" data-g="cl" data-v="msg" onclick="pick(this)">Message destinations<small>WhatsApp, Messenger, Instagram.</small></div>
+            <div class="rad" data-g="cl" data-v="calls" onclick="pick(this)">Calls</div></div>
+          <div data-show="obj=leads">
+            <div class="rad" id="cl-web-l" data-g="cl" data-v="web" onclick="pick(this)">Website</div>
+            <div class="rad" id="cl-forms" data-g="cl" data-v="forms" onclick="pick(this)">Instant forms<small>People fill a form inside Facebook or Instagram.</small></div>
+            <div class="rad" data-g="cl" data-v="msg" onclick="pick(this)">Messenger, Instagram and WhatsApp</div>
+            <div class="rad" data-g="cl" data-v="calls" onclick="pick(this)">Calls</div></div>
+          <div data-show="obj=traffic">
+            <div class="rad" id="cl-web-t" data-g="cl" data-v="web" onclick="pick(this)">Website</div>
+            <div class="rad" data-g="cl" data-v="app" onclick="pick(this)">App</div>
+            <div class="rad" data-g="cl" data-v="msg" onclick="pick(this)">Message destinations</div>
+            <div class="rad" id="cl-igp" data-g="cl" data-v="igp" onclick="pick(this)">Instagram profile</div>
+            <div class="rad" data-g="cl" data-v="calls" onclick="pick(this)">Calls</div></div>
+          <div data-show="obj=engagement">
+            <div class="rad" id="cl-msg-e" data-g="cl" data-v="msg" onclick="pick(this)">Message destinations<small>Messenger, Instagram and WhatsApp.</small></div>
+            <div class="rad" id="cl-onad" data-g="cl" data-v="onad" onclick="pick(this)">On your ad<small>Video views, post engagement, event responses.</small></div>
+            <div class="rad" data-g="cl" data-v="calls" onclick="pick(this)">Calls</div>
+            <div class="rad" data-g="cl" data-v="web" onclick="pick(this)">Website</div>
+            <div class="rad" data-g="cl" data-v="page" onclick="pick(this)">Facebook Page</div></div>
+          <div data-show="obj=app">
+            <div class="rad sel">App</div>
+            <label class="lb">Mobile app store</label><div class="dd full" id="as-store" onclick="openDD(this,event)"><span class="val">Choose app store</span><div class="menu"><div class="opt-i" id="store-gp" onclick="choose(event,this)">Google Play</div><div class="opt-i" onclick="choose(event,this)">Apple App Store</div></div></div>
+            <label class="lb">App</label><div class="dd full" id="as-app" onclick="openDD(this,event)"><span class="val">Search for your app</span><div class="menu"><div class="opt-i" id="app-bloom" onclick="choose(event,this)" data-v="Bloom Kurtis – Shop Ethnic Wear">Bloom Kurtis – Shop Ethnic Wear<small>com.bloomkurtis.shop</small></div></div></div></div>
+
+          <div data-show="obj=engagement&cl=msg"><label class="lb">Message destination</label>
+            <div class="cb" id="md-wa" onclick="tog(this)">WhatsApp <span class="muted small">+91 98450 12345</span></div><br><div class="cb" onclick="tog(this)">Messenger</div><br><div class="cb" onclick="tog(this)">Instagram</div></div>
+
+          <label class="lb">Performance goal</label>
+          <div class="dd full" id="as-goal" onclick="openDD(this,event)"><span class="val" data-text="goalDefault">Maximise number of conversions</span><div class="menu">
+            <div data-show="obj=sales"><div class="opt-i" onclick="choose(event,this)"><b>Maximise number of conversions</b><small>Get the most purchases for your budget.</small></div><div class="opt-i" id="goal-value" onclick="choose(event,this)"><b>Maximise value of conversions</b><small>Find people who spend more (needs purchase value).</small></div><div class="opt-i" onclick="choose(event,this)"><b>Maximise number of landing page views</b></div></div>
+            <div data-show="obj=leads"><div class="opt-i" onclick="choose(event,this)"><b>Maximise number of leads</b><small>Most form submissions for your budget.</small></div><div class="opt-i" id="goal-convlead" onclick="choose(event,this)"><b>Maximise number of conversion leads</b><small>Leads more likely to become customers (needs CRM data).</small></div></div>
+            <div data-show="obj=traffic"><div class="opt-i" id="goal-lpv" onclick="choose(event,this)"><b>Maximise number of landing page views</b><small>People who click AND wait for your site to load.</small></div><div class="opt-i" onclick="choose(event,this)"><b>Maximise number of link clicks</b></div><div class="opt-i" onclick="choose(event,this)"><b>Maximise daily unique reach</b></div></div>
+            <div data-show="obj=engagement"><div class="opt-i" onclick="choose(event,this)"><b>Maximise number of conversations</b><small>People who start a chat with you.</small></div><div class="opt-i" onclick="choose(event,this)"><b>Maximise ThruPlay views</b></div><div class="opt-i" onclick="choose(event,this)"><b>Maximise engagement with a post</b></div></div>
+            <div data-show="obj=app"><div class="opt-i" onclick="choose(event,this)"><b>Maximise number of app installs</b></div><div class="opt-i" onclick="choose(event,this)"><b>Maximise number of app events</b><small>e.g. people who buy in the app.</small></div></div>
+          </div></div>
+
+          <div data-show="obj=sales|obj=leads&cl=web">
+            <label class="lb">Dataset</label>
+            <div class="dd full" id="as-pixel" onclick="openDD(this,event)"><span class="val"><span class="dot"></span>Bloom Kurtis Pixel</span><div class="menu"><div class="opt-i"><span class="dot"></span>Bloom Kurtis Pixel</div></div></div>
+            <label class="lb">Conversion event</label>
+            <div class="dd full" id="as-event" onclick="openDD(this,event)"><span class="val">Choose an event</span><div class="menu">
+              <div class="opt-i" id="ev-purchase" onclick="choose(event,this)"><span class="dot"></span>Purchase</div><div class="opt-i" onclick="choose(event,this)"><span class="dot"></span>Initiate checkout</div><div class="opt-i" onclick="choose(event,this)"><span class="dot"></span>Add to cart</div><div class="opt-i" onclick="choose(event,this)"><span class="dot"></span>View content</div><div class="opt-i" onclick="choose(event,this)"><span class="dot grey"></span>Lead</div></div></div>
+          </div>
+          <div data-show="obj=leads&cl=forms" class="help">You'll create the form in the Ad section. The Facebook Page you choose there must accept Meta's lead ads terms.</div>
+          <label class="lb">Cost per result goal <span class="muted small">· Optional</span></label><input class="inp" id="as-costgoal" placeholder="₹X.XX" style="width:260px">
+        </div>
+
+        <!-- awareness -->
+        <div class="card" id="as-aware" data-show="obj=awareness"><h3>Delivery</h3>
+          <label class="lb">Performance goal</label>
+          <div class="dd full" id="as-goal-aw" onclick="openDD(this,event)"><span class="val">Maximise reach of ads</span><div class="menu"><div class="opt-i" onclick="choose(event,this)"><b>Maximise reach of ads</b><small>Show ads to as many different people as possible.</small></div><div class="opt-i" onclick="choose(event,this)"><b>Maximise number of impressions</b></div><div class="opt-i" onclick="choose(event,this)"><b>Maximise ad recall lift</b><small>People who would remember your ad in 2 days.</small></div><div class="opt-i" onclick="choose(event,this)"><b>Maximise ThruPlay views</b></div></div></div>
+          <label class="lb">Frequency control</label>
+          <div class="field-row" id="as-freq"><span>Cap at</span><input class="inp" id="as-freq-n" value="2" style="width:70px"><span>impressions every</span><input class="inp" id="as-freq-d" value="7" style="width:70px"><span>days</span></div>
+          <div class="help">Frequency = how many times the same person sees your ad. Capping it stops people getting bored of your ad.</div>
+        </div>
+
+        <!-- budget & schedule -->
+        <div class="card" id="as-budget"><h3>Budget & schedule</h3>
+          <div data-show="!cbo"><label class="lb">Budget</label><div class="field-row"><div class="dd" style="min-width:200px"><span class="val">Daily budget</span></div><input class="inp" id="as-bud" value="₹500.00" style="width:200px"></div></div>
+          <div data-show="cbo" class="muted" style="margin:6px 0">Budget is set at campaign level (Advantage+ campaign budget).</div>
+          <label class="lb">Schedule</label>
+          <div class="field-row"><span class="muted" style="width:90px">Start date</span><div class="dd" style="min-width:170px"><span class="val">3 Dec 2026</span></div><div class="dd" style="min-width:120px"><span class="val">00:00</span></div><span class="muted small">Asia/Kolkata time</span></div>
+          <div class="cb" id="as-end" onclick="tog(this)" style="margin-top:8px">Set an end date</div>
+          <div data-show="as_end" class="field-row"><span class="muted" style="width:90px">End date</span><div class="dd" style="min-width:170px"><span class="val">17 Dec 2026</span></div></div>
+        </div>
+
+        <!-- audience -->
+        <div class="card" id="as-aud"><h3>Audience controls</h3><div class="desc">Set criteria for where ads for this campaign can be delivered.</div>
+          <label class="lb">Locations</label>
+          <div style="border:1px solid #ced0d4;border-radius:6px;padding:8px 10px" id="aud-locbox"><span class="muted small">Included locations:</span><br><span class="chip">India</span><span id="aud-locs"></span>
+            <input class="inp" id="aud-loc" placeholder="Search locations" style="border:0;box-shadow:none;padding:6px 2px"></div>
+          <label class="lb">Minimum age</label><div class="dd" id="aud-min" onclick="openDD(this,event)"><span class="val">18</span><div class="menu"><div class="opt-i" onclick="choose(event,this)">18</div><div class="opt-i" onclick="choose(event,this)">21</div><div class="opt-i" onclick="choose(event,this)">25</div></div></div>
+          <label class="lb">Exclude these custom audiences</label><input class="inp" id="aud-excl" placeholder="Search existing audiences">
+          <label class="lb">Languages</label><input class="inp" placeholder="All languages">
+        </div>
+        <div class="card" id="as-advaud"><h3>Advantage+ audience <span class="tag g">On</span></h3>
+          <div class="desc">Meta finds your audience automatically. Your suggestions below are a starting hint, not a hard limit.</div>
+          <label class="lb">Custom audience <span class="muted small">· Optional</span></label><input class="inp" id="aud-custom" placeholder="Website visitors, customer list, lookalikes…">
+          <div id="aud-custom-chips"></div>
+          <div class="field-row"><div style="flex:1"><label class="lb">Age</label><div class="field-row"><div class="dd" id="aud-agemin" onclick="openDD(this,event)" style="min-width:90px"><span class="val">18</span><div class="menu"><div class="opt-i" onclick="choose(event,this)">18</div><div class="opt-i" id="age-22" onclick="choose(event,this)">22</div><div class="opt-i" onclick="choose(event,this)">25</div></div></div><span>–</span><div class="dd" id="aud-agemax" onclick="openDD(this,event)" style="min-width:90px"><span class="val">65+</span><div class="menu"><div class="opt-i" id="age-45" onclick="choose(event,this)">45</div><div class="opt-i" onclick="choose(event,this)">55</div><div class="opt-i" onclick="choose(event,this)">65+</div></div></div></div></div>
+            <div style="flex:1"><label class="lb">Gender</label><div class="field-row"><span class="btn sel" data-g="gender" data-v="all" onclick="pick(this)">All</span><span class="btn" data-g="gender" data-v="m" onclick="pick(this)">Men</span><span class="btn" id="g-women" data-g="gender" data-v="w" onclick="pick(this)">Women</span></div></div></div>
+          <label class="lb">Detailed targeting</label>
+          <div style="border:1px solid #ced0d4;border-radius:6px;padding:8px 10px"><div id="aud-int-chips"></div><input class="inp" id="aud-int" placeholder="Add demographics, interests or behaviours" style="border:0;box-shadow:none;padding:6px 2px"></div>
+          <div class="help">Tip: start broad. With a good pixel, Meta's AI usually finds buyers better than narrow interests.</div>
+        </div>
+
+        <!-- placements -->
+        <div class="card" id="as-plc"><h3>Placements</h3>
+          <div class="rad sel" id="plc-adv" data-g="plc" data-v="adv" onclick="pick(this)"><div><b>Advantage+ placements</b> <span class="tag g">Recommended</span><small>Show ads on all of Facebook, Instagram, Messenger, Threads and Audience Network. Meta puts budget where it works best.</small></div></div>
+          <div class="rad" id="plc-manual" data-g="plc" data-v="manual" onclick="pick(this)"><div><b>Manual placements</b><small>Choose exactly where your ad shows.</small></div></div>
+          <div data-show="plc=manual" style="margin-left:28px">
+            <label class="lb">Devices</label><div class="dd" style="min-width:220px"><span class="val">All devices</span></div>
+            <label class="lb">Platforms</label>
+            <div class="field-row" style="flex-wrap:wrap;gap:18px"><span class="cb on" id="pl-fb" onclick="tog(this)">Facebook</span><span class="cb on" id="pl-ig" onclick="tog(this)">Instagram</span><span class="cb on" id="pl-an" onclick="tog(this)">Audience Network</span><span class="cb on" onclick="tog(this)">Messenger</span><span class="cb on" onclick="tog(this)">Threads</span></div>
+            <label class="lb">Placements</label>
+            <div style="border:1px solid #dadde1;border-radius:6px;padding:4px 12px">
+              <div class="stat"><span class="cb on">Feeds</span><span class="muted small">FB, IG, Marketplace</span></div>
+              <div class="stat"><span class="cb on">Stories, Status and Reels</span><span class="muted small">9:16 vertical</span></div>
+              <div class="stat"><span class="cb on">In-stream ads for videos and reels</span></div>
+              <div class="stat"><span class="cb on">Search results</span></div>
+              <div class="stat" style="border:0"><span class="cb on" id="pl-apps">Apps and sites</span><span class="muted small">Audience Network</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- AD LEVEL ---------- -->
+      <div class="center" id="ad-col" data-show="lv=ad">
+        <div class="card"><h3>Ad name</h3><input class="inp" id="ad-name" data-bind="adName" value="New Sales Ad" style="margin-top:8px"></div>
+        <div class="card" id="ad-identity"><h3>Identity</h3>
+          <label class="lb">Facebook Page</label><div class="dd full" id="ad-page" onclick="openDD(this,event)"><span class="val">Bloom Kurtis</span><div class="menu"><div class="opt-i">Bloom Kurtis</div></div></div>
+          <label class="lb">Instagram account</label><div class="dd full" id="ad-ig" onclick="openDD(this,event)"><span class="val">@bloomkurtis</span><div class="menu"><div class="opt-i">@bloomkurtis</div><div class="opt-i">Use Facebook Page</div></div></div></div>
+        <div class="card" id="ad-setup"><h3>Ad setup</h3>
+          <div class="dd full" id="ad-setup-dd" onclick="openDD(this,event)" style="margin:8px 0"><span class="val">Create ad</span><div class="menu"><div class="opt-i" onclick="choose(event,this)">Create ad</div><div class="opt-i" onclick="choose(event,this)">Use existing post</div><div class="opt-i" onclick="choose(event,this)">Use Creative Hub mockup</div></div></div>
+          <label class="lb">Format</label>
+          <div class="rad sel" id="fmt-single" data-g="fmt" data-v="single" onclick="pick(this)">Single image or video<small>One image or video, or a slideshow.</small></div>
+          <div class="rad" id="fmt-carousel" data-g="fmt" data-v="carousel" onclick="pick(this)">Carousel<small>2 or more scrollable images or videos.</small></div>
+          <div class="rad" id="fmt-collection" data-g="fmt" data-v="collection" onclick="pick(this)">Collection<small>Products from your catalogue, opens full screen on mobile.</small></div>
+          <div class="field-row" style="margin-top:8px"><span class="sw on" id="ad-multi" onclick="tog(this)"></span><span>Multi-advertiser ads</span></div>
+        </div>
+        <div class="card" id="ad-dest" data-show="!cl=forms&!cl=msg"><h3>Destination</h3>
+          <div class="rad sel">Website</div>
+          <label class="lb">Website URL</label><input class="inp" id="ad-url" data-bind="adUrl" placeholder="http://www.example.com/page">
+          <label class="lb">Display link <span class="muted small">· Optional</span></label><input class="inp" id="ad-display" placeholder="Enter the link you want to show on your ad"></div>
+        <div class="card" id="ad-form" data-show="cl=forms"><h3>Instant form</h3><div class="desc">Create a form to collect contact details from people interested in your business.</div>
+          <div data-show="!formDone"><span class="btn" id="lf-create" onclick="show('m-form')"><span class="plus">+</span> Create form</span></div>
+          <div data-show="formDone" class="stat"><b>✓ Bulk order enquiry form</b><span class="muted small">Higher intent · 4 questions</span></div></div>
+        <div class="card" id="ad-wa" data-show="cl=msg"><h3>Message template</h3><div class="desc">Set up the first message people see when they open WhatsApp from your ad.</div>
+          <label class="lb">Greeting</label><input class="inp" id="wa-greet" value="Hi! Thanks for contacting Bloom Kurtis 🌸 How can we help?">
+          <label class="lb">FAQ buttons</label><div><span class="chip">See new arrivals</span><span class="chip">Price list</span><span class="chip">Track my order</span></div></div>
+        <div class="card" id="ad-creative"><h3>Ad creative</h3><div class="desc">Select the media and text for your ad.</div>
+          <div class="field-row" style="margin:8px 0"><div data-show="!mediaDone" style="flex:1"><span class="btn" id="ad-media" onclick="show('m-media')">Add media ▾</span></div>
+            <div data-show="mediaDone" style="display:flex;gap:10px;align-items:center;flex:1"><div data-art="a" data-h="60" data-s=".35" style="width:60px;border-radius:6px;overflow:hidden"></div><div><b>festive-sale-1080.png</b><div class="muted small">1080 × 1080 · Image</div></div></div></div>
+          <label class="lb">Primary text</label><textarea class="inp" id="ad-primary" data-bind="primaryText" placeholder="Tell people what your ad is about"></textarea>
+          <label class="lb">Headline</label><input class="inp" id="ad-headline" data-bind="headline" placeholder="Write a short headline">
+          <label class="lb">Description <span class="muted small">· Optional</span></label><input class="inp" id="ad-desc" data-bind="adDesc" placeholder="Include additional details">
+          <label class="lb">Call to action</label>
+          <div class="dd full" id="ad-cta" onclick="openDD(this,event)"><span class="val" data-text="ctaDefault">Shop now</span><div class="menu" style="max-height:330px">
+            <div class="opt-i" id="cta-shop" onclick="choose(event,this)">Shop now</div><div class="opt-i" onclick="choose(event,this)">Learn more</div><div class="opt-i" id="cta-offer" onclick="choose(event,this)">Get offer</div><div class="opt-i" onclick="choose(event,this)">Order now</div><div class="opt-i" id="cta-signup" onclick="choose(event,this)">Sign up</div><div class="opt-i" onclick="choose(event,this)">Get quote</div><div class="opt-i" id="cta-wa" onclick="choose(event,this)">Send WhatsApp message</div><div class="opt-i" onclick="choose(event,this)">Install app</div><div class="opt-i" onclick="choose(event,this)">Book now</div></div></div>
+        </div>
+        <div class="card" id="ad-track"><h3>Tracking</h3>
+          <div class="stat"><span class="cb on">Website events</span><span><span class="dot"></span>Bloom Kurtis Pixel</span></div>
+          <label class="lb">URL parameters <span class="muted small">· Optional</span></label><input class="inp" id="ad-utm" placeholder="key1=value1&key2=value2"><span class="link" style="display:inline-block;margin-top:8px">Build a URL parameter</span></div>
+      </div>
+
+      <!-- ---------- RIGHT PANELS ---------- -->
+      <div class="right">
+        <div data-show="lv=camp"><div class="card"><h3>Campaign summary</h3><div class="stat"><span class="muted">Objective</span><b data-text="objName">Sales</b></div><div class="stat"><span class="muted">Budget</span><b>Campaign level</b></div><div class="stat"><span class="muted">Ad sets</span><b>1</b></div><div class="stat" style="border:0"><span class="muted">Ads</span><b>1</b></div></div>
+          <div class="card"><h3>Campaign structure</h3><div class="desc">Campaign = objective & budget<br>Ad set = who, where, when<br>Ad = what people see</div></div></div>
+        <div data-show="lv=adset" id="r-adset">
+          <div class="card" id="r-auddef"><h3>Audience definition</h3><div class="muted small" style="display:flex;justify-content:space-between;margin-top:10px"><span>Specific</span><span>Broad</span></div><div class="gauge"><i id="gauge-i" style="left:70%"></i></div><p class="muted small">Your audience is fairly broad.</p>
+            <div class="stat"><span class="muted">Estimated audience size</span><b id="aud-size">38.4M – 45.2M</b></div></div>
+          <div class="card" id="r-est"><h3>Estimated daily results</h3><div class="stat"><span class="muted">Reach</span><b id="est-reach">2.4K – 7.0K</b></div><div class="stat" style="border:0"><span class="muted" data-text="estLabel">Purchases (website)</span><b id="est-res">3 – 9</b></div>
+            <p class="muted small">Estimates are a guide only and are based on your budget and settings.</p></div>
+        </div>
+        <div data-show="lv=ad" id="r-ad">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:16px">Ad preview</b><div class="dd" style="min-width:0;padding:6px 10px" id="pv-plc" onclick="openDD(this,event)"><span class="val">Facebook Feed</span><div class="menu" style="left:auto;right:0"><div class="opt-i" onclick="choose(event,this);S.pvig=false;refresh()">Facebook Feed</div><div class="opt-i" id="pv-ig" onclick="choose(event,this);S.pvig=true;refresh()">Instagram Stories</div></div></div></div>
+          <div class="pv" id="pv-card" data-show="!pvig">
+            <div class="ph"><div class="av">B</div><div><b>Bloom Kurtis</b><div class="muted small">Sponsored · 🌐</div></div><div class="sp"></div><span class="muted">···</span></div>
+            <div class="pt" data-text="primaryText">Tell people what your ad is about…</div>
+            <div id="pv-media"><div data-show="!mediaDone" style="height:300px;background:#e4e6eb;display:flex;align-items:center;justify-content:center" class="muted">Add an image or video</div><div data-show="mediaDone" data-art="a" data-h="300"></div></div>
+            <div class="pb"><div style="flex:1;min-width:0"><div class="u">BLOOMKURTIS.IN</div><div class="hl" data-text="headline">Headline</div><div class="muted small" data-text="adDesc"></div></div><span class="btn" style="background:#e4e6eb;border:0" data-text="cta_dd_shown">Shop now</span></div>
+            <div style="display:flex;justify-content:space-around;padding:10px;border-top:1px solid #dadde1;color:#65676b;font-weight:600;font-size:13px"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div>
+          </div>
+          <div data-show="pvig" class="phone" style="width:280px"><div class="scr" style="height:500px;background:#000"><div data-art="a" data-h="500" data-s="1"></div>
+            <div style="position:absolute;top:12px;left:12px;color:#fff;display:flex;gap:8px;align-items:center"><div class="av" style="width:30px;height:30px;font-size:12px">B</div><b style="font-size:13px">bloomkurtis</b><span style="font-size:12px;opacity:.8">Sponsored</span></div>
+            <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;border-radius:20px;padding:8px 18px;font-weight:700" data-text="cta_dd_shown">Shop now</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="ed-foot"><span class="btn" id="ed-close" onclick="go('home')">Close</span><span class="saved">✓ All edits saved</span><div class="sp"></div>
+      <span class="btn" id="ed-back" onclick="lvlBack()">Back</span>
+      <span class="btn blue" id="ed-next" data-show="!lv=ad" onclick="lvlNext()">Next</span>
+      <span class="btn green" id="ed-publish" data-show="lv=ad" onclick="publish()">Publish</span></div>
+  </div>
+
+  <!-- media picker -->
+  <div class="overlay hide" id="m-media"><div class="modal" style="width:900px">
+    <div class="mhd">Select media<span class="x">×</span></div>
+    <div class="mbd"><div style="display:flex;gap:10px;margin-bottom:14px"><span class="btn">Upload</span><span class="btn">Create video</span><div class="sp"></div><input class="inp" placeholder="Search" style="width:240px"></div>
+      <div class="thumbs">
+        <div class="thumb" id="th-a" onclick="this.classList.toggle('sel')"><div data-art="a" data-h="200" data-s=".8"></div><span class="cbx"></span></div>
+        <div class="thumb" id="th-b" onclick="this.classList.toggle('sel')"><div data-art="b" data-h="200" data-s=".8"></div><span class="cbx"></span></div>
+        <div class="thumb" id="th-c" onclick="this.classList.toggle('sel')"><div data-art="c" data-h="200" data-s=".8"></div><span class="cbx"></span></div>
+        <div class="thumb" onclick="this.classList.toggle('sel')"><div data-art="d" data-h="200" data-s=".8"></div><span class="cbx"></span></div>
+        <div class="thumb" onclick="this.classList.toggle('sel')"><div data-art="e" data-h="200" data-s=".8"></div><span class="cbx"></span></div>
+        <div class="thumb" onclick="this.classList.toggle('sel')"><div data-art="f" data-h="200" data-s=".8"></div><span class="cbx"></span></div>
+      </div>
+      <div class="help">Use 1:1 (1080×1080) for feeds and 9:16 (1080×1920) for Stories and Reels. Keep text short and make the product big.</div></div>
+    <div class="mft"><span class="muted" style="margin-right:auto">1 selected</span><span class="btn">Cancel</span><span class="btn blue" id="media-done" onclick="S.mediaDone=true;show('m-media',false)">Done</span></div>
+  </div></div>
+
+  <!-- instant form -->
+  <div class="overlay hide" id="m-form"><div class="modal" style="width:1180px">
+    <div class="mhd">Create form<span class="x">×</span></div>
+    <div class="mbd" style="display:flex;gap:24px">
+      <div style="flex:1">
+        <label class="lb" style="margin-top:0">Form name</label><input class="inp" id="lf-name" placeholder="Untitled form">
+        <label class="lb">Form type</label>
+        <div class="rad" data-g="ftype" data-v="vol" onclick="pick(this)"><div><b>More volume</b><small>Quick to fill and submit on a phone.</small></div></div>
+        <div class="rad" id="ft-intent" data-g="ftype" data-v="intent" onclick="pick(this)"><div><b>Higher intent</b><small>Adds a review step so people confirm their details. Fewer but better leads.</small></div></div>
+        <label class="lb">Questions</label>
+        <div style="border:1px solid #dadde1;border-radius:6px;padding:4px 12px"><div class="stat"><span>Full name</span><span class="muted small">Prefill</span></div><div class="stat"><span>Phone number</span><span class="muted small">Prefill</span></div><div class="stat"><span>Email</span><span class="muted small">Prefill</span></div><div class="stat" style="border:0" id="lf-q4"><span data-show="!lfq">+ Add question</span><span data-show="lfq">How many pieces do you need? <span class="muted small">(Multiple choice: 10–50, 50–200, 200+)</span></span></div></div>
+        <label class="lb">Privacy policy</label><input class="inp" id="lf-privacy" placeholder="Link URL">
+        <label class="lb">Completion message</label><input class="inp" value="Thanks! Our team will call you within 24 hours.">
+      </div>
+      <div style="width:330px"><div class="phone" style="width:300px"><div class="scr" style="height:540px;padding:18px;background:#f0f2f5">
+        <div style="text-align:center"><div class="av" style="margin:10px auto">B</div><b>Bloom Kurtis</b></div>
+        <div class="card" style="margin-top:14px;font-size:13px"><b style="font-size:15px">Wholesale & bulk orders</b><p class="muted" style="margin:6px 0">Boutique owner? Get kurtis at wholesale price.</p></div>
+        <div class="card" style="font-size:13px"><div class="muted small">Full name</div><b>Priya Sharma</b><div class="muted small" style="margin-top:8px">Phone number</div><b>+91 98xxx xxxxx</b><div class="muted small" style="margin-top:8px">Email</div><b>priya@…</b></div>
+        <span class="btn blue" style="width:100%;justify-content:center">Next</span></div></div></div>
+    </div>
+    <div class="mft"><span class="btn">Save draft</span><span class="btn blue" id="lf-publish" onclick="S.formDone=true;show('m-form',false)">Publish</span></div>
+  </div></div>
+
+  <div class="overlay hide" id="m-pub"><div class="modal" style="width:520px;text-align:center"><div class="mbd" style="padding:40px"><div style="font-size:50px">✅</div><h2 style="margin:10px 0">Your campaign is published</h2><p class="muted">Ads are reviewed before they start running. Most reviews finish within 24 hours.</p></div>
+    <div class="mft" style="justify-content:center"><span class="btn blue" id="pub-ok" onclick="afterPublish()">Go to Ads Manager</span></div></div></div>
+</div>
+
+<script>
+// ---------- rails ----------
+document.querySelectorAll('.rail-slot').forEach(s => {
+  const n = document.getElementById('rail-t').content.cloneNode(true);
+  n.querySelector(`[data-r="${s.dataset.on}"]`).classList.add('on');
+  s.replaceWith(n);
+});
+const OBJN = { awareness: 'Awareness', traffic: 'Traffic', engagement: 'Engagement', leads: 'Leads', app: 'App promotion', sales: 'Sales' };
+S.lv = 'camp'; S.cbo = true; S.view = 'camp';
+function startEditor() {
+  const o = S.obj || 'sales', n = OBJN[o];
+  S.objName = n;
+  fill('#c-name', `New ${n} Campaign`); fill('#as-name', `New ${n} Ad Set`); fill('#ad-name', `New ${n} Ad`);
+  const goals = { sales: 'Maximise number of conversions', leads: 'Maximise number of leads', traffic: 'Maximise number of landing page views', engagement: 'Maximise number of conversations', app: 'Maximise number of app installs' };
+  S.goalDefault = goals[o] || '';
+  const cl = { sales: 'web', leads: 'forms', traffic: 'web', engagement: 'msg', app: 'app' }[o];
+  S.cl = cl;
+  $$(`#as-conv [data-g="cl"]`).forEach(x => x.classList.toggle('sel', x.dataset.v === cl && x.closest(`[data-show="obj=${o}"]`)));
+  S.estLabel = { sales: 'Purchases (website)', leads: 'Leads (form)', traffic: 'Landing page views', engagement: 'Messaging conversations', app: 'App installs', awareness: 'Ad recall lift (people)' }[o];
+  S.ctaDefault = { sales: 'Shop now', leads: 'Sign up', traffic: 'Learn more', engagement: 'Send WhatsApp message', app: 'Install app', awareness: 'Learn more' }[o];
+  $('#ad-cta .val').textContent = S.ctaDefault;
+  show('m-create', false); go('ed'); lvl('camp');
+}
+function lvl(l) {
+  S.lv = l;
+  ['camp', 'adset', 'ad'].forEach(k => $('#tr-' + k).classList.toggle('on', k === l));
+  refresh();
+}
+function lvlNext() { lvl(S.lv === 'camp' ? 'adset' : 'ad'); }
+function lvlBack() { lvl(S.lv === 'ad' ? 'adset' : 'camp'); }
+function publish() { show('m-pub'); }
+function afterPublish() {
+  show('m-pub', false);
+  NEWROW = { name: S.campName, status: 'In review', obj: S.objName };
+  go('home'); renderTable();
+}
+hooks.push(() => {
+  const cta = $('#ad-cta .val'); if (cta) S.cta_dd_shown = cta.textContent;
+  $$('[data-cls-on]').forEach(e => e.classList.toggle('grey', !S[e.dataset.clsOn]));
+  // detail targeting gauge
+  const n = $$('#aud-int-chips .chip').length + (S.gender && S.gender !== 'all' ? 1 : 0);
+  const g = $('#gauge-i'); if (g) g.style.left = Math.max(30, 70 - n * 9) + '%';
+});
+// interest & location & custom audience entry: typing then pressing a "suggestion" adds chip
+function addChip(box, text) { const c = document.createElement('span'); c.className = 'chip'; c.textContent = text; $(box).appendChild(c); refresh(); }
+function setAudSize(t, r, res) { $('#aud-size').textContent = t; $('#est-reach').textContent = r; $('#est-res').textContent = res; }
+
+// ---------- Ads Manager table ----------
+let NEWROW = null;
+const CAMPS = [
+  { id: 1, name: 'Festive Sale – Sales', on: 1, del: 'Active', bid: 'Highest volume', bud: '₹1,500.00', budt: 'Daily', obj: 'Sales', res: 118, rlab: 'Website purchases', reach: '64,210', imp: '1,10,480', freq: 1.72, cpr: '₹274.58', spent: '₹32,400.00', ends: 'Ongoing', cpm: '₹293.27', clicks: '2,099', ctr: '1.90%', cpc: '₹15.44', atc: 812, roas: '3.82' },
+  { id: 2, name: 'Retargeting – Website visitors 30d', on: 1, del: 'Active', bid: 'Highest volume', bud: '₹500.00', budt: 'Daily', obj: 'Sales', res: 61, rlab: 'Website purchases', reach: '7,940', imp: '31,120', freq: 3.92, cpr: '₹177.05', spent: '₹10,800.00', ends: 'Ongoing', cpm: '₹347.04', clicks: '871', ctr: '2.80%', cpc: '₹12.40', atc: 334, roas: '5.91' },
+  { id: 3, name: 'Bulk orders – Lead form', on: 1, del: 'Active', bid: 'Highest volume', bud: '₹400.00', budt: 'Daily', obj: 'Leads', res: 214, rlab: 'Leads (form)', reach: '41,800', imp: '58,300', freq: 1.39, cpr: '₹67.85', spent: '₹14,520.00', ends: 'Ongoing', cpm: '₹249.06', clicks: '1,110', ctr: '1.90%', cpc: '₹13.08', atc: '—', roas: '—' },
+  { id: 4, name: 'Brand Reels – Awareness', on: 0, del: 'Off', bid: 'Highest volume', bud: '₹300.00', budt: 'Daily', obj: 'Awareness', res: '2.1L', rlab: 'Reach', reach: '2,10,400', imp: '3,05,600', freq: 1.45, cpr: '₹30.20 /1K', spent: '₹6,355.00', ends: 'Ongoing', cpm: '₹20.80', clicks: '1,540', ctr: '0.50%', cpc: '₹4.13', atc: '—', roas: '—' },
+];
+const ADSETS = [
+  { name: 'Broad – Advantage+ audience', del: 'Active', bud: 'Using campaign budget', res: 64, rlab: 'Website purchases', reach: '38,900', imp: '61,200', freq: 1.57, cpr: '₹239.84', spent: '₹15,350.00', ctr: '2.10%', cpc: '₹13.20', cpm: '₹250.82', atc: 433, roas: '4.31' },
+  { name: 'Interests – Ethnic wear, Kurtis', del: 'Learning limited', bud: 'Using campaign budget', res: 21, rlab: 'Website purchases', reach: '14,300', imp: '24,700', freq: 1.73, cpr: '₹466.19', spent: '₹9,790.00', ctr: '1.30%', cpc: '₹30.49', cpm: '₹396.36', atc: 160, roas: '2.11' },
+  { name: 'Lookalike 1% – Purchasers', del: 'Active', bud: 'Using campaign budget', res: 33, rlab: 'Website purchases', reach: '16,800', imp: '24,580', freq: 1.46, cpr: '₹219.09', spent: '₹7,230.00', ctr: '2.20%', cpc: '₹13.37', cpm: '₹294.14', atc: 219, roas: '4.65' },
+];
+const ADS = [
+  { name: 'Reel – Diwali try-on (video)', del: 'Active', res: 66, rlab: 'Website purchases', reach: '41,200', imp: '58,900', freq: 1.43, cpr: '₹197.88', spent: '₹13,060.00', ctr: '2.60%', cpc: '₹8.53', cpm: '₹221.73', atc: 470, roas: '5.12' },
+  { name: 'Carousel – New arrivals', del: 'Active', res: 38, rlab: 'Website purchases', reach: '22,400', imp: '33,800', freq: 1.51, cpr: '₹330.26', spent: '₹12,550.00', ctr: '1.40%', cpc: '₹26.53', cpm: '₹371.30', atc: 250, roas: '3.05' },
+  { name: 'Image – Flat 40% off', del: 'Active', res: 14, rlab: 'Website purchases', reach: '4,520', imp: '19,000', freq: 4.20, cpr: '₹485.00', spent: '₹6,790.00', ctr: '0.70%', cpc: '₹51.05', cpm: '₹357.37', atc: 92, roas: '1.84' },
+];
+const BD = {
+  Age: [['18–24', 9, '₹410.00', '1.1%'], ['25–34', 52, '₹221.35', '2.3%'], ['35–44', 41, '₹248.78', '2.0%'], ['45–54', 13, '₹392.31', '1.4%'], ['55–64', 3, '₹620.00', '0.8%']],
+  Placement: [['Instagram Reels', 47, '₹206.38', '2.4%'], ['Instagram feed', 31, '₹260.97', '1.9%'], ['Facebook feed', 26, '₹303.85', '1.6%'], ['Instagram Stories', 12, '₹341.67', '1.3%'], ['Audience Network', 2, '₹890.00', '0.3%']],
+};
+function setView(v) {
+  S.view = v;
+  ['camp', 'adset', 'ad'].forEach(k => $('#tab-' + k).classList.toggle('on', k === v));
+  renderTable();
+}
+function tog2(e, el) { e.stopPropagation(); el.classList.toggle('on'); }
+function renderTable() {
+  const preset = S.cols_dd || 'Performance';
+  const v = S.view || 'camp';
+  let rows = v === 'camp' ? CAMPS.slice() : v === 'adset' ? ADSETS : ADS;
+  if (S.empty && v === 'camp') rows = [];
+  if (v === 'camp' && NEWROW) rows = [{ name: NEWROW.name, on: 1, del: NEWROW.status, bid: 'Highest volume', bud: '₹1,000.00', budt: 'Daily', res: '—', rlab: '', reach: '—', imp: '—', freq: '—', cpr: '—', spent: '₹0.00', ends: 'Ongoing', cpm: '—', clicks: '—', ctr: '—', cpc: '—', atc: '—', roas: '—', isNew: 1 }, ...rows];
+  const nameCol = v === 'camp' ? 'Campaign' : v === 'adset' ? 'Ad set' : 'Ad';
+  let cols;
+  if (preset === 'Performance and clicks') cols = [['Results', 'res'], ['Reach', 'reach'], ['Frequency', 'freq'], ['Cost per result', 'cpr'], ['Amount spent', 'spent'], ['CPM', 'cpm'], ['CTR (link)', 'ctr'], ['CPC (link)', 'cpc']];
+  else if (preset === 'Sales funnel') cols = [['Amount spent', 'spent'], ['Impressions', 'imp'], ['Frequency', 'freq'], ['CTR (link)', 'ctr'], ['CPC (link)', 'cpc'], ['Adds to cart', 'atc'], ['Purchases', 'res'], ['Cost per purchase', 'cpr'], ['Purchase ROAS', 'roas']];
+  else cols = [['Bid strategy', 'bid'], ['Budget', 'bud'], ['Results', 'res'], ['Reach', 'reach'], ['Impressions', 'imp'], ['Cost per result', 'cpr'], ['Amount spent', 'spent'], ['Ends', 'ends']];
+  if (v !== 'camp') cols = cols.filter(c => c[1] !== 'bid' && c[1] !== 'ends');
+  $('#am-head').innerHTML = `<tr><th style="width:36px"><span class="cb"></span></th><th>Off / On</th><th style="min-width:300px">${nameCol}</th><th>Delivery</th>${cols.map(c => `<th class="num" data-c="${c[1]}">${c[0]}</th>`).join('')}</tr>`;
+  const bd = S.bd_dd && S.bd_dd !== 'None' ? S.bd_dd : null;
+  let html = '';
+  rows.forEach((r, i) => {
+    const dl = r.del === 'Active' ? '<span class="dot"></span>Active' : r.del === 'Off' ? '<span class="dot grey"></span>Off' : r.del === 'In review' ? '<span class="dot yel"></span>In review' : r.del === 'Learning' ? '<span class="dot blue"></span>Learning' : `<span class="dot yel"></span>${r.del}`;
+    html += `<tr id="row-${v}-${i}" class="${S.selRow === i && v === 'camp' ? 'sel' : ''}"><td><span class="cb ${S.selRow === i && v === 'camp' ? 'on' : ''}" id="cb-${v}-${i}" onclick="selRow(${i})"></span></td><td><span class="sw ${r.on === 0 ? '' : 'on'}" id="sw-${v}-${i}" onclick="tog2(event,this)"></span></td><td><a>${r.name}</a></td><td>${dl}</td>` +
+      cols.map(c => {
+        let val = r[c[1]] ?? '—';
+        if (c[1] === 'bud' && r.budt) val = `<span id="bud-${i}">${val}</span><span class="sub">${r.budt}</span>`;
+        if (c[1] === 'res' && r.rlab) val = `${val}<span class="sub">${r.rlab}</span>`;
+        return `<td class="num" data-c="${c[1]}">${val}</td>`;
+      }).join('') + '</tr>';
+    if (bd && BD[bd] && i === 0) {
+      BD[bd].forEach(b => {
+        html += `<tr><td></td><td></td><td style="padding-left:34px" class="muted">${b[0]}</td><td></td>` + cols.map(c => `<td class="num">${c[1] === 'res' ? b[1] : c[1] === 'cpr' ? b[2] : c[1] === 'ctr' ? b[3] : ''}</td>`).join('') + '</tr>';
+      });
+    }
+  });
+  if (!rows.length) html = `<tr><td colspan="12" style="text-align:center;padding:80px;color:#65676b;font-size:15px">You haven't created any campaigns yet. Click <b style="color:#1fa046">+ Create</b> to start.</td></tr>`;
+  $('#am-body').innerHTML = html;
+  $('#am-foot').innerHTML = rows.length ? `<tr><td></td><td></td><td>Results from ${rows.length} ${nameCol.toLowerCase()}s</td><td></td>${cols.map(() => '<td></td>').join('')}</tr>` : '';
+}
+function selRow(i) { S.selRow = S.selRow === i ? null : i; S.selCamp = S.selRow != null; renderTable(); refresh(); }
+function editBudget(i) {
+  const cell = $('#bud-' + i).getBoundingClientRect();
+  const p = $('#pop-budget'); p.style.left = (cell.left - 120) + 'px'; p.style.top = (cell.bottom + 8) + 'px'; p.classList.remove('hide');
+}
+function saveBudget() { const v = $('#pop-inp').value; CAMPS[0].bud = v; $('#pop-budget').classList.add('hide'); renderTable(); }
+hooks.push(() => { if (S.screen === 'home') { const k = (S.cols_dd || '') + (S.bd_dd || '') + S.view; if (k !== hooks.lastK) { hooks.lastK = k; renderTable(); } } });
+window.addEventListener('DOMContentLoaded', () => renderTable());
+</script>
+</body></html>

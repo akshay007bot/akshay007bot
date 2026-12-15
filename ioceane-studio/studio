@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# iOceane designer automations. See README.md.
+DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+PY=python3
+"$PY" -c "import yaml, jinja2, PIL" 2>/dev/null || { [ -x /opt/creator/venv/bin/python ] && PY=/opt/creator/venv/bin/python; }
+exec env PYTHONPATH="$DIR" "$PY" -m studio_lib.cli "$@"

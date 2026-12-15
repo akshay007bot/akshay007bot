@@ -1,0 +1,613 @@
+<title>Ads Manager Sim</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a training console that behaves like the real ad platforms, minus their branding
+   IDEA an ads-manager workspace: build campaign > ad set/ad group > ad on the left, live preview and estimates on the right, report below
+   PICTURE the live ad preview (feed post or search result) plus the results chart after each run
+   COLOUR white ground, cobalt #1240e0 strip and marks, black ink, pale #eef2ff zones, green/red/amber status
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT laptop: builder 7fr | sticky preview 5fr, results full width below; phone: builder, preview, publish, results */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf6);--mut:light-dark(#545b6e,#9aa3bb);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d6dcef,#243056);--co:light-dark(#1240e0,#5a7cff);--co2:light-dark(#9fb3f7,#2f4596);--strip:#1240e0;--good:light-dark(#0a8a52,#3ecf8e);--bad:light-dark(#d1263b,#ff6b7d);--warn:light-dark(#b25e00,#ffb347);--card:light-dark(#fff,#0f1528);--link:light-dark(#1a0dab,#8ab4f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05}
+h2{font-size:22px;line-height:1.15;margin-bottom:10px}
+h3{font-size:17px;margin-bottom:6px}
+.band{padding-block:clamp(20px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--strip);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:0}
+.top p{margin:6px 0 0;color:#dbe3ff;max-width:68ch}
+nav{display:flex;gap:4px;margin-top:18px;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:#dbe3ff;font:600 15px Inter,sans-serif;padding:12px 16px;cursor:pointer;border-radius:8px 8px 0 0;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.bgrid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.bgrid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.side{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}}
+.tree{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;font-size:14px}
+.tree a{padding:6px 10px;border-radius:6px;background:var(--zone);color:var(--co);text-decoration:none;font-weight:600}
+.lvl{background:var(--zone);border-radius:12px;padding:16px;margin-bottom:16px}
+.lvl>h2{display:flex;align-items:center;gap:10px}
+.lvl>h2 span{font:600 13px Inter,sans-serif;color:#fff;background:var(--co);border-radius:5px;padding:2px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:12px}
+.fld{margin-top:12px}.fld:first-child{margin-top:0}
+.fld>label,.lab{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+input[type=text],input[type=number],input[type=url],select,textarea{font:16px Inter,sans-serif;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{resize:vertical;min-height:84px;line-height:1.4}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--co);outline-offset:0;border-color:var(--co)}
+.row2{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 14px Inter,sans-serif;padding:8px 12px;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.objs{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(11em,1fr))}
+.objs button{text-align:left;font:500 14px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;min-height:44px}
+.objs button[aria-pressed=true]{border:2px solid var(--co);background:color-mix(in srgb,var(--co) 8%,var(--bg))}
+.objs small{display:block;color:var(--mut);font-size:13px}
+label.chk{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin-top:8px;cursor:pointer}
+label.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--co);flex:none}
+button:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.btn{font:600 16px Inter,sans-serif;background:var(--co);color:#fff;border:0;border-radius:10px;padding:12px 20px;min-height:48px;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--co);border:1px solid var(--line)}
+.btn.sm{font-size:14px;min-height:36px;padding:6px 12px}
+.panel{background:var(--zone);border-radius:12px;padding:16px}
+.gauge{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--warn),var(--good) 40%,var(--good) 70%,var(--warn));position:relative;margin:10px 0 4px}
+.gauge i{position:absolute;top:-5px;width:4px;height:20px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.gl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.big{font:600 24px/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.est{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.est div{background:var(--card);border-radius:8px;padding:10px}
+.est span{display:block;font-size:13px;color:var(--mut)}
+.post{background:#fff;color:#1c1e21;border:1px solid #dadde1;border-radius:10px;overflow:hidden;font:14px/1.35 Inter,sans-serif;max-width:400px;margin:12px auto 0}
+.ph{display:flex;gap:8px;align-items:center;padding:10px 12px}
+.av{width:36px;height:36px;border-radius:50%;background:#5b3a1e;color:#f6e7cf;display:grid;place-items:center;font-weight:700;flex:none}
+.ph small{display:block;color:#65676b;font-size:13px}
+.post>p{margin:0;padding:0 12px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.post svg{display:block;width:100%;height:auto}
+.pf{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#f0f2f5;padding:10px 12px}
+.pf small{display:block;color:#65676b;font-size:13px;text-transform:lowercase}
+.pf b{display:block;overflow-wrap:anywhere}
+.pf span{color:#65676b;font-size:13px}
+.pf button{background:#e4e6eb;border:0;border-radius:6px;padding:8px 12px;font:600 14px Inter,sans-serif;color:#050505;white-space:nowrap}
+.serp{background:#fff;color:#202124;border:1px solid #dadce0;border-radius:10px;padding:14px;font:14px/1.45 Arial,Inter,sans-serif;margin-top:12px}
+.serp .q{border:1px solid #dfe1e5;border-radius:20px;padding:8px 14px;margin-bottom:12px;color:#202124}
+.serp .sp{font-weight:700;font-size:13px}
+.serp .adv{display:flex;gap:8px;align-items:center;margin:4px 0}
+.serp .fav{width:26px;height:26px;border-radius:50%;background:#5b3a1e;color:#f6e7cf;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.serp .u{font-size:13px;color:#4d5156;overflow-wrap:anywhere}
+.serp .h{color:#1a0dab;font-size:19px;line-height:1.3;display:block;margin:2px 0;overflow-wrap:anywhere}
+.serp p{margin:0;color:#4d5156;overflow-wrap:anywhere}
+.serp .sl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}.serp .sl a{color:#1a0dab}
+.checks{list-style:none;padding:0;margin:10px 0 0;font-size:14px}
+.checks li{padding:4px 0 4px 24px;position:relative}
+.checks li::before{content:"";position:absolute;left:4px;top:10px;width:10px;height:10px;border-radius:50%;background:var(--good)}
+.checks li.no::before{background:var(--bad)}.checks li.mid::before{background:var(--warn)}
+.cnt{font-size:13px;color:var(--mut);float:right}.cnt.over{color:var(--bad);font-weight:600}
+.str{display:flex;gap:4px;margin-top:6px}.str i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.res{margin-top:28px}
+.status{display:inline-block;font:600 13px Inter,sans-serif;padding:3px 10px;border-radius:12px;background:color-mix(in srgb,var(--good) 15%,var(--bg));color:var(--good);margin-left:8px;vertical-align:middle}
+.status.lim{background:color-mix(in srgb,var(--warn) 18%,var(--bg));color:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-top:12px}
+.kpis div{background:var(--zone);border-radius:8px;padding:10px 12px}
+.kpis b{display:block;font:600 20px/1.15 "Space Grotesk",sans-serif;white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mut)}
+.two{display:grid;gap:20px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:190px;margin-top:10px;border-bottom:1px solid var(--line)}
+.day{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px}
+.day i{display:block;background:var(--co);border-radius:4px 4px 0 0;min-height:3px}
+.day.l i{background:var(--co2)}
+.day b{font-weight:600;font-size:13px;white-space:nowrap}
+.dl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--mut);margin-top:4px}
+.isbar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-top:10px}
+.isbar div{display:flex;align-items:center;padding-left:8px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td{font-variant-numeric:tabular-nums}
+.g{color:var(--good)}.r{color:var(--bad)}.w{color:var(--warn)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 8px}
+.coach{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.coach li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--co);border-radius:0 8px 8px 0;padding:10px 12px;font-size:15px}
+.coach li.bad{border-left-color:var(--bad)}.coach li.good{border-left-color:var(--good)}.coach li.warn{border-left-color:var(--warn)}
+.miss{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));margin-top:10px}
+.miss div{background:var(--zone);border-radius:8px;padding:8px 12px;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.miss div::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--mut);margin-top:2px}
+.miss div.ok::before{background:var(--good);border-color:var(--good)}
+.miss div.ok{color:var(--good);font-weight:600}
+.guide{max-width:860px}
+.guide h2{margin-top:28px}
+.guide ul{padding-left:20px}.guide li{margin:4px 0}
+.hier{display:grid;gap:8px;margin:12px 0}
+.hier div{background:var(--zone);border-left:4px solid var(--co);border-radius:0 8px 8px 0;padding:10px 14px}
+.hier div:nth-child(2){margin-left:24px}.hier div:nth-child(3){margin-left:48px}
+.note{font-size:13px;color:var(--mut)}
+.addneg{font:600 13px Inter,sans-serif;color:var(--co);background:none;border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
+.agh{display:flex;gap:8px;align-items:center;justify-content:space-between}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;white-space:normal;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td:first-child{font-weight:600}}
+</style>
+
+<header class="band top"><div class="wrap">
+  <h1>Ads Manager Sim</h1>
+  <p>Set up a social ad campaign and a search ad campaign field by field, the way the real ad platforms make you. Publish, run a week, read the report, fix and run again.</p>
+  <nav role="tablist">
+    <button role="tab" id="t-meta" aria-selected="true" data-tab="meta">Meta-style social ads</button>
+    <button role="tab" id="t-goog" aria-selected="false" data-tab="goog">Google-style search ads</button>
+    <button role="tab" id="t-guide" aria-selected="false" data-tab="guide">How it works</button>
+  </nav>
+</div></header>
+
+<main>
+<section class="band" id="meta"><div class="wrap">
+  <div class="bgrid"><div id="mB"></div><aside class="side" id="mS"></aside></div>
+  <div class="res" id="mR"></div>
+</div></section>
+
+<section class="band" id="goog" hidden><div class="wrap">
+  <div class="bgrid"><div id="gB"></div><aside class="side" id="gS"></aside></div>
+  <div class="res" id="gR"></div>
+</div></section>
+
+<section class="band" id="guide" hidden><div class="wrap guide">
+  <h2 style="margin-top:0;font-size:32px">How the two platforms think</h2>
+  <p>Brewly sells a ₹1,200 coffee bundle that costs ₹540 to make, so each sale leaves ₹660 before ads. Break-even ROAS is 1,200 ÷ 660 = <b>1.82×</b>. Anything above that makes money.</p>
+  <h2>Meta Ads Manager structure</h2>
+  <div class="hier"><div><b>Campaign:</b> objective (Awareness, Traffic, Engagement, Leads, App promotion, Sales), Advantage+ campaign budget, bid strategy.</div><div><b>Ad set:</b> conversion location and event, pixel/dataset, budget and schedule, audience (location, age, gender, detailed targeting, custom and lookalike audiences), placements.</div><div><b>Ad:</b> format, creative, primary text, headline, description, call-to-action, website URL and URL parameters (UTMs).</div></div>
+  <ul>
+    <li><b>Objective decides who sees your ad.</b> Traffic finds people who click; Sales finds people who buy. Cheap clicks from a Traffic campaign rarely turn into sales.</li>
+    <li><b>Learning phase:</b> the delivery system needs about 50 optimisation events per ad set per week. Below that the ad set shows "Learning limited" and costs stay unstable. Fix with more budget, a broader audience, or a higher-funnel event (Add to cart).</li>
+    <li><b>Auction:</b> total value = bid × estimated action rate + ad quality. Better creative wins cheaper impressions.</li>
+    <li><b>Frequency</b> = impressions ÷ reach. Above about 2.5–3 a week in a small audience, CTR falls (ad fatigue).</li>
+    <li><b>Diagnostics:</b> quality ranking, engagement rate ranking and conversion rate ranking compare your ad to others competing for the same audience.</li>
+    <li><b>Tracking:</b> the Pixel reports browser events; the Conversions API sends them from your server and recovers sales that browsers block. UTMs let Google Analytics see where traffic came from.</li>
+  </ul>
+  <h2>Google Ads structure</h2>
+  <div class="hier"><div><b>Campaign:</b> objective, type (Search, Performance Max, Display, Shopping, Video, Demand Gen), networks, locations, languages, bidding, daily budget.</div><div><b>Ad group:</b> one tight theme of keywords, its own ads and landing page.</div><div><b>Keywords and ads:</b> keywords with match types; responsive search ads with up to 15 headlines (30 characters) and 4 descriptions (90 characters).</div></div>
+  <div class="scroll"><table><thead><tr><th>Match type</th><th>Syntax</th><th>Keyword</th><th>Can show for</th></tr></thead><tbody>
+    <tr><td>Broad</td><td>instant coffee</td><td>instant coffee</td><td>coffee machine, cafe, cold coffee recipe…</td></tr>
+    <tr><td>Phrase</td><td>"instant coffee"</td><td>"instant coffee"</td><td>buy instant coffee online, instant coffee price</td></tr>
+    <tr><td>Exact</td><td>[instant coffee]</td><td>[instant coffee]</td><td>instant coffee, instant coffees</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li><b>Ad Rank</b> ≈ max CPC bid × Quality Score (+ asset impact). You can outrank a bigger bidder with a better Quality Score.</li>
+    <li><b>Actual CPC</b> ≈ the Ad Rank of the advertiser below you ÷ your Quality Score + ₹1. A higher Quality Score lowers what you pay.</li>
+    <li><b>Quality Score (1–10)</b> = expected CTR + ad relevance + landing page experience, each rated Below average, Average or Above average.</li>
+    <li><b>Search terms report:</b> the real searches that triggered your ads. Add irrelevant ones as negative keywords.</li>
+    <li><b>Impression share</b> = impressions you got ÷ impressions you were eligible for. Lost to budget means raise the budget; lost to rank means raise bids or Quality Score.</li>
+    <li><b>Smart bidding</b> (Maximize conversions, target CPA, target ROAS) needs conversion tracking. Without it the system bids blind.</li>
+    <li><b>Search campaigns should not include the Display Network</b>: it shows text ads on websites, where clicks are cheap and rarely convert.</li>
+  </ul>
+  <h2>A practice routine</h2>
+  <ul><li>Run the starter campaigns as they are and read the coach's notes.</li><li>Fix one thing at a time and run again so you learn what each change does.</li><li>Clear every mission on both tabs.</li><li>Then try a Diwali gifting campaign: gift keywords, the gift landing page and a "Get offer" creative.</li></ul>
+  <p class="note">An independent training simulator. It is not affiliated with Meta or Google, the interfaces are simplified, and all numbers are simulated from rough Indian e-commerce benchmarks.</p>
+</div></section>
+</main>
+
+<script>
+{
+const AOV=1200,COGS=540,BE=AOV/(AOV-COGS);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inr2=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const kf=n=>n>=1e7?'₹'+(n/1e7).toFixed(2)+'Cr':n>=1e5?'₹'+(n/1e5).toFixed(2)+'L':n>=1e3?'₹'+(n/1e3).toFixed(1)+'k':'₹'+Math.round(n);
+const num=n=>Math.round(n).toLocaleString('en-IN');
+const big=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':Math.round(n)+'';
+const pct=(n,d=2)=>isFinite(n)?(n*100).toFixed(d)+'%':'—';
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rng=seed=>{let s=(seed%2147483646)+1;return()=>{s=s*16807%2147483647;return .9+((s-1)/2147483646)*.2}};
+const segH=(st,key,opts,dis=[])=>`<div class="seg">${opts.map(([v,l])=>`<button type="button" data-seg="${key}" data-v="${v}" aria-pressed="${st[key]===v}" ${dis.includes(v)?'disabled':''}>${l}</button>`).join('')}</div>`;
+const chips=(st,key,obj)=>`<div class="seg">${Object.entries(obj).map(([v,o])=>`<button type="button" data-multi="${key}" data-v="${v}" aria-pressed="${st[key].includes(v)}">${o.l}</button>`).join('')}</div>`;
+const fld=(label,inner,hint='')=>`<div class="fld"><span class="lab">${label}</span>${inner}${hint?`<p class="hint">${hint}</p>`:''}</div>`;
+const inp=(st,key,type='text',extra='',g='')=>`<input type="${type}" data-f="${key}" ${g!==''?`data-g="${g}"`:''} value="${esc(st[key])}" ${extra} aria-label="${key}">`;
+const sel=(st,key,opts,g='')=>`<select data-f="${key}" ${g!==''?`data-g="${g}"`:''} aria-label="${key}">${opts.map(([v,l])=>`<option value="${v}" ${String(st[key])===String(v)?'selected':''}>${l}</option>`).join('')}</select>`;
+const chk=(st,key,label,g='')=>`<label class="chk"><input type="checkbox" data-f="${key}" ${g!==''?`data-g="${g}"`:''} ${st[key]?'checked':''}><span>${label}</span></label>`;
+const rank=s=>s==='Above average'?'g':s==='Below average'?'r':'';
+
+/* ================= META ================= */
+const OBJ={awareness:{l:'Awareness',d:'Show ads to people most likely to remember them.',cpm:.7,ctr:.6,cvr:.3,ev:['reach','impr']},
+ traffic:{l:'Traffic',d:'Send people to a destination, like your website.',cpm:.85,ctr:1.35,cvr:.5,ev:['lpv','clicks']},
+ engagement:{l:'Engagement',d:'Get more messages, video views, post engagement.',cpm:.8,ctr:.9,cvr:.4,ev:['eng']},
+ leads:{l:'Leads',d:'Collect sign-ups and leads for your business.',cpm:1,ctr:1,cvr:.7,ev:['lead','reg']},
+ app:{l:'App promotion',d:'Find new people to install your app.',cpm:1,ctr:.8,cvr:.3,ev:['install']},
+ sales:{l:'Sales',d:'Find people likely to purchase your product.',cpm:1.15,ctr:1,cvr:1,ev:['purchase','atc','vc']}};
+const EV={purchase:{l:'Purchase',r:'Purchases'},atc:{l:'Add to cart',r:'Adds to cart'},vc:{l:'View content',r:'Content views'},lead:{l:'Lead (email sign-up)',r:'Leads'},reg:{l:'Complete registration',r:'Registrations'},
+ lpv:{l:'Landing page views',r:'Landing page views'},clicks:{l:'Link clicks',r:'Link clicks'},reach:{l:'Reach',r:'Reach',k:1},impr:{l:'Impressions',r:'Impressions',k:1},eng:{l:'Post engagement',r:'Post engagements'},install:{l:'App installs',r:'App installs'}};
+const LOC={india:{l:'India (all)',n:400e6},bengaluru:{l:'Bengaluru',n:18e6},mumbai:{l:'Mumbai',n:22e6},delhi:{l:'Delhi NCR',n:26e6},hyderabad:{l:'Hyderabad',n:12e6},chennai:{l:'Chennai',n:11e6},pune:{l:'Pune',n:9e6}};
+const AGES=[[18,'18–24',.3,.8],[25,'25–34',.33,1.1],[35,'35–44',.2,1.05],[45,'45–54',.1,.85],[55,'55–64',.05,.65],[65,'65+',.02,.5]];
+const INT={coffee:{l:'Coffee',s:.12,r:1.15},specialty:{l:'Specialty coffee',s:.02,r:1.35},cafes:{l:'Coffeehouses',s:.06,r:1.1},shop:{l:'Online shopping',s:.35,r:.95},wfh:{l:'Working from home',s:.08,r:1.05},cook:{l:'Cooking',s:.15,r:.9},fit:{l:'Physical fitness',s:.18,r:.85},cricket:{l:'Cricket',s:.4,r:.7},travel:{l:'Travel',s:.3,r:.8}};
+const PL={fbfeed:{l:'Facebook Feed',cpm:1.1,ctr:1,cvr:1,w:.22},igfeed:{l:'Instagram Feed',cpm:1.25,ctr:1.05,cvr:1.05,w:.28},stories:{l:'Instagram Stories',cpm:.85,ctr:.8,cvr:.85,w:.15},reels:{l:'Instagram Reels',cpm:.75,ctr:.9,cvr:.85,w:.27},msg:{l:'Messenger Inbox',cpm:.9,ctr:.45,cvr:.6,w:.03},an:{l:'Audience Network',cpm:.35,ctr:.6,cvr:.25,w:.05}};
+const CON={product:{l:'Single image: product on white',q:.45,vid:0},lifestyle:{l:'Single image: lifestyle photo',q:.6,vid:0},ugc:{l:'Video: creator taste-test (UGC)',q:.8,vid:1},carousel:{l:'Carousel: 3 flavours',q:.65,vid:0}};
+const CTA={shop:'Shop now',order:'Order now',offer:'Get offer',learn:'Learn more',signup:'Sign up',install:'Install now'};
+const CTAFIT={sales:['shop','order','offer'],traffic:['learn','shop'],leads:['signup','offer'],app:['install'],awareness:['learn'],engagement:['learn']};
+
+const defM=()=>({name:'Brewly | Traffic | India',obj:'traffic',cbo:false,bidS:'volume',goal:450,ev:'clicks',pixel:true,capi:false,budget:2500,
+ adv:false,custom:'none',locs:['india'],ageMin:18,ageMax:99,gender:'all',ints:['coffee','cricket','shop'],excl:false,advPl:false,places:['fbfeed','igfeed','an'],
+ concept:'product',primary:'Brewly Instant Coffee is made from premium beans sourced from the finest estates and processed with care to deliver a rich, smooth and aromatic cup every single time you make it at home or at work.',
+ headline:'Brewly Premium Instant Coffee - Order Today',desc:'Free shipping over ₹999',cta:'learn',url:'https://brewly.in',utmS:'meta',utmM:'',utmC:''});
+
+function mAud(m){
+  const india=m.locs.includes('india'),geo=india?LOC.india.n:m.locs.reduce((a,k)=>a+LOC[k].n,0),geoR=india?.85:1.08;
+  const ages=AGES.filter(a=>a[0]>=m.ageMin&&a[0]<=m.ageMax),aS=ages.reduce((a,x)=>a+x[2],0)||.01,aR=ages.reduce((a,x)=>a+x[2]*x[3],0)/aS;
+  const gS=m.gender==='all'?1:m.gender==='women'?.47:.53;
+  let size,rel;
+  if(m.custom==='visitors'){size=18000;rel=2.1}
+  else if(m.custom==='lal1'){size=Math.max(geo*.01,50000);rel=1.3*geoR/1.08+.05}
+  else if(m.custom==='lal5'){size=geo*.05;rel=1.05*geoR/1.08+.05}
+  else if(m.adv){size=geo*.9;rel=(m.pixel&&m.obj==='sales'?1.12:.85)*geoR}
+  else{const sel=m.ints.map(k=>INT[k]),iS=sel.length?1-sel.reduce((a,x)=>a*(1-x.s),1):1,iR=sel.length?sel.reduce((a,x)=>a+x.s*x.r,0)/sel.reduce((a,x)=>a+x.s,0):.8;size=geo*aS*gS*iS;rel=aR*iR*geoR}
+  if(m.excl&&m.custom!=='visitors')rel*=1.04;
+  return {size:Math.max(size,0),rel,geo};
+}
+function mCre(m){
+  const c=CON[m.concept],ck=[];let q=c.q;
+  const pl=m.primary.trim().length,first=(m.primary.split(/[.!?\n]/)[0]||'').trim();
+  if(pl>=40&&pl<=160){q+=.06;ck.push(['ok',`Primary text is ${pl} characters: easy to read before "See more".`])}else ck.push(['no',pl<40?'Primary text is too short to sell anything.':`Primary text is ${pl} characters; only the first ~125 show before "See more".`]);
+  if(first.length&&first.length<=60){q+=.04;ck.push(['ok','Opens with a short hook.'])}else ck.push(['mid','First line is long. Lead with a hook under 60 characters.']);
+  if(/\d|₹|%|free/i.test(m.primary+m.headline)){q+=.05;ck.push(['ok','Mentions a number, price or offer.'])}else ck.push(['mid','No number, price or offer to give people a reason to act.']);
+  const hl=m.headline.trim().length;if(hl>0&&hl<=40){q+=.05;ck.push(['ok','Headline fits without being cut off.'])}else{q-=.05;ck.push(['no',hl?`Headline is ${hl} characters and will be truncated (keep under 40).`:'Add a headline.'])}
+  if(CTAFIT[m.obj].includes(m.cta)){q+=.05;ck.push(['ok',`"${CTA[m.cta]}" matches the ${OBJ[m.obj].l} objective.`])}else{q-=.1;ck.push(['no',`"${CTA[m.cta]}" doesn't match a ${OBJ[m.obj].l} objective.`])}
+  if(c.vid)ck.push(['ok','Video creative works across Reels and Stories.']);
+  return {s:cl(q,.2,1),ck};
+}
+function mMix(m,c){
+  const keys=m.advPl?Object.keys(PL):m.places,tw=keys.reduce((a,k)=>a+PL[k].w,0)||1;
+  const fit=k=>CON[c].vid&&(k==='reels'||k==='stories')?1.3:!CON[c].vid&&k==='reels'?.75:1;
+  const rows=keys.map(k=>({k,w:PL[k].w/tw,cpm:PL[k].cpm,ctr:PL[k].ctr*fit(k),cvr:PL[k].cvr}));
+  const mix={rows,cpm:rows.reduce((a,r)=>a+r.w*r.cpm,0),ctr:rows.reduce((a,r)=>a+r.w*r.ctr,0),cvr:rows.reduce((a,r)=>a+r.w*r.cvr,0)};
+  if(m.advPl)mix.cpm*=.92;else if(keys.length<3)mix.cpm*=1.15;
+  return mix;
+}
+function mRun(m,seed){
+  const A=mAud(m),C=mCre(m),X=mMix(m,m.concept),o=OBJ[m.obj],R=rng(seed),ev=m.ev;
+  const small=A.size<3e5?1.35:A.size<1e6?1.15:1,optF=m.obj==='sales'&&!m.pixel?.6:1,repF=!m.pixel?0:m.capi?1:.8;
+  const evCtr=ev==='lpv'?.9:ev==='clicks'?1.1:1,evCvr=ev==='lpv'?1.15:ev==='clicks'?.85:ev==='atc'?.8:ev==='vc'?.65:1;
+  const eff=Math.min(A.size,A.size*.12+15000),cpm0=150*o.cpm*X.cpm*small;let reach=0,impT=0,cum=0,days=[];
+  for(let d=0;d<7;d++){
+    const learning=!EV[ev].k&&cum<50,cpm=cpm0*(learning?1.1:1)*R(),spend=m.budget,impr=spend/cpm*1000;
+    reach+=(eff-reach)*(1-Math.exp(-impr/Math.max(eff,1)));impT+=impr;const freq=impT/Math.max(reach,1),fat=freq>2.5?Math.pow(2.5/freq,.6):1;
+    const ctr=.011*o.ctr*X.ctr*(.55+C.s*.9)*Math.sqrt(A.rel)*fat*evCtr*R(),clicks=impr*ctr;
+    const cvr=.024*o.cvr*X.cvr*A.rel*optF*evCvr/(learning?1.2:1)*R(),purch=clicks*cvr;
+    const res={purchase:purch*repF,atc:purch*3.5*repF,vc:clicks*.85*repF,lead:clicks*.08*A.rel,reg:clicks*.056*A.rel,lpv:clicks*.8,clicks,reach:0,impr,eng:impr*.03*(.5+C.s),install:clicks*.03}[ev];
+    days.push({spend,impr,clicks,purch,res,learning,freq});cum+=res;
+  }
+  const S=a=>days.reduce((x,d)=>x+d[a],0);
+  let T={spend:S('spend'),impr:S('impr'),clicks:S('clicks'),purch:S('purch'),res:ev==='reach'?reach:S('res'),reach};
+  let f=1,lim='';
+  if(m.bidS==='cpr'&&T.res>0){const nat=T.spend/T.res;if(m.goal<nat){f=cl((m.goal/nat)**2,.05,1);lim=`Your cost per result goal of ${inr(m.goal)} is below the natural cost of ${inr(nat)}, so delivery was held back.`}}
+  if(m.bidS==='roas'&&m.obj==='sales'){const nat=T.purch*repF*AOV/T.spend;if(m.goal>nat){f=cl((nat/m.goal)**2,.05,1);lim=`Your ROAS goal of ${m.goal}× is above the natural ${nat.toFixed(2)}×, so delivery was held back.`}}
+  if(f<1){['spend','impr','clicks','reach'].forEach(k=>T[k]*=f);T.purch*=f**.6;T.res*=f**.6;days.forEach(d=>{d.spend*=f;d.impr*=f;d.clicks*=f;d.res*=f**.6;d.purch*=f**.6})}
+  T.rev=T.purch*AOV;T.repPurch=T.purch*repF;T.repRev=T.repPurch*AOV;T.freq=T.impr/Math.max(T.reach,1);
+  const learnEv=!EV[ev].k;const status=!learnEv?'Active':T.res>=50?'Active':'Learning limited';
+  const ctr=T.clicks/T.impr,cvr=T.purch/Math.max(T.clicks,1);
+  const ranks={q:C.s>=.78?'Above average':C.s>=.58?'Average':'Below average',e:ctr>=.013?'Above average':ctr>=.009?'Average':'Below average',c:cvr>=.025?'Above average':cvr>=.014?'Average':'Below average'};
+  const bp=X.rows.map(r=>{const imp=r.w/r.cpm,c=imp*r.ctr,p=c*r.cvr;return {l:PL[r.k].l,spend:r.w,imp,c,p}});
+  const ages=AGES.filter(a=>a[0]>=m.ageMin&&a[0]<=m.ageMax).map(a=>({l:a[1],spend:a[2],imp:a[2],c:a[2]*a[3]**.5,p:a[2]*a[3]}));
+  const norm=rows=>{const s={spend:0,imp:0,c:0,p:0};rows.forEach(r=>{for(const k in s)s[k]+=r[k]});return rows.map(r=>({l:r.l,spend:r.spend/s.spend*T.spend,imp:r.imp/s.imp*T.impr,c:r.c/s.c*T.clicks,res:r.p/(s.p||1)*T.res}))};
+  return {cfg:JSON.parse(JSON.stringify(m)),A,C,T,days,status,ranks,lim,bp:norm(bp),ba:norm(ages),repF,seed};
+}
+function mCoach(r){
+  const {cfg:m,T,A,C,status,ranks}=r,o=[],t=(tone,x)=>o.push({tone,x}),ev=EV[m.ev];
+  const roas=T.repRev/T.spend;
+  if(m.obj==='sales'&&m.ev==='purchase')t(roas>=BE?'good':'bad',`Reported purchase ROAS ${roas.toFixed(2)}× vs break-even ${BE.toFixed(2)}×. ${roas>=BE?'This ad set makes money.':'This ad set is losing money.'}`);
+  if(m.obj==='traffic')t('bad',`Traffic objective bought ${num(T.clicks)} link clicks at ${inr2(T.spend/T.clicks)} each, but Meta found people who click, not people who buy: only ${num(T.purch)} sales. Switch to the Sales objective with the Purchase event.`);
+  if(m.obj==='awareness'||m.obj==='engagement')t('warn',`${OBJ[m.obj].l} campaigns are for reach and attention. Judge them on CPM and frequency, not sales; run Sales separately.`);
+  if(m.obj==='app')t('bad','Brewly has no app. App promotion is the wrong objective for a website store.');
+  if(!ev.k&&status!=='Active')t('bad',`Learning limited: only ${num(T.res)} ${ev.r.toLowerCase()} in 7 days (needs about 50). Raise the budget, broaden the audience, or optimise for Add to cart.`);
+  else if(!ev.k)t('good',`Exited the learning phase with ${num(T.res)} ${ev.r.toLowerCase()}. Delivery is stable; avoid big edits that would restart learning.`);
+  if(!m.pixel)t('bad','No pixel/dataset connected: Meta cannot see purchases, so it can\'t optimise for them and reports 0 sales.');
+  else if(!m.capi)t('warn',`Pixel only: about 20% of purchases go unreported because browsers block them. Your store saw ${num(T.purch)} sales but Ads Manager shows ${num(T.repPurch)}. Add the Conversions API.`);
+  if(T.freq>3)t('bad',`Frequency ${T.freq.toFixed(1)} in one week: the same people keep seeing the ad and CTR is falling. Broaden the audience or lower the budget.`);
+  if(A.size<1e6&&m.custom==='none')t('warn',`Audience of ${big(A.size)} is narrow for this budget. Narrow audiences cost more per 1,000 impressions.`);
+  if(m.custom==='visitors')t('warn','Retargeting site visitors converts well but the pool is tiny. Pair it with a prospecting ad set that brings new people in.');
+  if(m.ints.includes('cricket')&&!m.adv&&m.custom==='none')t('warn','"Cricket" makes the audience bigger but barely relates to coffee buyers; it drags relevance down.');
+  if(m.locs.includes('india')&&m.custom==='none')t('warn','All of India includes many people who won\'t pay ₹1,200 for coffee. Premium D2C usually starts with metro cities.');
+  if(ranks.q!=='Above average')t(ranks.q==='Below average'?'bad':'warn',`Quality ranking ${ranks.q.toLowerCase()}. ${C.ck.filter(c=>c[0]!=='ok').map(c=>c[1]).slice(0,2).join(' ')} ${m.concept!=='ugc'?'Try the UGC video concept.':''}`);
+  if(!m.advPl&&m.places.includes('an'))t('warn','Audience Network gave cheap impressions but very few sales (accidental clicks in apps). Drop it or use Advantage+ placements.');
+  if(!m.advPl&&m.places.length<3)t('warn','Few placements = less inventory = higher CPM. Advantage+ placements usually lowers cost.');
+  if(!m.utmM||!m.utmC)t('warn','URL parameters are incomplete (utm_medium / utm_campaign). Google Analytics won\'t attribute these visits properly.');
+  if(r.lim)t('warn',r.lim+' Raise the goal, or improve creative and audience so results get cheaper.');
+  if(m.cbo)t('','Advantage+ campaign budget shares one budget across ad sets. With a single ad set it changes nothing; it matters once you test several.');
+  const rk={bad:0,warn:1,'':2,good:3};return o.sort((a,b)=>rk[a.tone]-rk[b.tone]);
+}
+function mMissions(r){const {cfg:m,T,ranks,status}=r||{cfg:{},T:{},ranks:{}};
+  return [['Exit the learning phase (50+ conversions a week)',r&&!EV[m.ev].k&&status==='Active'],['Creative quality ranking: Above average',r&&ranks.q==='Above average'],['Frequency under 2.5',r&&T.freq<2.5],[`Purchase ROAS 2.5× or better`,r&&m.ev==='purchase'&&T.repRev/T.spend>=2.5],['Full tracking: Pixel + Conversions API + UTMs',r&&m.pixel&&m.capi&&m.utmS&&m.utmM&&m.utmC]]}
+
+let M,MH;
+try{const d=JSON.parse(localStorage.getItem('ams_m')||'null');if(d){M=d.M;MH=d.H}}catch(e){}
+if(!M){M=defM();MH=[mRun(M,101)]}
+const saveM=()=>{try{localStorage.setItem('ams_m',JSON.stringify({M,H:MH}))}catch(e){}};
+
+function mBuilder(){
+  const m=M,o=OBJ[m.obj];
+  const evs=o.ev.map(k=>[k,EV[k].l]);
+  const ageFrom=AGES.map(a=>[a[0],a[0]===65?'65+':a[0]]),ageTo=[[24,24],[34,34],[44,44],[54,54],[64,64],[99,'65+']];
+  $('mB').innerHTML=`<div class="tree"><a href="#m-camp">Campaign</a><a href="#m-set">Ad set</a><a href="#m-ad">Ad</a><a href="#mR">Results</a></div><p class="hint" style="margin:0 0 12px">The starter campaign below has some common beginner mistakes and has already run once. Read its results, fix the setup and publish again.</p>
+  <div class="lvl" id="m-camp"><h2><span>Campaign</span>${esc(m.name)}</h2>
+   ${fld('Campaign name',inp(m,'name'))}
+   ${fld('Buying type','<div>Auction</div>')}
+   ${fld('Campaign objective',`<div class="objs">${Object.entries(OBJ).map(([k,x])=>`<button type="button" data-seg="obj" data-v="${k}" aria-pressed="${m.obj===k}"><b>${x.l}</b><small>${x.d}</small></button>`).join('')}</div>`)}
+   <div class="card">${chk(m,'cbo','<b>Advantage+ campaign budget</b><br><span class="hint">Let the system move one campaign budget between ad sets.</span>')}
+   ${fld('Campaign bid strategy',sel(m,'bidS',[['volume','Highest volume'],['cpr','Cost per result goal'],...(m.obj==='sales'?[['roas','ROAS goal']]:[])]),m.bidS==='volume'?'Spend the whole budget and get as many results as possible.':m.bidS==='cpr'?'Aim to keep the average cost per result near your goal.':'Aim for this return on ad spend.')}
+   ${m.bidS!=='volume'?fld(m.bidS==='roas'?'ROAS goal (×)':'Cost per result goal (₹)',inp(m,'goal','number',m.bidS==='roas'?'step="0.1" min="0.1"':'step="10" min="10"')):''}</div>
+  </div>
+  <div class="lvl" id="m-set"><h2><span>Ad set</span>Brewly ad set</h2>
+   <div class="card">${fld('Conversion location',m.obj==='sales'||m.obj==='leads'||m.obj==='traffic'?'<div>Website</div>':'<div>On your ad</div>')}
+   ${fld('Performance goal / conversion event',sel(m,'ev',evs))}
+   ${chk(m,'pixel','Dataset (pixel) installed on brewly.in')}${chk(m,'capi','Conversions API connected (server-side events)')}</div>
+   <div class="card">${fld('Daily budget (₹)',inp(m,'budget','number','min="100" step="100"'),'Schedule: 7 days, starting today.')}</div>
+   <div class="card"><h3>Audience</h3>
+    ${chk(m,'adv','<b>Advantage+ audience</b><br><span class="hint">Your settings become suggestions; the system finds buyers beyond them.</span>')}
+    ${fld('Custom audiences',sel(m,'custom',[['none','None'],['visitors','Website visitors, last 30 days'],['lal1','Lookalike 1% of purchasers'],['lal5','Lookalike 5% of purchasers']]))}
+    ${chk(m,'excl','Exclude people who already bought (customer list)')}
+    ${fld('Locations',chips(m,'locs',LOC))}
+    <div class="row2">${fld('Age from',sel(m,'ageMin',ageFrom))}${fld('Age to',sel(m,'ageMax',ageTo))}</div>
+    ${fld('Gender',segH(m,'gender',[['all','All'],['women','Women'],['men','Men']]))}
+    ${fld('Detailed targeting (people who match any)',chips(m,'ints',INT),m.adv||m.custom!=='none'?'Ignored while Advantage+ audience or a custom audience is on.':'')}
+   </div>
+   <div class="card"><h3>Placements</h3>${segH(m,'advPl',[[true,'Advantage+ placements'],[false,'Manual placements']].map(([v,l])=>[String(v),l]))}
+    ${!m.advPl?fld('Choose placements',chips(m,'places',PL)):'<p class="hint">Your ads show wherever they are likely to perform best.</p>'}</div>
+  </div>
+  <div class="lvl" id="m-ad"><h2><span>Ad</span>Brewly ad</h2>
+   <div class="card">${fld('Identity','<div>Brewly (Facebook Page and Instagram account)</div>')}
+   ${fld('Format and creative',sel(m,'concept',Object.entries(CON).map(([k,c])=>[k,c.l])))}
+   <div class="fld"><span class="lab">Primary text <span class="cnt" id="c-primary"></span></span><textarea data-f="primary" aria-label="Primary text">${esc(m.primary)}</textarea></div>
+   <div class="fld"><span class="lab">Headline <span class="cnt" id="c-headline"></span></span>${inp(m,'headline')}</div>
+   ${fld('Description',inp(m,'desc'))}
+   ${fld('Call to action',sel(m,'cta',Object.entries(CTA)))}</div>
+   <div class="card"><h3>Destination</h3>${fld('Website URL',inp(m,'url','url'))}
+   <div class="row2">${fld('utm_source',inp(m,'utmS'))}${fld('utm_medium',inp(m,'utmM','text','placeholder="paid_social"'))}${fld('utm_campaign',inp(m,'utmC','text','placeholder="diwali_sales"'))}</div>
+   <p class="hint" id="m-utm" style="overflow-wrap:anywhere"></p></div>
+  </div>`;
+  mSide();
+}
+function concArt(c){
+  const cup=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-38" y="-70" width="76" height="96" rx="10" fill="#5b3a1e"/><rect x="-38" y="-70" width="76" height="22" rx="8" fill="#2f1d0e"/><rect x="-30" y="-36" width="60" height="40" rx="4" fill="#f6e7cf"/><text x="0" y="-10" text-anchor="middle" font-size="14" font-weight="700" fill="#5b3a1e" style="stroke:none">BREWLY</text></g>`;
+  if(c==='product')return `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#fafafa"/><ellipse cx="200" cy="245" rx="70" ry="10" fill="#e5e5e5"/>${cup(200,215,1.6)}</svg>`;
+  if(c==='lifestyle')return `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#f3d9b1"/><rect y="200" width="400" height="100" fill="#a0673a"/><rect x="40" y="110" width="150" height="95" rx="6" fill="#2b2b33"/><rect x="48" y="118" width="134" height="72" fill="#7fb0d8"/><g transform="translate(290 200)"><path d="M-30 -60h60l-6 60h-48z" fill="#fff"/><path d="M30 -48c18 0 18 26 0 26" fill="none" stroke="#fff" stroke-width="7"/><path d="M-10 -72c-8-10 8-16 0-28M8 -72c-8-10 8-16 0-28" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/></g>${cup(345,205,.7)}<text x="20" y="40" font-size="26" font-weight="700" fill="#3a2412" style="stroke:none">3pm. Sorted.</text></svg>`;
+  if(c==='ugc')return `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#e9a66b"/><circle cx="170" cy="120" r="48" fill="#6b4226"/><path d="M90 300c0-70 40-110 80-110s80 40 80 110z" fill="#2e5d8a"/>${cup(290,250,1)}<circle cx="200" cy="150" r="34" fill="rgba(0,0,0,.45)"/><path d="M190 134l26 16-26 16z" fill="#fff"/><rect x="14" y="14" width="120" height="30" rx="15" fill="rgba(0,0,0,.5)"/><text x="74" y="34" text-anchor="middle" fill="#fff" font-size="14" style="stroke:none">"wait, this is instant?"</text></svg>`;
+  return `<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#efe6da"/><rect x="20" y="30" width="230" height="240" rx="10" fill="#fff"/>${cup(135,205,1.3)}<rect x="262" y="30" width="230" height="240" rx="10" fill="#fff"/>${cup(340,205,1.3)}<circle cx="190" cy="288" r="4" fill="#5b3a1e"/><circle cx="204" cy="288" r="4" fill="#c9b8a5"/><circle cx="218" cy="288" r="4" fill="#c9b8a5"/></svg>`;
+}
+function mSide(){
+  const m=M,A=mAud(m),C=mCre(m),X=mMix(m,m.concept),o=OBJ[m.obj];
+  const pos=cl(Math.log10(Math.max(A.size,1e4))-4,0,4.6)/4.6*100;
+  const cpm=150*o.cpm*X.cpm*(A.size<3e5?1.35:A.size<1e6?1.15:1),ctr=.011*o.ctr*X.ctr*(.55+C.s*.9)*Math.sqrt(A.rel),imp=m.budget/cpm*1000;
+  const ev=m.ev,cvr=.024*o.cvr*X.cvr*A.rel*(m.obj==='sales'&&!m.pixel?.6:1),clk=imp*ctr,rep=!m.pixel?0:m.capi?1:.8;
+  const res={purchase:clk*cvr*rep,atc:clk*cvr*3.5*rep,vc:clk*.85*rep,lead:clk*.08*A.rel,reg:clk*.056*A.rel,lpv:clk*.8,clicks:clk,reach:Math.min(imp*.75,Math.min(A.size,A.size*.12+15000)),impr:imp,eng:imp*.03*(.5+C.s),install:clk*.03}[ev];
+  const txt=m.primary.length>125?esc(m.primary.slice(0,125))+'… <b>See more</b>':esc(m.primary);
+  const dom=(m.url.replace(/^https?:\/\//,'').split('/')[0]||'brewly.in');
+  $('mS').innerHTML=`<div class="panel"><h3>Audience definition</h3><div class="gauge"><i style="left:${pos}%"></i></div><div class="gl"><span>Specific</span><span>Broad</span></div>
+   <p style="margin:8px 0 0">Estimated audience size: <b>${big(A.size*.9)} – ${big(A.size*1.1)}</b></p>
+   <div class="est"><div><span>Est. daily ${esc(EV[ev].r.toLowerCase())}</span><b class="big">${num(res*.7)}–${num(res*1.3)}</b></div><div><span>Est. CPM</span><b class="big">${inr(cpm)}</b></div></div>
+   <h3 style="margin-top:16px">Ad preview: Instagram feed</h3>
+   <div class="post"><div class="ph"><span class="av">B</span><div><b>brewly.coffee</b><small>Sponsored</small></div></div><p>${txt}</p>${concArt(m.concept)}
+   <div class="pf"><div><small>${esc(dom)}</small><b>${esc(m.headline.length>40?m.headline.slice(0,40)+'…':m.headline)}</b><span>${esc(m.desc)}</span></div><button type="button" tabindex="-1">${CTA[m.cta]}</button></div></div>
+   <h3 style="margin-top:16px">Ad checks</h3><ul class="checks">${C.ck.map(([s,t])=>`<li class="${s==='ok'?'':s}">${esc(t)}</li>`).join('')}</ul>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="mPub">Publish and run 7 days</button><button class="btn ghost" id="mReset">Reset</button></div>
+   <p class="hint">Total budget for the week: ${inr(m.budget*7)}</p></div>`;
+  const cnt=(id,n,max)=>{const e=$(id);if(e){e.textContent=`${n}/${max}`;e.className='cnt'+(n>max?' over':'')}};
+  cnt('c-primary',m.primary.length,125);cnt('c-headline',m.headline.length,40);
+  const u=$('m-utm');if(u)u.textContent='Final URL: '+m.url+'?'+[['utm_source',m.utmS],['utm_medium',m.utmM],['utm_campaign',m.utmC]].filter(x=>x[1]).map(x=>x[0]+'='+encodeURIComponent(x[1])).join('&');
+}
+function mResults(){
+  const r=MH[MH.length-1],el=$('mR');if(!r){el.innerHTML='';return}
+  const {cfg:m,T,days,status,ranks}=r,ev=EV[m.ev],k=ev.k,cpr=k?T.spend/T.res*1000:T.spend/Math.max(T.res,1);
+  const mx=Math.max(...days.map(d=>d.res?d.spend/(k?d.res/1000:d.res):0),1);
+  const ms=mMissions(r);
+  el.innerHTML=`<h2 style="font-size:28px">Run ${MH.length} results <span class="status ${status==='Active'?'':'lim'}">${status}</span></h2>
+   <p class="note">${esc(m.name)} · ${OBJ[m.obj].l} · optimising for ${EV[m.ev].l} · ${inr(m.budget)}/day for 7 days</p>
+   <h3 style="margin-top:14px">Missions</h3><div class="miss">${ms.map(([t,ok])=>`<div class="${ok?'ok':''}">${t}</div>`).join('')}</div>
+   <div class="kpis">${[[k?num(T.res):num(T.res),ev.r],[kf(T.spend),'Amount spent'],[k?inr(cpr)+'/1k':inr(cpr),'Cost per result'],[big(T.reach),'Reach'],[big(T.impr),'Impressions'],[T.freq.toFixed(2),'Frequency'],[inr(T.spend/T.impr*1000),'CPM'],[num(T.clicks),'Link clicks'],[pct(T.clicks/T.impr),'CTR (link)'],[inr2(T.spend/T.clicks),'CPC (link)'],[num(T.repPurch),'Purchases (reported)'],[(T.repRev/T.spend).toFixed(2)+'×','Purchase ROAS']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+   <p class="note">Your store's own records: ${num(T.purch)} orders, ${kf(T.rev)} revenue, true ROAS ${(T.rev/T.spend).toFixed(2)}×. The gap with Ads Manager is attribution.</p>
+   <div class="two"><div><h3>Cost per result by day</h3><div class="days">${days.map((d,i)=>{const v=d.res?d.spend/(k?d.res/1000:d.res):0;return `<div class="day ${d.learning?'l':''}"><b>${v?inr(v):'—'}</b><i style="height:${v/mx*85}%"></i></div>`}).join('')}</div>
+     <div class="dl">${days.map((d,i)=>`<span>D${i+1}</span>`).join('')}</div><div class="legend"><span><i style="background:var(--co2)"></i>Learning</span><span><i style="background:var(--co)"></i>Stable</span></div></div>
+    <div><h3>Delivery diagnostics</h3><table><tbody>${[['Quality ranking',ranks.q],['Engagement rate ranking',ranks.e],['Conversion rate ranking',ranks.c]].map(([a,b])=>`<tr><td>${a}</td><td class="${rank(b)}">${b}</td></tr>`).join('')}</tbody></table>
+     <h3 style="margin-top:16px">Breakdown</h3><div class="seg" id="mBk">${[['p','Placement'],['a','Age']].map(([v,l])=>`<button type="button" data-bk="${v}" aria-pressed="${mBk===v}">${l}</button>`).join('')}</div>
+     <div class="scroll"><table class="stack" style="margin-top:8px"><thead><tr><th>${mBk==='p'?'Placement':'Age'}</th><th>Spent</th><th>Impr.</th><th>CTR</th><th>${esc(ev.r)}</th><th>Cost/result</th></tr></thead><tbody>${(mBk==='p'?r.bp:r.ba).map(x=>`<tr><td data-l="${mBk==='p'?'Placement':'Age'}">${x.l}</td><td data-l="Spent">${kf(x.spend)}</td><td data-l="Impr.">${big(x.imp)}</td><td data-l="CTR">${pct(x.c/x.imp)}</td><td data-l="${esc(ev.r)}">${num(x.res)}</td><td data-l="Cost/result">${x.res>=1?inr(k?x.spend/x.res*1000:x.spend/x.res):'—'}</td></tr>`).join('')}</tbody></table></div></div></div>
+   <h2 style="margin-top:24px">Coach's notes</h2><ul class="coach">${mCoach(r).map(c=>`<li class="${c.tone}">${esc(c.x)}</li>`).join('')}</ul>
+   ${MH.length>1?`<h2 style="margin-top:24px">Run history</h2><div class="scroll"><table class="stack"><thead><tr><th>Run</th><th>Objective</th><th>Spent</th><th>Results</th><th>Cost/result</th><th>CTR</th><th>ROAS</th><th>Status</th></tr></thead><tbody>${MH.map((h,i)=>`<tr><td data-l="Run">${i+1}</td><td data-l="Objective">${OBJ[h.cfg.obj].l} · ${EV[h.cfg.ev].l}</td><td data-l="Spent">${kf(h.T.spend)}</td><td data-l="Results">${num(h.T.res)}</td><td data-l="Cost/result">${h.T.res?inr(EV[h.cfg.ev].k?h.T.spend/h.T.res*1000:h.T.spend/h.T.res):'—'}</td><td data-l="CTR">${pct(h.T.clicks/h.T.impr)}</td><td data-l="ROAS" class="${h.T.repRev/h.T.spend>=BE?'g':'r'}">${(h.T.repRev/h.T.spend).toFixed(2)}×</td><td data-l="Status">${h.status}</td></tr>`).join('')}</tbody></table></div>`:''}`;
+}
+let mBk='p';
+
+/* ================= GOOGLE ================= */
+const Q=[['buy instant coffee online',5400,1.3,22,'High'],['instant coffee',33100,.7,14,'High'],['best instant coffee in india',8100,1,18,'High'],['instant coffee price',4400,.9,12,'Medium'],['premium instant coffee',1900,1.2,20,'Medium'],['strong instant coffee',1300,.9,11,'Low'],['arabica instant coffee',1000,1.1,16,'Medium'],['instant coffee sachets',1900,.8,10,'Medium'],['decaf instant coffee',720,.8,12,'Low'],['specialty coffee online',1600,1.1,24,'Medium'],['coffee subscription',880,1.1,26,'Medium'],['coffee gift hamper',2900,.9,19,'High'],['diwali coffee gift',720,1,21,'Medium'],['coffee beans online',9900,.6,17,'High'],['filter coffee powder',14800,.4,9,'Medium'],['cheap instant coffee',2400,.35,7,'Low'],['instant coffee for weight loss',1600,.15,6,'Low'],['how to make instant coffee',12100,.15,5,'Low'],['cold coffee recipe',49500,.08,4,'Low'],['instant coffee side effects',2900,.04,4,'Low'],['coffee machine',60500,.05,28,'High'],['coffee maker price',18100,.06,25,'High'],['coffee near me',40500,.03,15,'Medium'],['coffee shop jobs',2400,0,6,'Low'],['free coffee samples',1300,.1,8,'Low'],['cafe',90500,.02,10,'Medium'],['brewly coffee',880,2.2,3,'Low'],['brewly',590,2,3,'Low'],['brewly instant coffee review',260,1.6,4,'Low']].map(([t,v,r,c,comp])=>({t,v,r,c,comp,gift:/gift|hamper|diwali/.test(t)}));
+const STOP=new Set(['in','for','to','how','a','the','of','near','me']);
+const SYN={coffee:['cafe'],buy:['price','cheap','online','shop'],gift:['hamper','diwali']};
+const norm=w=>w.length>3?w.replace(/s$/,''):w;
+const toks=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)).map(norm);
+const parseKw=line=>{const s=line.trim();if(!s)return null;if(/^\[.*\]$/.test(s))return {raw:s,text:s.slice(1,-1),mt:'exact'};if(/^".*"$/.test(s))return {raw:s,text:s.slice(1,-1),mt:'phrase'};return {raw:s,text:s.replace(/["\[\]+]/g,''),mt:'broad'}};
+const contig=(a,b)=>{for(let i=0;i+a.length<=b.length;i++)if(a.every((w,j)=>b[i+j]===w))return true;return false};
+function matches(k,q){const a=toks(k.text),b=toks(q);if(!a.length)return false;
+  if(k.mt==='exact')return a.join(' ')===b.join(' ');if(k.mt==='phrase')return contig(a,b);
+  return a.some(w=>b.includes(w)||(SYN[w]||[]).some(s=>b.includes(s)))}
+function negated(negs,q){const b=toks(q);return negs.some(n=>{const a=toks(n.text);if(!a.length)return false;if(n.mt==='exact')return a.join(' ')===b.join(' ');if(n.mt==='phrase')return contig(a,b);return a.every(w=>b.includes(w))})}
+const MT={exact:3,phrase:2,broad:1};
+const LP={product:'Product page: /instant-coffee',home:'Homepage',gift:'Gift page: /diwali-gifts'};
+const LPU={product:'instant-coffee',home:'',gift:'diwali-gifts'};
+
+const defG=()=>({name:'Brewly | Search | Instant coffee',goal:'sales',partners:true,display:true,loc:'india',conv:true,bid:'maxclicks',cap:0,tcpa:0,troas:0,budget:3000,neg:'',sitelinks:false,callouts:false,speed:'slow',
+ groups:[{name:'Coffee',kw:'instant coffee\ncoffee\ncoffee online',cpc:20,lp:'home',path:'',hl:'Brewly\nBest Coffee\nBuy Now',ds:'We sell coffee online. Visit our website today.'}]});
+function adStrength(g){
+  const hl=g.hl.split('\n').map(s=>s.trim()).filter(Boolean),ds=g.ds.split('\n').map(s=>s.trim()).filter(Boolean);
+  const kws=g.kw.split('\n').map(parseKw).filter(Boolean),blob=hl.join(' ').toLowerCase();
+  const kwIn=kws.filter(k=>toks(k.text).every(w=>blob.includes(w))).length,uniq=new Set(hl.map(h=>h.toLowerCase())).size===hl.length;
+  const over=hl.filter(h=>h.length>30).length+ds.filter(d=>d.length>90).length;
+  let s=Math.min(hl.length,15)/15*45+Math.min(kwIn,2)*7.5+Math.min(ds.length,4)/4*25+(uniq?15:0)-over*10;
+  const tips=[];if(hl.length<8)tips.push(`Add headlines (${hl.length}/15; aim for 8+)`);if(ds.length<3)tips.push(`Add descriptions (${ds.length}/4)`);if(kwIn<2)tips.push('Include keywords in your headlines');if(!uniq)tips.push('Make headlines more unique');if(over)tips.push(`${over} line(s) too long`);
+  const l=s>=85?'Excellent':s>=65?'Good':s>=40?'Average':'Poor';return {s,l,tips,hl,ds,lv:s>=85?4:s>=65?3:s>=40?2:1};
+}
+function gRun(G,seed){
+  const R=rng(seed),negs=G.neg.split('\n').map(parseKw).filter(Boolean),locF={india:1,metros:.45,blr:.12}[G.loc],spd={slow:.7,ok:1,fast:1.1}[G.speed];
+  const kwl=[];G.groups.forEach((g,gi)=>g.kw.split('\n').map(parseKw).filter(Boolean).forEach(k=>kwl.push({...k,gi,g,agg:{v:0,r:0}})));
+  const st=adStrength;const strM=G.groups.map(g=>[.85,.85,.95,1,1.08][st(g).lv]);
+  const terms=[];
+  Q.forEach(q=>{let best=null;kwl.forEach(k=>{if(matches(k,q.t)&&(!best||MT[k.mt]>MT[best.mt]||(MT[k.mt]===MT[best.mt]&&k.text.length>best.text.length)))best=k});
+    if(!best)return;if(negated(negs,q.t)){terms.push({q,k:best,neg:true});return}best.agg.v+=q.v;best.agg.r+=q.v*q.r;terms.push({q,k:best})});
+  kwl.forEach(k=>{const g=k.g,av=k.agg.v?k.agg.r/k.agg.v:0;
+    k.ectr=!k.agg.v?'—':av>=.8?'Above average':av>=.35?'Average':'Below average';
+    const kt=toks(k.text),blob=g.hl.toLowerCase(),f=kt.length?kt.filter(w=>blob.includes(w)).length/kt.length:0;
+    k.arel=f>=1?'Above average':f>=.5?'Average':'Below average';
+    k.lpe=G.speed==='slow'?'Below average':g.lp==='product'||(g.lp==='gift'&&/gift|hamper|diwali/.test(k.text))?'Above average':'Average';
+    const p={'Above average':1,'Average':.5,'Below average':0,'—':.5};
+    k.qs=cl(Math.round(1+p[k.ectr]*3.5+p[k.arel]*2+p[k.lpe]*3.5),1,10)});
+  const assets=(G.sitelinks?1.05:1)*(G.callouts?1.03:1);
+  const weekly=G.budget*7;let disp=null,remain=weekly;
+  if(G.display){const c=weekly*.25,im=c/40*1000,ck=im*.004;disp={cost:c,impr:im,clicks:ck,conv:ck*.002};remain-=c}
+  terms.forEach(t=>{if(t.neg)return;const {q,k}=t,g=k.g;
+    const lpF=(g.lp==='product'?(q.r>=.8?1.15:1):g.lp==='gift'?(q.gift?1.3:.8):.85)*spd;
+    const pred=G.conv?.035*Math.min(q.r,1.5)*lpF:.035*.6;
+    let bid={manual:g.cpc,maxclicks:G.cap>0?G.cap:30,maxconv:(G.tcpa>0?G.tcpa:900)*pred,maxvalue:AOV*pred/(G.troas>0?G.troas/100:1.6)}[G.bid];bid=cl(bid,1,150);
+    const ar=bid*k.qs*assets,comp=q.c*6.5,isr=.95/(1+Math.exp(-3*(ar/comp-1))),top=ar>comp*1.2;
+    const srch=q.v/4.3*locF*(G.partners?1.1:1),impr=srch*isr*R();
+    const ctr=(top?.075:.035)*(.15+.85*Math.min(q.r,1.3)/1.3)*strM[k.gi]*assets*Math.sqrt(k.qs/7);
+    const cpc=Math.min(bid,comp*.8/k.qs+1),clicks=impr*ctr,conv=clicks*.035*q.r*lpF*R();
+    Object.assign(t,{srch,isr,top,impr,clicks,cost:clicks*cpc,conv,topImpr:top?impr:0})});
+  const live=terms.filter(t=>!t.neg),tot=live.reduce((a,t)=>a+t.cost,0),ratio=tot>remain?remain/tot:1;
+  live.forEach(t=>{['impr','clicks','cost','conv','topImpr'].forEach(x=>t[x]*=ratio)});
+  const S=a=>live.reduce((x,t)=>x+t[a],0),elig=S('srch');
+  const T={impr:S('impr'),clicks:S('clicks'),cost:S('cost'),conv:S('conv'),elig};
+  T.is=T.impr/Math.max(elig,1);T.top=S('topImpr')/Math.max(elig,1);T.lostRank=live.reduce((a,t)=>a+t.srch*(1-t.isr),0)/Math.max(elig,1);T.lostBud=Math.max(0,1-T.is-T.lostRank);
+  if(disp){T.impr+=disp.impr;T.clicks+=disp.clicks;T.cost+=disp.cost;T.conv+=disp.conv}
+  T.rep=G.conv?T.conv:0;T.val=T.rep*AOV;T.junk=live.filter(t=>t.q.r<.3).reduce((a,t)=>a+t.cost,0)+(disp?disp.cost:0);
+  const kws=kwl.map(k=>{const ts=live.filter(t=>t.k===k),A=a=>ts.reduce((x,t)=>x+t[a],0);return {raw:k.raw,mt:k.mt,g:k.g.name,qs:k.qs,ectr:k.ectr,arel:k.arel,lpe:k.lpe,impr:A('impr'),clicks:A('clicks'),cost:A('cost'),conv:A('conv'),none:!k.agg.v}});
+  const st2=terms.map(t=>({t:t.q.t,r:t.q.r,kw:t.k.raw,mt:t.k.mt,neg:!!t.neg,impr:t.impr||0,clicks:t.clicks||0,cost:t.cost||0,conv:t.conv||0}));
+  return {cfg:JSON.parse(JSON.stringify(G)),T,kws,terms:st2,disp,ratio,strengths:G.groups.map(g=>adStrength(g).l)};
+}
+function gCoach(r){
+  const {cfg:G,T,kws,disp}=r,o=[],t=(tone,x)=>o.push({tone,x}),roas=T.val/T.cost;
+  if(G.conv)t(roas>=BE?'good':'bad',`Conv. value / cost ${roas.toFixed(2)} vs break-even ${BE.toFixed(2)}. ${roas>=BE?'Profitable.':'Losing money.'} Cost per conversion ${T.rep?inr(T.cost/T.rep):'—'}.`);
+  else t('bad',`No conversion tracking: the report shows 0 conversions although the store got about ${num(T.conv)} orders. Every optimisation is a guess.${G.bid==='maxconv'||G.bid==='maxvalue'?' Smart bidding without conversion data is bidding blind.':''}`);
+  if(disp)t('bad',`Display Network spent ${inr(disp.cost)} (25% of budget) for ${num(disp.clicks)} cheap clicks and ~${num(disp.conv)} sales. Untick "Include Google Display Network" in a Search campaign.`);
+  const junk=T.junk/T.cost;if(junk>.1){const ex=r.terms.filter(x=>!x.neg&&x.r<.3&&x.cost>0).sort((a,b)=>b.cost-a.cost).slice(0,3).map(x=>`"${x.t}"`).join(', ');t('bad',`${pct(junk,0)} of spend went to irrelevant searches${ex?' like '+ex:''}. Open Search terms and add negatives (e.g. machine, recipe, jobs, near me, cafe), or use phrase/exact match.`)}
+  const low=kws.filter(k=>!k.none&&k.qs<=5);if(low.length){const k=low[0],w=[['expected CTR',k.ectr],['ad relevance',k.arel],['landing page',k.lpe]].filter(x=>x[1]==='Below average').map(x=>x[0]).join(' and ');t('warn',`Quality Score ${k.qs}/10 on ${k.raw}${w?': '+w+' below average':''}. Low QS means higher CPCs and fewer impressions.`)}
+  if(G.speed==='slow')t('warn','Landing page experience is below average because the site is slow. Speed it up: it raises Quality Score and conversion rate.');
+  if(G.groups.some(g=>g.lp==='home'))t('warn','Ads send people to the homepage. Send buyers straight to the matching product page.');
+  r.strengths.forEach((s,i)=>{if(s==='Poor'||s==='Average')t('warn',`Ad strength "${s}" in ad group "${G.groups[i].name}". ${adStrength(G.groups[i]).tips.slice(0,2).join('; ')}.`)});
+  if(T.lostBud>.15)t('warn',`Lost ${pct(T.lostBud,0)} impression share to budget. If those searches are profitable, raise the budget; otherwise cut weak keywords first.`);
+  if(T.lostRank>.4)t('warn',`Lost ${pct(T.lostRank,0)} impression share to rank. Raise bids or improve Quality Score (relevance, landing page).`);
+  if(!G.sitelinks||!G.callouts)t('','Add sitelink and callout assets. They make the ad bigger, lift CTR and count towards Ad Rank.');
+  const nb=G.groups.flatMap(g=>g.kw.split('\n').map(parseKw).filter(Boolean)).some(k=>/brewly/.test(k.text));
+  if(!nb)t('','No brand keywords. Bidding on "brewly" is cheap and converts well (but many would find you anyway, so check incrementality).');
+  if(G.groups.length<2)t('','One ad group for every theme. Split into tight ad groups (instant coffee, gifts, brand) so each ad matches its keywords.');
+  if(G.bid==='maxconv'&&G.tcpa>0&&G.tcpa<250)t('warn','Target CPA is very low. The system will bid timidly and you may get few impressions.');
+  const rk={bad:0,warn:1,'':2,good:3};return o.sort((a,b)=>rk[a.tone]-rk[b.tone]);
+}
+function gMissions(r){const T=r.T;return [['Junk spend under 10% (no Display, tight negatives)',T.junk/T.cost<.1],['Quality Score 7+ on every active keyword',r.kws.filter(k=>!k.none).every(k=>k.qs>=7)],['Ad strength Good or Excellent everywhere',r.strengths.every(s=>s==='Good'||s==='Excellent')],['Conv. value / cost 2.0 or better (tracked)',r.cfg.conv&&T.val/T.cost>=2],['Search impression share 50%+',T.is>=.5]]}
+
+let G,GH,gTab='kw';
+try{const d=JSON.parse(localStorage.getItem('ams_g')||'null');if(d){G=d.G;GH=d.H}}catch(e){}
+if(!G){G=defG();GH=[gRun(G,202)]}
+const saveG=()=>{try{localStorage.setItem('ams_g',JSON.stringify({G,H:GH}))}catch(e){}};
+
+function gBuilder(){
+  const ga=G;
+  $('gB').innerHTML=`<div class="tree"><a href="#g-camp">Campaign</a><a href="#g-ag">Ad groups</a><a href="#g-kp">Keyword Planner</a><a href="#gR">Results</a></div><p class="hint" style="margin:0 0 12px">The starter campaign below has some common beginner mistakes and has already run for a week. Read its report, fix the setup and publish again.</p>
+  <div class="lvl" id="g-camp"><h2><span>Campaign</span>${esc(ga.name)}</h2>
+   ${fld('Campaign name',inp(ga,'name'))}
+   ${fld('Campaign objective',segH(ga,'goal',[['sales','Sales'],['leads','Leads'],['traffic','Website traffic'],['awareness','Awareness and consideration'],['local','Local store visits'],['nogoal','Without guidance']]))}
+   ${fld('Campaign type',segH({t:'search'},'t',[['search','Search'],['pmax','Performance Max'],['display','Display'],['shopping','Shopping'],['video','Video'],['dg','Demand Gen']],['pmax','display','shopping','video','dg']),'This simulator covers Search, the core Google Ads skill.')}
+   <div class="card"><h3>Networks</h3>${chk(ga,'partners','Include Google search partners')}${chk(ga,'display','Include Google Display Network')}</div>
+   <div class="card">${fld('Locations',sel(ga,'loc',[['india','India'],['metros','Mumbai, Delhi, Bengaluru, Hyderabad, Chennai, Pune'],['blr','Bengaluru only']]))}${fld('Languages','<div>English</div>')}</div>
+   <div class="card"><h3>Conversions and bidding</h3>${chk(ga,'conv','Conversion action "Purchase" set up with the Google tag')}
+    ${fld('What do you want to focus on?',sel(ga,'bid',[['maxconv','Conversions (Maximize conversions)'],['maxvalue','Conversion value (Maximize conversion value)'],['maxclicks','Clicks (Maximize clicks)'],['manual','Manual CPC']]))}
+    ${ga.bid==='maxclicks'?fld('Maximum CPC bid limit (₹, 0 = none)',inp(ga,'cap','number','min="0" step="1"')):''}
+    ${ga.bid==='maxconv'?fld('Target cost per action (₹, 0 = off)',inp(ga,'tcpa','number','min="0" step="10"')):''}
+    ${ga.bid==='maxvalue'?fld('Target ROAS (%, 0 = off)',inp(ga,'troas','number','min="0" step="10"'),'300% means ₹3 of sales per ₹1 spent.'):''}
+    ${ga.bid==='manual'?'<p class="hint">Set a max CPC on each ad group below.</p>':''}</div>
+   <div class="card">${fld('Average daily budget (₹)',inp(ga,'budget','number','min="100" step="100"'),`Up to ${inr(ga.budget*30.4)} a month. Some days may spend up to 2× the daily budget.`)}
+    ${fld('Website speed (affects landing page experience)',sel(ga,'speed',[['slow','Slow (5.8s on mobile)'],['ok','OK (3.1s)'],['fast','Fast (1.4s)']]))}</div>
+   <div class="card"><h3>Negative keywords</h3><textarea data-f="neg" aria-label="Negative keywords" placeholder="machine&#10;recipe&#10;&quot;near me&quot;&#10;[cafe]">${esc(ga.neg)}</textarea><p class="hint">One per line. Broad negatives block searches containing all the words; "phrase" and [exact] work like keywords. Negatives don't match plurals or misspellings.</p></div>
+   <div class="card"><h3>Assets</h3>${chk(ga,'sitelinks','Sitelinks: Shop instant coffee · Gift boxes · Subscriptions · Reviews')}${chk(ga,'callouts','Callouts: Free shipping over ₹999 · 4.6★ rated · Single-origin Arabica')}</div>
+  </div>
+  <div class="lvl" id="g-ag"><h2><span>Ad groups</span>${ga.groups.length} ad group${ga.groups.length>1?'s':''}</h2>
+   ${ga.groups.map((g,i)=>{const a=adStrength(g);return `<div class="card"><div class="agh"><h3>Ad group ${i+1}</h3>${ga.groups.length>1?`<button class="addneg" data-delg="${i}">Remove</button>`:''}</div>
+    <div class="row2">${fld('Ad group name',inp(g,'name','text','',i))}${ga.bid==='manual'?fld('Default max CPC (₹)',inp(g,'cpc','number','min="1"',i)):''}</div>
+    <div class="fld"><span class="lab">Keywords</span><textarea data-f="kw" data-g="${i}" aria-label="Keywords">${esc(g.kw)}</textarea><p class="hint">broad match · "phrase match" · [exact match]</p></div>
+    <h3 style="margin-top:14px">Responsive search ad</h3>
+    <div class="row2">${fld('Final URL',sel(g,'lp',Object.entries(LP),i))}${fld('Display path',inp(g,'path','text','maxlength="15" placeholder="instant-coffee"',i))}</div>
+    <div class="fld"><span class="lab">Headlines, one per line <span class="cnt ${a.hl.length>15?'over':''}">${a.hl.length}/15</span></span><textarea data-f="hl" data-g="${i}" rows="6" aria-label="Headlines">${esc(g.hl)}</textarea><p class="hint">Max 30 characters each.${a.hl.filter(h=>h.length>30).map(h=>` <span class="r">Too long: "${esc(h)}" (${h.length})</span>`).join('')}</p></div>
+    <div class="fld"><span class="lab">Descriptions, one per line <span class="cnt ${a.ds.length>4?'over':''}">${a.ds.length}/4</span></span><textarea data-f="ds" data-g="${i}" aria-label="Descriptions">${esc(g.ds)}</textarea><p class="hint">Max 90 characters each.${a.ds.filter(h=>h.length>90).map(h=>` <span class="r">Too long (${h.length})</span>`).join('')}</p></div>
+    <div class="fld"><span class="lab">Ad strength: <span class="${a.lv>=3?'g':a.lv===2?'w':'r'}">${a.l}</span></span><div class="str">${[1,2,3,4].map(n=>`<i style="${n<=a.lv?`background:var(--${a.lv>=3?'good':a.lv===2?'warn':'bad'})`:''}"></i>`).join('')}</div>${a.tips.length?`<p class="hint">${a.tips.map(esc).join(' · ')}</p>`:''}</div>
+   </div>`}).join('')}
+   ${ga.groups.length<4?'<button class="btn ghost" id="gAdd" style="margin-top:12px">+ New ad group</button>':''}
+  </div>
+  <div class="lvl" id="g-kp"><h2><span>Tool</span>Keyword Planner</h2><p class="hint" style="margin-bottom:8px">Keyword ideas for "instant coffee", India, last 12 months. Click Add to put a keyword (phrase match) into ad group 1.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Keyword</th><th>Avg. monthly searches</th><th>Competition</th><th>Top of page bid (low – high)</th><th></th></tr></thead><tbody>
+   ${Q.filter(q=>!/brewly/.test(q.t)).sort((a,b)=>b.v-a.v).map(q=>`<tr><td data-l="Keyword">${q.t}</td><td data-l="Searches">${num(q.v)}</td><td data-l="Competition">${q.comp}</td><td data-l="Top of page bid">${inr(q.c*.7)} – ${inr(q.c*1.6)}</td><td data-l=""><button class="addneg" data-addkw="${q.t}">Add</button></td></tr>`).join('')}</tbody></table></div>
+  </div>`;
+  gSide();
+}
+function gSide(){
+  const g=G.groups[gPrev]||G.groups[0],a=adStrength(g),h=a.hl.slice(0,3).join(' | ')||'Your headline',d=a.ds.slice(0,2).join(' ')||'Your description';
+  $('gS').innerHTML=`<div class="panel"><h3>Ad preview</h3>${G.groups.length>1?`<div class="seg" style="margin-top:6px">${G.groups.map((x,i)=>`<button type="button" data-prev="${i}" aria-pressed="${i===gPrev}">${esc(x.name||'Ad group '+(i+1))}</button>`).join('')}</div>`:''}
+   <div class="serp"><div class="q">${esc((g.kw.split('\n')[0]||'').replace(/["\[\]]/g,''))}</div><div class="sp">Sponsored</div><div class="adv"><span class="fav">B</span><div><b>Brewly</b><div class="u">https://www.brewly.in${LPU[g.lp]?' › '+LPU[g.lp]:''}${g.path?' › '+esc(g.path):''}</div></div></div><span class="h">${esc(h)}</span><p>${esc(d)}</p>
+   ${G.callouts?'<p>Free shipping over ₹999 · 4.6★ rated · Single-origin Arabica</p>':''}${G.sitelinks?'<div class="sl"><a>Shop instant coffee</a><a>Gift boxes</a><a>Subscriptions</a><a>Reviews</a></div>':''}</div>
+   <p class="hint">Headlines and descriptions rotate; this shows one combination.</p>
+   <div class="est"><div><span>Ad strength</span><b class="big ${a.lv>=3?'g':a.lv===2?'w':'r'}">${a.l}</b></div><div><span>Weekly budget</span><b class="big">${inr(G.budget*7)}</b></div></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="gPub">Publish and run 1 week</button><button class="btn ghost" id="gReset">Reset</button></div></div>`;
+}
+let gPrev=0;
+function gResults(){
+  const r=GH[GH.length-1],el=$('gR');if(!r){el.innerHTML='';return}
+  const {T,cfg}=r,conv=cfg.conv,ms=gMissions(r);
+  const kwRows=r.kws.map(k=>`<tr><td data-l="Keyword">${esc(k.raw)}</td><td data-l="Match">${k.mt[0].toUpperCase()+k.mt.slice(1)}</td><td data-l="Ad group">${esc(k.g)}</td><td data-l="Status">${k.none?'<span class="w">Low search volume</span>':k.qs<=3?'<span class="r">Rarely shown</span>':'Eligible'}</td><td data-l="QS" class="${k.qs>=7?'g':k.qs<=4?'r':''}">${k.none?'—':k.qs+'/10'}</td><td data-l="Exp. CTR" class="${rank(k.ectr)}">${k.ectr}</td><td data-l="Ad rel." class="${rank(k.arel)}">${k.arel}</td><td data-l="LP exp." class="${rank(k.lpe)}">${k.lpe}</td><td data-l="Impr.">${num(k.impr)}</td><td data-l="Clicks">${num(k.clicks)}</td><td data-l="Cost">${inr(k.cost)}</td><td data-l="Conv.">${conv?k.conv.toFixed(1):'0'}</td></tr>`).join('');
+  const stRows=[...r.terms].sort((a,b)=>b.cost-a.cost).map(x=>`<tr><td data-l="Search term">${esc(x.t)}</td><td data-l="Keyword">${esc(x.kw)}</td><td data-l="Status">${x.neg?'<span class="g">Excluded</span>':'Added: none'}</td><td data-l="Impr.">${num(x.impr)}</td><td data-l="Clicks">${num(x.clicks)}</td><td data-l="Cost">${inr(x.cost)}</td><td data-l="Conv.">${conv?x.conv.toFixed(1):'0'}</td><td data-l="">${x.neg?'':`<button class="addneg" data-neg="${esc(x.t)}">Add as negative</button>`}</td></tr>`).join('')+(r.disp?`<tr><td data-l="Search term"><i>Display Network placements</i></td><td data-l="Keyword">—</td><td data-l="Status">—</td><td data-l="Impr.">${num(r.disp.impr)}</td><td data-l="Clicks">${num(r.disp.clicks)}</td><td data-l="Cost">${inr(r.disp.cost)}</td><td data-l="Conv.">${conv?r.disp.conv.toFixed(1):'0'}</td><td></td></tr>`:'');
+  el.innerHTML=`<h2 style="font-size:28px">Week ${GH.length} results</h2><p class="note">${esc(cfg.name)} · ${({maxconv:'Maximize conversions',maxvalue:'Maximize conversion value',maxclicks:'Maximize clicks',manual:'Manual CPC'})[cfg.bid]} · ${inr(cfg.budget)}/day</p>
+   <h3 style="margin-top:14px">Missions</h3><div class="miss">${ms.map(([t,ok])=>`<div class="${ok?'ok':''}">${t}</div>`).join('')}</div>
+   <div class="kpis">${[[num(T.impr),'Impr.'],[num(T.clicks),'Clicks'],[pct(T.clicks/T.impr),'CTR'],[inr2(T.cost/T.clicks),'Avg. CPC'],[kf(T.cost),'Cost'],[conv?T.rep.toFixed(1):'0','Conversions'],[conv?pct(T.rep/T.clicks):'—','Conv. rate'],[T.rep?inr(T.cost/T.rep):'—','Cost / conv.'],[conv?(T.val/T.cost).toFixed(2):'—','Conv. value / cost']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+   <h3 style="margin-top:20px">Search impression share</h3>
+   <div class="isbar"><div style="width:${T.is*100}%;background:var(--co)">${pct(T.is,0)} won</div><div style="width:${T.lostRank*100}%;background:var(--co2);color:var(--ink)">${pct(T.lostRank,0)} lost (rank)</div><div style="width:${T.lostBud*100}%;background:var(--warn)">${pct(T.lostBud,0)} lost (budget)</div></div>
+   <p class="note">Top impression share ${pct(T.top,0)} · ${num(T.elig)} eligible searches this week.</p>
+   <h2 style="margin-top:24px">Coach's notes</h2><ul class="coach">${gCoach(r).map(c=>`<li class="${c.tone}">${esc(c.x)}</li>`).join('')}</ul>
+   <div class="tabs seg" id="gTabs">${[['kw','Keywords'],['st','Search terms'],['hist','Week history']].map(([v,l])=>`<button type="button" data-gt="${v}" aria-pressed="${gTab===v}">${l}</button>`).join('')}</div>
+   <div class="scroll">${gTab==='kw'?`<table class="stack"><thead><tr><th>Keyword</th><th>Match type</th><th>Ad group</th><th>Status</th><th>Quality Score</th><th>Exp. CTR</th><th>Ad relevance</th><th>Landing page exp.</th><th>Impr.</th><th>Clicks</th><th>Cost</th><th>Conv.</th></tr></thead><tbody>${kwRows}</tbody></table>`
+    :gTab==='st'?`<table class="stack"><thead><tr><th>Search term</th><th>Keyword</th><th>Added / excluded</th><th>Impr.</th><th>Clicks</th><th>Cost</th><th>Conv.</th><th></th></tr></thead><tbody>${stRows}</tbody></table><p class="note">"Add as negative" adds an [exact] negative. For junk words that repeat (machine, recipe, jobs), type a broad negative of just that word.</p>`
+    :`<table class="stack"><thead><tr><th>Week</th><th>Cost</th><th>Clicks</th><th>Avg. CPC</th><th>Conv.</th><th>Cost/conv.</th><th>Value/cost</th><th>Impr. share</th></tr></thead><tbody>${GH.map((h,i)=>`<tr><td data-l="Week">${i+1}</td><td data-l="Cost">${kf(h.T.cost)}</td><td data-l="Clicks">${num(h.T.clicks)}</td><td data-l="Avg. CPC">${inr2(h.T.cost/h.T.clicks)}</td><td data-l="Conv.">${h.T.rep.toFixed(1)}</td><td data-l="Cost/conv.">${h.T.rep?inr(h.T.cost/h.T.rep):'—'}</td><td data-l="Value/cost" class="${h.T.val/h.T.cost>=BE?'g':'r'}">${(h.T.val/h.T.cost).toFixed(2)}</td><td data-l="Impr. share">${pct(h.T.is,0)}</td></tr>`).join('')}</tbody></table>`}</div>`;
+}
+
+/* ================= EVENTS ================= */
+function handlers(root,getSt,soft,hard){
+  root.addEventListener('input',e=>{const t=e.target,k=t.dataset.f;if(!k)return;const st=getSt(t);
+    st[k]=t.type==='checkbox'?t.checked:t.type==='number'?(+t.value||0):(t.tagName==='SELECT'&&/^\d+$/.test(t.value)&&typeof st[k]==='number')?+t.value:t.value;
+    (t.type==='checkbox'||t.tagName==='SELECT')?hard():soft(t)});
+}
+handlers($('mB'),()=>M,()=>{mSide();saveM()},()=>{mBuilder();saveM()});
+$('mB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.seg){const k=b.dataset.seg;let v=b.dataset.v;if(k==='advPl')v=v==='true';M[k]=v;if(k==='obj'){M.ev=OBJ[v].ev[0];if(v!=='sales'&&M.bidS==='roas')M.bidS='volume'}mBuilder();saveM()}
+  if(b.dataset.multi){const k=b.dataset.multi,v=b.dataset.v,a=M[k];
+    if(k==='locs'){if(v==='india')M.locs=['india'];else{M.locs=a.filter(x=>x!=='india');M.locs=M.locs.includes(v)?M.locs.filter(x=>x!==v):[...M.locs,v];if(!M.locs.length)M.locs=['india']}}
+    else M[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v];
+    if(k==='places'&&!M.places.length)M.places=['igfeed'];mBuilder();saveM()}});
+$('mS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='mPub'){MH.push(mRun(M,MH.length*97+11));saveM();mResults();$('mR').scrollIntoView({behavior:'smooth'})}
+  if(b.id==='mReset'){if(b.dataset.armed){M=defM();MH=[mRun(M,101)];saveM();mBuilder();mResults()}else{b.dataset.armed=1;b.textContent='Click again to reset';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Reset'}},3000)}}});
+$('mR').addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(b){mBk=b.dataset.bk;mResults()}});
+
+handlers($('gB'),t=>t.dataset.g!==undefined?G.groups[+t.dataset.g]:G,t=>{if(t.dataset.f==='hl'||t.dataset.f==='ds'||t.dataset.f==='kw'){clearTimeout(gT);gT=setTimeout(()=>{const s=document.activeElement,pos=s&&s.selectionStart,f=s&&s.dataset.f,g=s&&s.dataset.g;gBuilder();if(f){const n=$('gB').querySelector(`[data-f="${f}"]${g!==undefined?`[data-g="${g}"]`:''}`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}}},700)}gSide();saveG()},()=>{gBuilder();saveG()});
+let gT;
+$('gB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.seg&&b.dataset.seg!=='t'){G[b.dataset.seg]=b.dataset.v;gBuilder();saveG()}
+  if(b.id==='gAdd'){G.groups.push({name:'Ad group '+(G.groups.length+1),kw:'',cpc:15,lp:'product',path:'',hl:'',ds:''});gBuilder();saveG()}
+  if(b.dataset.delg){G.groups.splice(+b.dataset.delg,1);gPrev=0;gBuilder();saveG()}
+  if(b.dataset.addkw){const g=G.groups[0],l=`"${b.dataset.addkw}"`;if(!g.kw.split('\n').includes(l))g.kw=(g.kw.trim()?g.kw.trim()+'\n':'')+l;gBuilder();saveG();b.textContent='Added'}});
+$('gS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.prev){gPrev=+b.dataset.prev;gSide()}
+  if(b.id==='gPub'){GH.push(gRun(G,GH.length*131+7));saveG();gResults();$('gR').scrollIntoView({behavior:'smooth'})}
+  if(b.id==='gReset'){if(b.dataset.armed){G=defG();GH=[gRun(G,202)];gPrev=0;saveG();gBuilder();gResults()}else{b.dataset.armed=1;b.textContent='Click again to reset';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='Reset'}},3000)}}});
+$('gR').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.gt){gTab=b.dataset.gt;gResults()}
+  if(b.dataset.neg){const l=`[${b.dataset.neg}]`;if(!G.neg.split('\n').includes(l))G.neg=(G.neg.trim()?G.neg.trim()+'\n':'')+l;b.textContent='Added';b.disabled=true;gBuilder();saveG()}});
+
+function show(t){['meta','goog','guide'].forEach(x=>{$(x).hidden=x!==t;$('t-'+x).setAttribute('aria-selected',x===t)});window.scrollTo(0,0)}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab)};
+mBuilder();mResults();gBuilder();gResults();
+}
+</script>

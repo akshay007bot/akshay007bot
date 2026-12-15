@@ -1,0 +1,376 @@
+1
+00:00:00,200 --> 00:00:02,380
+Welcome to part four, optimisation.
+
+2
+00:00:02,380 --> 00:00:04,062
+Your campaigns are running.
+
+3
+00:00:04,062 --> 00:00:08,049
+Now, how do you know what's working, and what should you change?
+
+4
+00:00:08,049 --> 00:00:12,970
+We'll learn the key numbers, how to find problems, and how to scale what works.
+
+5
+00:00:13,670 --> 00:00:15,381
+First, the key metrics.
+
+6
+00:00:15,381 --> 00:00:19,024
+C P M is what you pay for a thousand impressions.
+
+7
+00:00:19,024 --> 00:00:22,295
+C T R is the percentage of people who click.
+
+8
+00:00:22,295 --> 00:00:24,600
+C P C is the cost of one click.
+
+9
+00:00:24,600 --> 00:00:28,987
+Cost per result, or C P A, is the cost of one sale or lead.
+
+10
+00:00:28,987 --> 00:00:31,663
+ROAS is revenue divided by ad spend.
+
+11
+00:00:31,663 --> 00:00:35,753
+And frequency is how many times one person saw your ad.
+
+12
+00:00:36,453 --> 00:00:39,459
+Before judging any number, know your break-even.
+
+13
+00:00:39,459 --> 00:00:42,715
+If a kurti sells for one thousand two hundred rupees
+
+14
+00:00:42,715 --> 00:00:45,409
+and your profit before ads is five hundred,
+
+15
+00:00:45,409 --> 00:00:48,665
+then you can pay up to five hundred rupees per sale.
+
+16
+00:00:48,665 --> 00:00:54,239
+That is your maximum cost per purchase, and your break-even ROAS is about two point four.
+
+17
+00:00:54,939 --> 00:00:57,331
+Second rule: don't judge too early.
+
+18
+00:00:57,331 --> 00:01:03,141
+Wait until an ad set has spent at least two to three times your target cost per sale,
+
+19
+00:01:03,141 --> 00:01:04,644
+or three to five days.
+
+20
+00:01:04,644 --> 00:01:06,421
+One bad day means nothing.
+
+21
+00:01:07,121 --> 00:01:08,246
+Open Ads Manager.
+
+22
+00:01:08,246 --> 00:01:11,026
+Look at Results and Cost per result first.
+
+23
+00:01:11,026 --> 00:01:16,718
+Festive sale: one hundred eighteen purchases at about two hundred seventy-five rupees.
+
+24
+00:01:16,718 --> 00:01:20,490
+Below our break-even of five hundred, so it's profitable.
+
+25
+00:01:20,490 --> 00:01:24,130
+Retargeting is even cheaper, one hundred seventy-seven.
+
+26
+00:01:24,830 --> 00:01:27,558
+The default columns don't show everything.
+
+27
+00:01:27,558 --> 00:01:30,741
+Click Columns, and choose Performance and clicks.
+
+28
+00:01:30,741 --> 00:01:35,093
+Now we see frequency, C P M, click-through rate and cost per click.
+
+29
+00:01:35,793 --> 00:01:36,928
+Look at frequency.
+
+30
+00:01:36,928 --> 00:01:39,135
+Retargeting is at three point nine.
+
+31
+00:01:39,135 --> 00:01:44,367
+That's normal for a small retargeting audience, but on a cold audience above three,
+
+32
+00:01:44,367 --> 00:01:46,637
+people are getting tired of your ad.
+
+33
+00:01:47,337 --> 00:01:49,919
+Better: make your own column set.
+
+34
+00:01:49,919 --> 00:01:52,893
+Click Columns, then Customise columns.
+
+35
+00:01:52,893 --> 00:01:59,232
+Tick amount spent, impressions, frequency, C T R, C P C, adds to cart, purchases,
+
+36
+00:01:59,232 --> 00:02:02,049
+cost per purchase and purchase ROAS.
+
+37
+00:02:02,049 --> 00:02:06,041
+Save it as a preset called Sales funnel, and apply.
+
+38
+00:02:06,741 --> 00:02:10,141
+Now you can find where the problem is, like a funnel.
+
+39
+00:02:10,141 --> 00:02:14,375
+If C T R is low, people don't like the ad, so change the creative.
+
+40
+00:02:14,375 --> 00:02:19,828
+If clicks are fine but few adds to cart, the problem is your website, price or offer.
+
+41
+00:02:19,828 --> 00:02:25,409
+If many add to cart but few buy, check the checkout, shipping cost and payment options.
+
+42
+00:02:26,109 --> 00:02:27,187
+Let's go deeper.
+
+43
+00:02:27,187 --> 00:02:28,602
+Open the Ad sets tab.
+
+44
+00:02:28,602 --> 00:02:30,218
+We have three audiences.
+
+45
+00:02:30,218 --> 00:02:34,664
+Broad and lookalike are around two hundred thirty rupees per sale.
+
+46
+00:02:34,664 --> 00:02:39,716
+The interest ad set is at four hundred sixty-six and says Learning limited,
+
+47
+00:02:39,716 --> 00:02:42,410
+which means it can't get enough results.
+
+48
+00:02:43,110 --> 00:02:46,964
+It has spent much more than two times our target, so turn it off.
+
+49
+00:02:46,964 --> 00:02:50,877
+The campaign budget will move to the better ad sets automatically.
+
+50
+00:02:51,577 --> 00:02:52,594
+Now the Ads tab.
+
+51
+00:02:52,594 --> 00:02:57,999
+The Reel video has a two point six percent click-through rate and the cheapest sales.
+
+52
+00:02:57,999 --> 00:03:03,085
+The static image has only zero point seven percent and frequency four point two.
+
+53
+00:03:03,085 --> 00:03:04,547
+People are bored of it.
+
+54
+00:03:04,547 --> 00:03:07,726
+Turn it off, and make more videos like the winner.
+
+55
+00:03:08,426 --> 00:03:10,329
+Breakdowns show who is buying.
+
+56
+00:03:10,329 --> 00:03:13,435
+Go to Campaigns, click Breakdown, and choose Age.
+
+57
+00:03:13,435 --> 00:03:17,303
+Twenty-five to forty-four year olds bring the cheapest sales.
+
+58
+00:03:17,303 --> 00:03:20,220
+Use this to plan creatives for this age group.
+
+59
+00:03:20,220 --> 00:03:23,010
+But don't narrow your targeting too quickly.
+
+60
+00:03:23,010 --> 00:03:25,609
+Meta is already putting more money there.
+
+61
+00:03:26,309 --> 00:03:28,200
+Now break down by placement.
+
+62
+00:03:28,200 --> 00:03:33,671
+Instagram Reels gives the cheapest sales, and Audience Network is very expensive.
+
+63
+00:03:33,671 --> 00:03:37,048
+This tells you to make more vertical Reels videos.
+
+64
+00:03:37,748 --> 00:03:40,445
+When something is profitable, scale it.
+
+65
+00:03:40,445 --> 00:03:41,759
+There are two ways.
+
+66
+00:03:41,759 --> 00:03:48,051
+Vertical scaling: increase the budget slowly, about twenty percent every two or three days.
+
+67
+00:03:48,051 --> 00:03:52,476
+A big jump, like doubling, can restart learning and raise costs.
+
+68
+00:03:52,476 --> 00:03:58,008
+Horizontal scaling: duplicate the winner to new audiences, or add new creatives.
+
+69
+00:03:58,708 --> 00:04:00,778
+Our festive sale is profitable.
+
+70
+00:04:00,778 --> 00:04:04,050
+Click the budget, and raise it by twenty percent,
+
+71
+00:04:04,050 --> 00:04:07,256
+from fifteen hundred to eighteen hundred rupees.
+
+72
+00:04:07,256 --> 00:04:07,589
+Save.
+
+73
+00:04:08,289 --> 00:04:12,140
+You can let Meta watch your ads with automated rules.
+
+74
+00:04:12,140 --> 00:04:13,012
+Click Rules.
+
+75
+00:04:13,012 --> 00:04:15,265
+Name it Stop expensive ad sets.
+
+76
+00:04:15,265 --> 00:04:17,299
+Apply to all active ad sets.
+
+77
+00:04:17,299 --> 00:04:19,116
+Action: turn off ad sets.
+
+78
+00:04:19,116 --> 00:04:23,475
+Condition: cost per result greater than five hundred rupees,
+
+79
+00:04:23,475 --> 00:04:28,561
+and impressions greater than eight thousand, over the last three days.
+
+80
+00:04:28,561 --> 00:04:29,506
+Click Create.
+
+81
+00:04:29,506 --> 00:04:32,194
+Now Meta checks every thirty minutes.
+
+82
+00:04:32,894 --> 00:04:35,158
+To learn what works, run A B tests.
+
+83
+00:04:35,158 --> 00:04:40,915
+Click A B test, choose Creative, and test one thing only, for example video versus image,
+
+84
+00:04:40,915 --> 00:04:42,403
+or two different hooks.
+
+85
+00:04:42,403 --> 00:04:47,836
+Pick cost per result as the key metric, run it for seven days, then keep the winner.
+
+86
+00:04:48,536 --> 00:04:50,217
+Here is a simple routine.
+
+87
+00:04:50,217 --> 00:04:53,981
+Every day, only check that ads are running and spending.
+
+88
+00:04:53,981 --> 00:04:58,417
+Twice a week, turn off losers and scale winners by twenty percent.
+
+89
+00:04:58,417 --> 00:05:01,307
+Every week, add two or three new creatives.
+
+90
+00:05:01,307 --> 00:05:05,139
+Every month, review your break-even and test a new offer.
+
+91
+00:05:05,839 --> 00:05:07,414
+That completes Meta Ads.
+
+92
+00:05:07,414 --> 00:05:13,190
+Know your break-even, wait for enough data, find the problem in the funnel, kill losers,
+
+93
+00:05:13,190 --> 00:05:16,735
+scale winners slowly, and keep adding fresh creatives.
+
+94
+00:05:16,735 --> 00:05:19,295
+In part five, we start with Google Ads.
+

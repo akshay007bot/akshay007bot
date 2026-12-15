@@ -1,0 +1,324 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Data-driven 50/50 case-study overlay. build.py writes fonts.css, reel_data.js and copies images next to this file.
+     window.render(t) draws the whole frame for time t (seconds), so rendering is deterministic frame by frame. -->
+<link rel="stylesheet" href="fonts.css">
+<script src="reel_data.js"></script>
+<style>
+:root{--cbg:#F4EFE6;--cink:#151515;--cacc:#B8862B;--io-dark:#14181F;--blue:#009CFC;--mint:#00FCA8;--io:linear-gradient(100deg,#009CFC,#00FCA8);--cfont:'Playfair Display',serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;font-family:'Inter Tight',sans-serif}
+.layer{position:absolute;inset:0;overflow:hidden}
+/* iOceane world */
+#io{background:var(--io-dark)}
+#io .grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(0,156,252,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,156,252,.07) 1px,transparent 1px);background-size:60px 60px}
+#io .g1,#io .g2{position:absolute;border-radius:50%;filter:blur(20px)}
+#io .g1{width:900px;height:900px;background:radial-gradient(circle,rgba(0,156,252,.28),transparent 65%)}
+#io .g2{width:800px;height:800px;background:radial-gradient(circle,rgba(0,252,168,.18),transparent 65%)}
+/* client world */
+#client{background:var(--cbg)}
+#client .ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;will-change:transform,opacity}
+#client .shade{position:absolute;inset:0}
+#seam{position:absolute;left:-100px;width:1280px;height:8px;margin-top:-4px;background:linear-gradient(90deg,var(--cacc),var(--blue),var(--mint));box-shadow:0 0 40px rgba(0,156,252,.6);transform-origin:center}
+/* type */
+.txt{position:absolute;left:70px;right:70px;text-align:center}
+.big{font-weight:700;letter-spacing:-.045em;line-height:.98}
+.cw .big{font-family:var(--cfont);letter-spacing:-.02em;font-weight:700}
+.iw .big{font-family:'Sora',sans-serif;letter-spacing:-.04em}
+.w{display:inline-block;will-change:transform,opacity,filter;margin:0 .12em}
+.acc{font-style:italic}
+.cw .acc{color:var(--cacc-hi)}
+.iw .acc{background:var(--io);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em;text-shadow:none;filter:drop-shadow(0 3px 10px rgba(0,0,0,.6))}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500;text-transform:uppercase;letter-spacing:.22em;font-size:30px}
+.cw .mono{display:inline-block;background:var(--cbg);color:var(--cacc);padding:12px 22px;border-radius:8px;letter-spacing:.22em} .iw .mono{color:var(--mint)}
+.ink-dark{color:var(--cink)} .ink-light{color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.75),0 4px 18px rgba(0,0,0,.6),0 8px 50px rgba(0,0,0,.55)}
+/* pill */
+#pill{position:absolute;left:50%;top:70px;transform:translateX(-50%);display:flex;align-items:center;gap:22px;padding:18px 36px;border-radius:70px;background:rgba(14,16,20,.78);border:1px solid rgba(255,255,255,.16);white-space:nowrap;z-index:20}
+#pill .chipbg{display:flex;align-items:center;border-radius:40px;padding:6px 14px}
+#pill img{display:block}
+#pill .x{color:rgba(255,255,255,.5);font-size:30px;font-weight:300}
+/* chapter label */
+.chap{display:inline-flex;align-items:center;gap:18px}
+.chap i{display:block;width:54px;height:3px;background:var(--io)}
+/* devices */
+.laptop{position:absolute;width:760px;left:160px}
+.lscreen{position:relative;width:760px;height:478px;background:#000;border:12px solid #1d1d1f;border-bottom-width:16px;border-radius:22px 22px 6px 6px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.45)}
+.lscreen img{position:absolute;left:0;top:0;width:736px}
+.lbase{width:860px;margin-left:-50px;height:26px;background:linear-gradient(#3b3b3d,#1a1a1c);border-radius:0 0 22px 22px}
+.phone{position:absolute;width:300px;height:620px;border-radius:50px;background:#0b0b0b;border:11px solid #2a2a2c;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.phone img{position:absolute;left:0;top:0;width:278px}
+.notch{position:absolute;left:50%;top:10px;width:90px;height:26px;margin-left:-45px;background:#000;border-radius:20px;z-index:3}
+/* stats */
+.stats{position:absolute;left:60px;right:60px;display:flex;justify-content:space-around;text-align:center}
+.stats b{display:block;font-weight:800;font-size:118px;letter-spacing:-.05em;line-height:1}
+.iw .stats b{font-family:'Sora';background:var(--io);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cw .stats b{font-family:var(--cfont);color:var(--cacc)}
+.stats i{font-style:normal;display:block;margin-top:14px;font-size:26px}
+/* keyword chip */
+.kw{display:inline-block;padding:26px 54px;border-radius:80px;background:var(--io);color:#06121a;font-family:'Sora';font-weight:800;font-size:72px;letter-spacing:-.01em;box-shadow:0 0 80px rgba(0,252,168,.35)}
+/* end card */
+.lockup{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:50px}
+.lockup .lx{width:3px;height:150px;background:linear-gradient(180deg,transparent,var(--cacc),var(--blue),transparent)}
+.lockup img{filter:drop-shadow(0 0 24px rgba(255,255,255,.15));display:block}
+.cream{background:#F7F3EA;border-radius:26px;padding:18px 26px}
+.trio{position:absolute;left:110px;right:110px;display:flex;justify-content:space-between;text-align:center}
+.trio b{display:block;font-family:'Sora';font-weight:800;font-size:60px;background:var(--io);-webkit-background-clip:text;background-clip:text;color:transparent}
+.trio i{font-style:normal;font-family:'JetBrains Mono';font-size:24px;letter-spacing:.16em;color:rgba(255,255,255,.88)}
+.sc{position:absolute;inset:0;opacity:0;z-index:10}
+/* cinematic layers */
+#client .ph .d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+#steam{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+#steam i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 68%);filter:blur(26px);will-change:transform,opacity}
+.bar{position:absolute;left:0;right:0;height:150px;background:#000;z-index:18}
+#leak{position:absolute;inset:-200px;z-index:17;mix-blend-mode:screen;pointer-events:none;opacity:0}
+.cine .big{letter-spacing:.04em}
+/* iOceane HUD: fills the iOceane half while the client's world tells the story */
+#iohud{position:absolute;left:90px;right:90px;z-index:9;opacity:0}
+#iohud .k{font-family:'JetBrains Mono';font-size:27px;letter-spacing:.26em;text-transform:uppercase;color:var(--mint)}
+#iohud .n{font-family:'Sora';font-weight:700;font-size:54px;letter-spacing:-.03em;margin:14px 0 34px}
+#iohud .st{display:flex;align-items:center;gap:22px;margin:16px 0;font-family:'JetBrains Mono';font-size:25px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+#iohud .st i{font-style:normal;width:50px;color:rgba(255,255,255,.6)}
+#iohud .st b{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+#iohud .st b u{position:absolute;inset:0;background:var(--io);transform-origin:left;transform:scaleX(0)}
+</style></head><body>
+<div class="layer" id="io"><div class="grid" id="iogrid"></div><div class="g1" id="g1"></div><div class="g2" id="g2"></div></div>
+<div class="layer" id="client"><div id="photos"></div><div class="shade" id="shade"></div><div id="steam"></div></div>
+<div id="seam"></div>
+<div id="scenes"></div>
+<div id="iohud"></div>
+<div id="leak"></div><div class="bar" id="barT" style="top:0"></div><div class="bar" id="barB" style="bottom:0"></div>
+<div id="pill"></div>
+<script>
+const R = window.REEL, W = 1080, H = 1920;
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eout = x => 1 - Math.pow(1 - clamp(x), 3);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const css = document.documentElement.style;
+css.setProperty('--cbg', R.palette.client_bg); css.setProperty('--cink', R.palette.client_ink);
+css.setProperty('--cacc', R.palette.client_accent);
+const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), L = c => .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+css.setProperty('--cacc-hi', L(hx(R.palette.client_accent)) < .12 ? `color-mix(in srgb, ${R.palette.client_accent} 45%, white)` : R.palette.client_accent); css.setProperty('--cfont', `'${R.client_font}',serif`);
+const lightClient = R.palette.client_is_light && !R.photos.length; // text sits on photos -> light text
+
+// ---- seam geometry: seam y (fraction of height that is client world, from top) + tilt in px ----
+const LAY = R.layout; // split | diagonal | alternate
+const TILT = LAY === 'diagonal' ? 210 : LAY === 'slash' ? -380 : 0;   // slash: a steep cut rising left to right
+const target = w => LAY === 'alternate' ? ({ client: 1.04, io: -0.04, both: .5 })[w] : ({ client: .66, io: .34, both: .5 })[w];
+
+// ---- photos (client world) ----
+const P = R.photos.length ? R.photos : [];
+const DEP = R.depth || {};
+P.forEach((src, i) => {
+  const d = document.createElement('div'); d.className = 'ph'; d.id = 'ph' + i;
+  if (DEP[i]) d.innerHTML = `<img class="d bg" src="${DEP[i].bg}"><img class="d fg" src="${DEP[i].fg}">`;   // 2.5D: background + cut-out subject
+  else d.style.backgroundImage = `url('${src}')`;
+  $('#photos').appendChild(d);
+});
+// steam: soft puffs rising from a point per photo (R.steam = {photoIndex: [x%, y%]}), deterministic in t
+const STEAM = R.steam || {}, NP = 22;
+for (let j = 0; j < NP; j++) { const e = document.createElement('i'); e.id = 'st' + j; $('#steam').appendChild(e); }
+const rnd = j => { const x = Math.sin(j * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+// ---- pill ----
+const clogo = `<img src="${R.client_logo}" style="height:${R.client_logo_pill_h}px">`;
+$('#pill').innerHTML = (R.client_logo_dark ? `<span class="chipbg" style="background:#F7F3EA">${clogo}</span>` : clogo) +
+  `<span class="x">×</span><img src="io_logo.png" style="height:40px">`;
+
+// ---- scenes ----
+function words(line, cls) {
+  return line.words.map(w => `<span class="w ${w.acc ? 'acc' : ''}" data-t="${w.t}">${esc(w.w)}</span>`).join(' ');
+}
+const host = $('#scenes');
+R.scenes.forEach((s, k) => {
+  const d = document.createElement('div'); d.className = 'sc'; d.id = 'sc' + k;
+  const regionTop = s.world === 'io' ? null : null;
+  let h = '';
+  const size = s.size || 108;
+  if (s.type === 'hook' || s.type === 'challenge' || s.type === 'line') {
+    const inClient = s.world !== 'io';
+    h += `<div class="${inClient ? 'cw' : 'iw'}"><div class="txt big ${inClient ? (lightClient ? 'ink-dark' : 'ink-light') : 'ink-light'}" data-anchor="${inClient ? 'client' : 'io'}" style="font-size:${size}px">` +
+      (s.label ? `<div style="margin-bottom:34px"><span class="mono">${esc(s.label)}</span></div>` : '') + words(s) + `</div></div>`;
+  } else if (s.type === 'intro') {
+    h += `<div class="cw"><div class="txt" data-anchor="client" style="font-family:var(--cfont);font-weight:700;font-size:84px;letter-spacing:-.01em"><span class="${lightClient ? 'ink-dark' : 'ink-light'}">${words(s)}</span>` +
+      (s.sub ? `<div style="margin-top:30px"><span class="mono" style="font-size:30px">${esc(s.sub)}</span></div>` : '') + `</div></div>`;
+    if (s.facts && s.facts.length) {
+      h += `<div class="iw"><div class="stats" data-anchor="io" style="height:200px">` + s.facts.map((f, j) =>
+        `<div><b data-n="${f.n}" data-suf="${esc(f.suffix || '')}" data-t="${s.t0 + .5 + j * .35}">0</b><i class="mono" style="color:rgba(255,255,255,.9);font-size:26px">${esc(f.label)}</i></div>`).join('') + `</div></div>`;
+    }
+  } else if (s.type === 'chapter') {
+    h += `<div class="iw"><div class="txt big ink-light" data-anchor="io" style="font-size:${size}px"><div class="chap mono" style="margin-bottom:30px"><i></i>${esc(s.label)}</div><br>${words(s)}</div></div>`;
+    const dev = s.device || 'laptop';
+    if (dev === 'laptop') h += `<div class="laptop" data-dev="client" style="top:0"><div class="lscreen"><img src="${s.shot || R.shots.desk}" data-scroll="${s.scroll || 0}"></div><div class="lbase"></div></div>`;
+    else h += `<div class="phone" data-dev="client" style="left:390px;top:0"><div class="notch"></div><img src="${s.shot || R.shots.mob}" data-scroll="${s.scroll || 0}"></div>`;
+  } else if (s.type === 'proof') {
+    h += `<div class="iw"><div class="txt big ink-light" data-anchor="io" style="font-size:${size}px">` + (s.label ? `<div class="mono" style="margin-bottom:30px">${esc(s.label)}</div>` : '') + words(s) + `</div>`;
+    if (s.facts && s.facts.length) h += `<div class="stats" data-anchor="io2" style="height:200px">` + s.facts.map((f, j) =>
+      `<div><b data-n="${f.n}" data-suf="${esc(f.suffix || '')}" data-pre="${esc(f.prefix || '')}" data-t="${s.t0 + .3 + j * .4}">0</b><i class="mono" style="color:rgba(255,255,255,.9);font-size:26px">${esc(f.label)}</i></div>`).join('') + `</div>`;
+    h += `</div>`;
+  } else if (s.type === 'cta') {
+    h += `<div class="cw"><div class="txt big ${lightClient ? 'ink-dark' : 'ink-light'}" data-anchor="client" style="font-size:${size}px">${words(s)}</div></div>`;
+    h += `<div class="iw"><div class="txt" data-anchor="io" style="font-size:30px"><div class="mono" style="margin-bottom:30px;color:#fff">Comment</div><span class="kw" id="kw${k}">${esc(R.keyword)}</span></div></div>`;
+  } else if (s.type === 'end') {
+    const cl = `<img src="${R.client_logo}" style="${R.lockup_style}">`;
+    // one centred column, so a tall stacked logo pushes everything down instead of overlapping
+    h += `<div class="endcol" style="position:absolute;left:0;right:0;top:0;bottom:120px;display:flex;flex-direction:column;align-items:center;justify-content:center">` +
+      `<div class="lockup" style="position:relative;top:auto">${R.client_logo_dark ? `<div class="cream">${cl}</div>` : `<div>${cl}</div>`}<div class="lx"></div><div><img src="io_logo.png" style="height:${R.io_lockup_h}px"></div></div>` +
+      (s.tagline ? `<div class="tag" style="margin-top:56px;font-family:'Sora';font-weight:600;font-size:50px;letter-spacing:-.01em;text-align:center;max-width:900px">${esc(s.tagline)}</div>` : '') +
+      `<div class="mono" style="margin-top:60px;color:rgba(255,255,255,.85);font-size:28px;letter-spacing:.22em">Strategy · Content · Ads · Websites</div>` +
+      `<div class="trio" style="position:relative;left:auto;right:auto;width:860px;margin-top:70px"><div><b>150+</b><i>Projects</i></div><div><b>120+</b><i>Clients</i></div><div><b>15+</b><i>Years</i></div></div>` +
+      `<div style="margin-top:90px;font-family:'Sora';font-weight:700;font-size:54px">ioceane.com</div>` +
+      `<div class="mono" style="margin-top:20px;color:rgba(255,255,255,.75);font-size:26px;letter-spacing:.14em">WhatsApp ${esc(R.whatsapp)}</div>` +
+      `<div style="margin-top:60px"><span class="kw" style="font-size:46px;padding:20px 40px">Comment “${esc(R.keyword)}”</span></div></div>`;
+  }
+  d.innerHTML = h; host.appendChild(d); s.el = d;
+});
+// HUD content: the chapters to come, as a case file
+const CH = R.scenes.filter(s => s.type === 'chapter');
+$('#iohud').innerHTML = `<div class="k">iOceane case file</div><div class="n">${esc(R.client)}</div>` + CH.map((c, i) => `<div class="st"><i>${String(i + 1).padStart(2, '0')}</i><span style="width:330px">${esc((c.label || '').replace(/^\d+\s*·\s*/, ''))}</span><b><u id="hu${i}"></u></b></div>`).join('');
+const sceneAt = t => { let k = 0; R.scenes.forEach((s, i) => { if (t >= s.t0) k = i; }); return k; };
+
+// seam position over time: eased move into each scene's target, starting 0.25 s before the scene
+const FULL = (Math.abs(TILT) / 2 + 80) / H;
+const tgt = s => s.full ? 1 + FULL : target(s.world);   // full: the client world fills the frame (cold open)
+function seamAt(t) {
+  let y = tgt(R.scenes[0]);
+  for (const s of R.scenes) {
+    const to = s.type === 'end' ? (LAY === 'alternate' ? -0.04 : -(Math.abs(TILT) / 2 + 60) / H) : tgt(s);   // clear the frame fully, even for a steep cut
+    const prevFull = R.scenes[R.scenes.indexOf(s) - 1] && R.scenes[R.scenes.indexOf(s) - 1].full;
+    const st = s.t0 - .25, dur = s.type === 'end' ? 1.1 : prevFull && !s.full ? .45 : .7;   // the first slash cuts in fast
+    if (t >= st) y = y + (to - y) * ease((t - st) / dur);
+  }
+  return y;
+}
+function setRegion(el, top, bottom, t, s, pad = 0) {
+  // vertically centre an element inside [top,bottom] (px)
+  const hh = el.offsetHeight; let y = (top + bottom) / 2 - hh / 2 + pad;
+  el.style.top = Math.round(y) + 'px';
+}
+
+window.render = function (t) {
+  const y = seamAt(t), yp = y * H;
+  // client world clip
+  const a = yp - TILT / 2, b = yp + TILT / 2;
+  $('#client').style.clipPath = `polygon(0 0,100% 0,100% ${b}px,0 ${a}px)`;
+  const sm = $('#seam'); sm.style.top = yp + 'px'; sm.style.transform = `rotate(${Math.atan2(TILT, W) * 180 / Math.PI}deg)`;
+  sm.style.opacity = (y > .02 && y < .98) ? 1 : 0;
+  // iOceane world drift
+  $('#iogrid').style.transform = `translate(${(t * 9) % 60}px,${(t * 14) % 60}px)`;
+  $('#g1').style.transform = `translate(${-200 + Math.sin(t * .4) * 120}px,${900 + Math.cos(t * .3) * 160}px)`;
+  $('#g2').style.transform = `translate(${500 + Math.cos(t * .35) * 140}px,${1300 + Math.sin(t * .5) * 140}px)`;
+  // photos: one per scene index (cycling), slow push-in, 0.6 s crossfade
+  const k = sceneAt(t);
+  if (P.length) {
+    P.forEach((_, i) => { $('#ph' + i).style.opacity = 0; });
+    const showPh = (idx, op, tt) => {
+      const i = idx % P.length, e = $('#ph' + i), p = clamp(tt / 7), dir = i % 2 ? -1 : 1;
+      e.style.opacity = Math.max(+e.style.opacity, op);
+      if (DEP[i]) {   // dolly: background drifts slowly, the food pushes toward camera faster (always covers its own spot)
+        e.style.transform = 'none';
+        e.querySelector('.bg').style.transform = `scale(${1.05 + .035 * p}) translate(${dir * 10 * p}px,0)`;
+        e.querySelector('.fg').style.transform = `scale(${1.05 + .11 * p}) translate(${dir * 10 * p}px,${-6 * p}px)`;
+        e.querySelector('.fg').style.transformOrigin = '50% 62%';
+      } else e.style.transform = `scale(${1.06 + .07 * p}) translate(${dir * 14 * p}px,0)`;
+    };
+    const s = R.scenes[k], fade = clamp((t - s.t0) / .6);
+    showPh(s.photo, 1, t - s.t0);
+    if (k > 0 && fade < 1) showPh(R.scenes[k - 1].photo, 1 - fade, t - R.scenes[k - 1].t0);
+  }
+  $('#shade').style.background = lightClient ? 'linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.55))'
+    : R.scenes[k].full ? 'linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,.72) 62%,rgba(0,0,0,.85) 100%)'
+    : 'linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.62) 24%,rgba(0,0,0,.3) 42%,rgba(0,0,0,.2) 100%)';
+  $('#shade').style.opacity = 1;
+  // pill
+  { // steam over the current photo, if it has a source point
+    const cur = R.scenes[k], sp = STEAM[cur.photo % Math.max(1, P.length)], sop = sp ? clamp((t - cur.t0 + .2) / .6) : 0;
+    for (let j = 0; j < NP; j++) {
+      const e = $('#st' + j), life = 5 + rnd(j) * 3, ph = ((t + rnd(j + 9) * life) % life) / life;   // 0..1 through each puff's life
+      const sz = 160 + ph * 520, x = sp ? sp[0] / 100 * W + (rnd(j + 3) - .5) * 160 + Math.sin(t * .6 + j) * 50 * ph : 0;
+      const yy = sp ? sp[1] / 100 * H - ph * 760 : 0;
+      e.style.width = e.style.height = sz + 'px';
+      e.style.transform = `translate(${x - sz / 2}px,${yy - sz / 2}px)`;
+      const z0 = cur.full ? H * .5 : 0, z1 = cur.full ? H : 660, dz = yy < z0 ? z0 - yy : yy > z1 ? yy - z1 : 0;   // keep steam out of the text zone
+      e.style.opacity = sop * Math.sin(Math.PI * ph) * .24 * clamp(dz / 380);
+    }
+  }
+  { // letterbox bars while the cold open is full-frame; they slide away as the slash cuts in
+    const firstCut = (R.scenes.find(s => !s.full) || { t0: 0 }).t0, has = R.scenes[0].full;
+    const p = has ? 1 - ease((t - firstCut + .2) / .5) : 0;
+    $('#barT').style.transform = `translateY(${-150 * (1 - p)}px)`; $('#barB').style.transform = `translateY(${150 * (1 - p)}px)`;
+  }
+  { // light leak: a warm flare sweeps across on every cut
+    let v = 0, xx = 0;
+    R.scenes.forEach((s, i) => { if (!i) return; const d = (t - s.t0 + .1) / .45; if (d > -1 && d < 2.2) { const g = Math.exp(-d * d * 1.6) * (d > 0 ? Math.exp(-d) : 1); if (g > v) { v = g; xx = (i % 2 ? -1 : 1) * (d * 700 - 300); } } });
+    const lk = $('#leak'); lk.style.opacity = v * .55;
+    lk.style.background = `radial-gradient(ellipse 50% 30% at ${50 + xx / 14}% 45%, ${R.palette.client_accent}88, rgba(255,140,60,.25) 45%, transparent 70%)`;
+  }
+  { // HUD: visible in the iOceane half during client-world scenes; bars scan in like a loading case file
+    const hud = $('#iohud'), cur = R.scenes[k], show = LAY !== 'alternate' && cur.world === 'client' && !cur.full && CH.length;
+    const nx = R.scenes[k + 1], t1 = nx ? nx.t0 : 1e9;
+    hud.style.opacity = show ? clamp((t - cur.t0 + .1) / .4) * (1 - clamp((t - t1 + .15) / .25)) : 0;
+    const iTop0 = Math.max(yp - TILT / 2, yp + TILT / 2) + 40; hud.style.top = Math.round((iTop0 + H - 110) / 2 - hud.offsetHeight / 2) + 'px';
+    CH.forEach((c, i) => { $('#hu' + i).style.transform = `scaleX(${clamp((t - 1.2 - i * 1.4) / 2.4) * .35})`; });
+  }
+  const pill = $('#pill'), endS = R.scenes[R.scenes.length - 1];
+  pill.style.opacity = clamp((t - .3) / .5) * (1 - clamp((t - endS.t0) / .4));
+  // regions (px)
+  const cTop = 190, cBot = Math.max(cTop + 10, Math.min(a, b) - 40), iTop = Math.max(a, b) + 40, iBot = H - 110;
+  R.scenes.forEach((s, i) => {
+    const e = s.el, nx = R.scenes[i + 1], t1 = nx ? nx.t0 : 1e9;
+    const op = clamp((t - s.t0 + .15) / .3) * (1 - clamp((t - t1 + .1) / .25));
+    e.style.opacity = op; e.style.display = op > 0 ? 'block' : 'none';
+    if (op <= 0) return;
+    e.querySelectorAll('[data-anchor]').forEach(el => {
+      const an = el.dataset.anchor;
+      if (an === 'client' && s.full) {   // cold open: big type in the lower third, tracking in slowly
+        setRegion(el, H * .56, H - 230);
+        const pr = clamp((t - s.t0) / Math.max(1, t1 - s.t0));
+        el.style.letterSpacing = (.06 - .08 * eout(pr)) + 'em';
+      }
+      else if (an === 'client') setRegion(el, LAY === 'alternate' && s.world === 'client' ? 260 : cTop, LAY === 'alternate' && s.world === 'client' ? H - 260 : cBot);
+      else if (an === 'io') {
+        if (s.type === 'proof' && s.facts && s.facts.length) setRegion(el, iTop, iTop + (iBot - iTop) * .55);
+        else if (s.type === 'intro') setRegion(el, iTop, iBot);
+        else setRegion(el, LAY === 'alternate' && s.world === 'io' ? 260 : iTop, LAY === 'alternate' && s.world === 'io' ? H - 260 : iBot);
+      } else if (an === 'io2') setRegion(el, iTop + (iBot - iTop) * .55, iBot);
+    });
+    e.querySelectorAll('[data-dev]').forEach(el => {
+      // device sits in the client region, rising in
+      const top = LAY === 'alternate' ? 330 : cTop, bot = LAY === 'alternate' ? H - 330 : cBot;
+      const avail = bot - top, natural = el.offsetHeight, sc = clamp(avail / natural, .35, 1.05);
+      el.style.transformOrigin = 'center top';
+      const rise = (1 - eout((t - s.t0) / .7)) * 80;
+      el.style.top = Math.round(top + (avail - natural * sc) / 2 + rise) + 'px';
+      el.style.transform = `scale(${sc})`;
+      const img = el.querySelector('img'), frame = img.parentElement;
+      const maxScroll = Math.max(0, img.offsetHeight - frame.clientHeight);
+      const prog = clamp((t - s.t0 - .5) / Math.max(1, (t1 - s.t0 - .8)));
+      img.style.transform = `translateY(${-maxScroll * (s.scroll || 0) - maxScroll * .25 * ease(prog)}px)`;
+    });
+    if (LAY === 'alternate' && s.type === 'chapter') {
+      // full-iOceane scene: device goes in the upper half of the iOceane world instead
+      e.querySelectorAll('[data-anchor="io"]').forEach(el => setRegion(el, H * .58, H - 200));
+    }
+    e.querySelectorAll('.w').forEach(w => {
+      const p = eout((t - +w.dataset.t) / .32);
+      w.style.opacity = p; w.style.filter = `blur(${(1 - p) * 14}px)`; w.style.transform = `translateY(${(1 - p) * 36}px)`;
+    });
+    e.querySelectorAll('b[data-n]').forEach(c => {
+      const p = eout((t - +c.dataset.t) / 1.2), n = +c.dataset.n;
+      const v = n >= 1000 ? Math.round(n * p).toLocaleString('en-IN') : (Number.isInteger(n) ? Math.round(n * p) : (n * p).toFixed(1));
+      c.textContent = (c.dataset.pre || '') + v + c.dataset.suf; c.style.opacity = clamp((t - +c.dataset.t + .2) / .3);
+    });
+    e.querySelectorAll('.kw').forEach(kw => { const p = eout((t - s.t0 - .4) / .5); kw.style.transform = `scale(${.7 + .3 * p})`; kw.style.opacity = p; });
+    if (s.type === 'end') {
+      const p = eout((t - s.t0 - .2) / .8);
+      e.querySelector('.lockup').style.transform = `translateY(${(1 - p) * 60}px)`; e.querySelector('.lockup').style.opacity = p;
+      const tg = e.querySelector('.tag'); if (tg) { const q = eout((t - s.t0 - .6) / .7); tg.style.opacity = q; tg.style.transform = `translateY(${(1 - q) * 30}px)`; tg.style.letterSpacing = `${.08 - .09 * q}em`; }
+    }
+  });
+};
+window.render(0);
+</script>
+</body></html>

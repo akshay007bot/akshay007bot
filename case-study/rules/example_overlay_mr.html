@@ -1,0 +1,247 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts2.css">
+<style>
+:root{--amber:#F4A834;--ink:#0A0A0A;--blue:#009CFC;--mint:#00FCA8;--io:linear-gradient(100deg,#009CFC,#00FCA8)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'Inter Tight',sans-serif;color:#fff}
+.sc{position:absolute;inset:0;opacity:0}
+.op{background:var(--ink)}
+.h{font-family:'Inter Tight';font-weight:700;letter-spacing:-0.045em;line-height:.95}
+.a{font-style:italic;font-weight:400;color:var(--amber);letter-spacing:-0.035em}
+.w{display:inline-block;will-change:transform,opacity,filter}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500;text-transform:uppercase;letter-spacing:.28em;font-size:24px;color:rgba(255,255,255,.62)}
+.mono.am{color:var(--amber)}
+.center{position:absolute;left:0;right:0;text-align:center}
+.shadow{text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(244,168,52,.30),rgba(244,168,52,0) 65%)}
+.chap{position:absolute;left:80px;top:250px;display:flex;align-items:center;gap:18px}
+.chap i{display:block;width:44px;height:2px;background:var(--amber)}
+/* co-brand pill */
+#pill{position:absolute;left:50%;top:84px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:16px 34px 16px 26px;border-radius:60px;background:rgba(14,14,14,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);opacity:0;white-space:nowrap}
+#pill .mr{height:46px}
+#pill .t{font-weight:600;font-size:28px;letter-spacing:-.01em}
+#pill .x{color:rgba(255,255,255,.45);font-size:24px}
+#pill .io{height:38px}
+/* s2 */
+.stat{position:absolute;top:1060px;width:33.33%;text-align:center}
+.stat b{display:block;font-family:'Inter Tight';font-weight:700;font-size:112px;letter-spacing:-.05em;line-height:1;color:var(--amber)}
+.stat i{font-style:normal;display:block;margin-top:14px}
+.dots{display:grid;grid-template-columns:repeat(5,14px);gap:10px;justify-content:center;margin-top:24px}
+.dots s{width:14px;height:14px;border-radius:50%;background:var(--amber);text-decoration:none;opacity:.15}
+/* s3 */
+#s3{background:#d6d6d6;overflow:hidden}
+.grid{position:absolute;left:-40px;top:-60px;width:1160px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:26px}
+.card{background:#efefef;border-radius:10px;height:380px;padding:22px;font-family:Arial,sans-serif;border:1px solid #c6c6c6}
+.card .p{height:200px;background:repeating-linear-gradient(45deg,#cfcfcf 0 14px,#d9d9d9 14px 28px);border-radius:6px}
+.card .t{margin-top:16px;height:16px;width:80%;background:#bdbdbd;border-radius:3px}
+.card .t2{margin-top:10px;height:16px;width:50%;background:#cdcdcd;border-radius:3px}
+.card .btn{margin-top:22px;height:44px;background:#a8a8a8;border-radius:4px;color:#eee;font-size:17px;font-weight:bold;text-align:center;line-height:44px;letter-spacing:.08em}
+.stamp{position:absolute;left:70px;right:70px;top:700px;background:#0a0a0a;padding:56px 50px 64px;border-radius:6px;border-left:6px solid var(--amber)}
+.strike{position:absolute;height:10px;background:var(--amber);border-radius:5px;transform-origin:left center}
+/* devices */
+.laptop{position:absolute;left:90px;top:700px;width:900px}
+.lscreen{position:relative;width:900px;height:566px;background:#000;border:14px solid #1d1d1f;border-bottom-width:18px;border-radius:26px 26px 6px 6px;overflow:hidden;box-shadow:0 40px 140px rgba(244,168,52,.18)}
+.lscreen img{position:absolute;left:0;top:0;width:872px}
+.lbase{width:1020px;margin-left:-60px;height:30px;background:linear-gradient(#3b3b3d,#1a1a1c);border-radius:0 0 26px 26px}
+.phone{position:absolute;left:620px;top:1010px;width:330px;height:680px;border-radius:54px;background:#0b0b0b;border:12px solid #2a2a2c;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.phone img{position:absolute;left:0;top:0;width:306px}
+.notch{position:absolute;left:50%;top:12px;width:96px;height:28px;margin-left:-48px;background:#000;border-radius:20px;z-index:3}
+/* s6 */
+.row{position:absolute;left:80px;right:80px;display:flex;align-items:center;gap:30px;padding:26px 30px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:rgba(10,10,10,.72)}
+.row .n{font-family:'JetBrains Mono';font-size:26px;color:rgba(255,255,255,.45);width:60px}
+.row .tt{font-weight:700;font-size:54px;letter-spacing:-.03em;flex:1}
+.row .ck{font-family:'JetBrains Mono';font-size:22px;letter-spacing:.2em;color:rgba(244,168,52,.8)}
+.row.on{border-color:var(--amber);background:rgba(28,20,8,.88);box-shadow:0 0 60px rgba(244,168,52,.18)}
+.row.on .n{color:var(--amber)}
+.chip{display:inline-block;font-family:'JetBrains Mono';font-size:22px;letter-spacing:.14em;padding:12px 20px;border-radius:40px;border:1.5px solid rgba(244,168,52,.7);color:#ffd9a0;background:rgba(244,168,52,.08);text-transform:uppercase;margin-right:12px}
+/* s8 */
+.iopill{display:inline-block;padding:24px 52px;border-radius:80px;background:var(--io);color:#071017;font-family:'Sora';font-weight:800;font-size:84px;letter-spacing:-.02em}
+.stats3{position:absolute;left:110px;right:110px;display:flex;justify-content:space-between;text-align:center}
+.stats3 b{display:block;font-family:'Sora';font-weight:800;font-size:58px;background:var(--io);-webkit-background-clip:text;color:transparent}
+.stats3 i{font-style:normal;font-family:'JetBrains Mono';font-size:19px;letter-spacing:.22em;color:rgba(255,255,255,.65)}
+.sep{width:1px;background:rgba(255,255,255,.18)}
+.lockup{position:absolute;left:0;right:0;height:190px;display:flex;align-items:center;justify-content:center;gap:56px}
+.lockup img{filter:drop-shadow(0 0 26px rgba(255,255,255,.16))}
+.lx{width:2px;height:140px;background:linear-gradient(180deg,rgba(244,168,52,0),rgba(244,168,52,.9),rgba(0,156,252,.9),rgba(0,156,252,0))}
+</style></head><body>
+
+<!-- S1a hook -->
+<div class="sc" id="s1a">
+  <div style="position:absolute;left:0;right:0;bottom:0;height:1150px;background:linear-gradient(transparent,rgba(8,7,5,.9))"></div>
+  <div class="center h shadow" style="top:1050px;font-size:112px">
+    <span class="w" data-t="0.05">Their</span> <span class="w" data-t="0.32">radios</span> <span class="w" data-t="0.78">keep</span><br>
+    <span class="w" data-t="1.14">security</span> <span class="w" data-t="1.58">teams</span><br>
+    <span class="w a" data-t="2.02">talking.</span>
+  </div>
+</div>
+<!-- S1b -->
+<div class="sc" id="s1b">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(8,7,5,.15),rgba(8,7,5,.85))"></div>
+  <div class="center h shadow" style="top:660px;font-size:210px"><span class="w" data-t="2.84">Online?</span></div>
+  <div class="center h shadow" style="top:1010px;font-size:110px"><span class="w" data-t="3.74">Nobody was</span><br><span class="w a" data-t="4.26">listening.</span></div>
+</div>
+<!-- S2 opening card -->
+<div class="sc" id="s2">
+  <div style="position:absolute;inset:0;background:rgba(10,10,10,.8)"></div>
+  <div class="glow" style="width:1100px;height:1100px;left:-10px;top:120px"></div>
+  <div class="center mono am" style="top:400px" id="s2cap">Case Study</div>
+  <div class="lockup" style="top:500px">
+    <div id="lk1"><img src="io_trim.png" style="width:460px;display:block"></div>
+    <div id="lk2" class="lx"></div>
+    <div id="lk3"><img src="mr_trim.png" style="height:170px;display:block"></div>
+  </div>
+  <div class="center" style="top:790px;font-family:'Inter Tight';font-weight:600;font-size:60px;letter-spacing:.14em;text-transform:uppercase"><span class="w" data-t="5.92">MR Communications</span></div>
+  <div class="center mono" style="top:880px;font-size:20px"><span class="w" data-t="6.3">End-to-end digital growth · B2B</span></div>
+  <div style="position:absolute;left:140px;right:140px;top:990px;height:1px;background:rgba(244,168,52,.35)" id="s2line"></div>
+  <div class="stat" style="left:0" id="st1"><b id="c1">0+</b><i class="mono" style="font-size:19px">Years</i><div class="dots" id="d1"></div></div>
+  <div class="stat" style="left:33.33%" id="st2"><b id="c2">0+</b><i class="mono" style="font-size:19px">Devices</i><div class="dots" id="d2"></div></div>
+  <div class="stat" style="left:66.66%" id="st3"><b id="c3">0+</b><i class="mono" style="font-size:19px">Models</i><div class="dots" id="d3"></div></div>
+</div>
+<!-- S3 challenge -->
+<div class="sc" id="s3">
+  <div class="grid" id="grid"></div>
+  <div class="center h" id="bo" style="top:740px;font-size:180px;color:#0a0a0a">But<br><span class="a" style="color:#0a0a0a;font-weight:500">online…</span></div>
+  <div class="stamp" id="stamp">
+    <div class="mono am" style="font-size:22px;margin-bottom:28px">The challenge</div>
+    <div class="h" style="font-size:118px"><span class="w" data-t="11.4">Just</span> <span class="w" data-t="11.68">another</span><br><span class="w a" data-t="12.1" style="color:#9a9a9a">hardware</span> <span class="w a" data-t="12.6" style="color:#9a9a9a">shop.</span></div>
+  </div>
+</div>
+<!-- S4 strategy -->
+<div class="sc op" id="s4">
+  <div class="glow" style="width:900px;height:900px;left:90px;top:560px;opacity:.6"></div>
+  <div class="chap"><i></i><span class="mono am">The strategy</span></div>
+  <div class="center mono" style="top:600px"><span class="w" data-t="13.6">So at</span></div>
+  <div class="center" style="top:650px"><img src="io_logo.png" style="height:124px" class="w" data-t="13.75"></div>
+  <div class="center h" style="top:880px;font-size:136px">
+    <span class="w" data-t="14.58">We didn't</span><br><span class="w" data-t="14.96">start with</span><br><span class="w a" data-t="15.4" style="font-size:150px">ads.</span>
+  </div>
+  <div class="strike" id="adstrike" style="left:400px;top:1235px;width:285px"></div>
+</div>
+<!-- S5a brand -->
+<div class="sc op" id="s5a">
+  <div class="glow" id="g1" style="width:1100px;height:1100px;left:-10px;top:700px"></div>
+  <div class="chap"><i></i><span class="mono am">01 · Brand</span></div>
+  <div class="center h" style="top:400px;font-size:92px"><span class="w" data-t="16.2">We started with</span><br><span class="w" data-t="16.86">how they're</span> <span class="w a" data-t="17.3">seen.</span></div>
+  <div class="center h" style="top:760px"><span class="w" data-t="18.08" style="font-size:150px;color:#555">Dealer</span></div>
+  <div class="strike" id="dstrike" style="left:300px;top:842px;width:480px"></div>
+  <div class="center" style="top:960px;font-size:70px;color:var(--amber)"><span class="w" data-t="18.9">↓</span></div>
+  <div class="center mono am" style="top:1100px;font-size:26px"><span class="w" data-t="19.2">Mission-critical</span></div>
+  <div class="center h" style="top:1160px;font-size:200px"><span class="w a" data-t="19.88" style="font-weight:500">Partner.</span></div>
+</div>
+<!-- S5b website -->
+<div class="sc op" id="s5b">
+  <div class="glow" style="width:1200px;height:1200px;left:-60px;top:560px"></div>
+  <div class="chap"><i></i><span class="mono am">02 · Website</span></div>
+  <div class="center h" style="top:400px;font-size:100px"><span class="w" data-t="20.8">Built around</span> <span class="w a" data-t="21.78">specs.</span></div>
+  <div id="devices" style="position:absolute;inset:0">
+    <div class="laptop"><div class="lscreen"><img src="mr_desk.jpg" id="dimg"></div><div class="lbase"></div></div>
+    <div class="phone"><div class="notch"></div><img src="mr_mob.jpg" id="pimg"></div>
+  </div>
+  <div style="position:absolute;left:80px;top:1440px;width:520px" class="h"><span class="mono" style="display:block;margin-bottom:16px;font-size:20px"><span class="w" data-t="22.48">For the buyers</span></span><span style="font-size:76px" class="w a" data-t="23.38">who sign off.</span></div>
+</div>
+<!-- S6 system -->
+<div class="sc" id="s6">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.86),rgba(10,10,10,.6) 45%,rgba(10,10,10,.92))"></div>
+  <div class="chap"><i></i><span class="mono am" id="chap6">03 · SEO · AEO · GEO</span></div>
+  <div class="center h" style="top:390px;font-size:96px"><span class="w" data-t="24.28">Then we made them</span><br><span class="w a" data-t="24.86">findable.</span></div>
+  <div class="row" id="r1" style="top:740px"><span class="n">01</span><span class="tt">Brand</span><span class="ck">DONE ✓</span></div>
+  <div class="row" id="r2" style="top:880px"><span class="n">02</span><span class="tt">Website</span><span class="ck">DONE ✓</span></div>
+  <div class="row" id="r3" style="top:1020px;flex-wrap:wrap"><span class="n">03</span><span class="tt">Findable</span><div style="width:100%;padding-left:90px;margin-top:14px"><span class="chip w" data-t="25.92">Google</span><span class="chip w" data-t="26.72">AI answers</span></div></div>
+  <div class="row" id="r4" style="top:1250px;flex-wrap:wrap"><span class="n">04</span><span class="tt">Only then, ads.</span><div style="width:100%;padding-left:90px;margin-top:14px"><span class="chip w" data-t="29.3">Every lead tracked</span></div></div>
+</div>
+<!-- S7 payoff -->
+<div class="sc op" id="s7">
+  <div class="glow" style="width:1200px;height:1000px;left:-60px;top:500px"></div>
+  <div class="center h" style="top:330px;font-size:108px"><span class="w" data-t="30.72">Same company.</span><br><span class="w" data-t="31.8">Same 20 years.</span></div>
+  <div id="s7img" style="position:absolute;left:70px;top:610px;width:940px;border-radius:22px;overflow:hidden;border:1px solid rgba(244,168,52,.3);box-shadow:0 40px 140px rgba(244,168,52,.2);opacity:0;background:#0b0b0b;transform-origin:50% 0"><div style="height:44px;background:#1c1c1e;display:flex;align-items:center;gap:10px;padding-left:20px"><i style="width:13px;height:13px;border-radius:50%;background:#ff5f57"></i><i style="width:13px;height:13px;border-radius:50%;background:#febc2e"></i><i style="width:13px;height:13px;border-radius:50%;background:#28c840"></i><span style="margin-left:24px;font-size:18px;color:#8a8a8a;font-family:'JetBrains Mono'">mrcommunications.org</span></div><img src="site_desk_top.png" style="width:940px;display:block"></div>
+  <div class="center h" style="top:1360px;font-size:104px"><span class="w" data-t="33.06">Now it</span> <span class="w a" data-t="33.36">finally</span><br><span class="w a" data-t="33.68">looks like it.</span></div>
+</div>
+<!-- S8 CTA -->
+<div class="sc op" id="s8">
+  <div class="glow" id="g8" style="width:1200px;height:1200px;left:-60px;top:300px;opacity:.7"></div>
+  <div id="q" class="center h" style="top:640px;font-size:118px">
+    <span class="w" data-t="34.86">Is your</span> <span class="w" data-t="35.1">website</span><br><span class="w a" data-t="35.5">hiding</span> <span class="w" data-t="35.92">how good</span><br><span class="w" data-t="36.44">you are?</span>
+  </div>
+  <div id="end" style="position:absolute;inset:0;opacity:0">
+    <div class="center mono" style="top:300px">Comment</div>
+    <div class="center" style="top:350px"><span class="iopill" id="ctapill">BLIND SPOT</span></div>
+    <div class="center mono" style="top:520px;font-size:19px;letter-spacing:.18em">We'll show you what your website hides</div>
+    <div style="position:absolute;left:140px;right:140px;top:640px;height:1px;background:rgba(255,255,255,.14)"></div>
+    <div class="center mono" style="top:700px;font-size:20px">Case study</div>
+    <div class="lockup" style="top:760px;height:170px" id="endlogo">
+      <img src="io_trim.png" style="width:400px;display:block"><div class="lx" style="height:120px"></div><img src="mr_trim.png" style="height:148px;display:block">
+    </div>
+    <div class="center" style="top:1010px;font-family:Sora;font-size:32px;color:rgba(255,255,255,.88)">Strategy · Content · Ads · Websites</div>
+    <div class="stats3" style="top:1110px">
+      <div><b>150+</b><i>PROJECTS</i></div><div class="sep"></div>
+      <div><b>120+</b><i>CLIENTS</i></div><div class="sep"></div>
+      <div><b>15+</b><i>YEARS</i></div>
+    </div>
+    <div class="center" style="top:1320px;font-family:Sora;font-weight:600;font-size:40px">ioceane.com</div>
+    <div class="center" style="top:1382px;font-size:28px;color:rgba(255,255,255,.72)">WhatsApp +91 90199 31101 · Bengaluru</div>
+  </div>
+</div>
+
+<div id="pill"><img class="mr" src="mr_trim.png"><span class="t">MR Communications</span><span class="x">×</span><img class="io" src="io_trim.png"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const win=(t,a,b,fi=.3,fo=.3)=>cl((t-a)/fi)*cl((b-t)/fo);
+const g=$('#grid');for(let i=0;i<15;i++)g.insertAdjacentHTML('beforeend','<div class="card"><div class="p"></div><div class="t"></div><div class="t2"></div><div class="btn">ADD TO CART</div></div>');
+['#d1','#d2','#d3'].forEach(d=>{for(let i=0;i<15;i++)$(d).insertAdjacentHTML('beforeend','<s></s>')});
+const words=[...document.querySelectorAll('.w')];
+function wordAnim(t){words.forEach(el=>{const s=+el.dataset.t;const p=eo((t-s+0.06)/0.45);
+  el.style.opacity=p;el.style.transform=`translateY(${(1-p)*40}px)`;el.style.filter=`blur(${(1-p)*14}px)`;});}
+const S={s1a:[0,2.75,.05,.25],s1b:[2.72,5.05,.2,.25],s2:[5.0,10.1,.35,.25],s3:[9.85,13.5,.3,.12],s4:[13.38,16.15,.08,.06],
+  s5a:[16.1,20.75,.06,.3],s5b:[20.5,24.4,.3,.35],s6:[24.1,30.75,.35,.3],s7:[30.4,34.95,.3,.3],s8:[34.7,40.2,.3,.01]};
+function dots(sel,t0,n){[...$(sel).children].forEach((d,i)=>{d.style.opacity=0.15+0.85*eo((t-t0-i*0.035)/0.2)});}
+let t=0;
+window.render=function(tt){t=tt;
+  for(const k in S){const [a,b,fi,fo]=S[k];$('#'+k).style.opacity=win(t,a,b,fi,fo);}
+  wordAnim(t);
+  $('#pill').style.opacity=win(t,0.5,34.7,.6,.3)*((t>9.9&&t<13.4)||(t>5.0&&t<10.0)?0:1);
+  // S2
+  [['#s2cap',5.1],['#lk1',5.25],['#lk2',5.45],['#lk3',5.4]].forEach(([s,ts])=>{const q=eo((t-ts)/0.6);$(s).style.opacity=q;$(s).style.transform=`translateY(${(1-q)*30}px) scale(${0.94+0.06*q})`;});
+  $('#s2line').style.transform=`scaleX(${eo((t-6.6)/0.6)})`;
+  const c1=eo((t-7.06)/0.9),c2=eo((t-8.28)/1.1),c3=eo((t-9.0)/0.7);
+  $('#c1').textContent=Math.round(20*c1)+'+';$('#st1').style.opacity=cl((t-7.0)/0.2);
+  $('#c2').textContent=Math.round(1000*c2)+'+';$('#st2').style.opacity=cl((t-8.2)/0.2);
+  $('#c3').textContent=Math.round(40*c3)+'+';$('#st3').style.opacity=cl((t-8.95)/0.2);
+  dots('#d1',7.06);dots('#d2',8.28);dots('#d3',9.0);
+  // S3
+  const d=(t-9.85);$('#grid').style.transform=`translateY(${-d*40}px) scale(${1.05+d*0.01})`;
+  const gl=(t>12.1&&t<12.35)||(t>12.6&&t<12.8);
+  $('#stamp').style.transform=gl?`translate(${(Math.sin(t*300)*14)|0}px,0)`:'none';
+  $('#grid').style.filter=`grayscale(1) blur(${gl?6:1.5}px)`;
+  $('#stamp').style.opacity=eo((t-11.05)/0.3);
+  $('#bo').style.opacity=eo((t-10.1)/0.3)*(1-eo((t-11.0)/0.25));$('#bo').style.transform=`scale(${1+0.04*cl((t-10.1)/1)})`;
+  // S4
+  $('#adstrike').style.transform=`scaleX(${eio((t-15.55)/0.35)})`;
+  $('#s4').style.transform=`scale(${1+0.02*cl((t-13.4)/2.7)})`;
+  // S5a
+  $('#dstrike').style.transform=`scaleX(${eio((t-18.75)/0.35)})`;
+  $('#g1').style.transform=`scale(${0.8+0.4*eo((t-19.6)/1)})`;
+  // S5b
+  const p=cl((t-20.5)/3.9);
+  $('#devices').style.transform=`translateY(${(1-eo((t-20.5)/0.8))*120}px) scale(${1+0.05*p})`;
+  $('#dimg').style.transform=`translateY(${-eio(cl((t-21.2)/3.0))*1500}px)`;
+  $('#pimg').style.transform=`translateY(${-eio(cl((t-21.0)/3.2))*1900}px)`;
+  // S6
+  $('#chap6').textContent=t<28.4?'03 · SEO · AEO · GEO':'04 · Social & Ads';
+  [['#r1',24.2,0],['#r2',24.35,0],['#r3',24.86,28.4],['#r4',28.58,99]].forEach(([s,ts,te])=>{const e=$(s);const q=eo((t-ts)/0.5);
+    e.style.opacity=q*(s==='#r1'||s==='#r2'?0.6:1);e.style.transform=`translateX(${(1-q)*50}px)`;e.classList.toggle('on',t>=ts&&t<te);});
+  // S7
+  $('#s7img').style.opacity=eo((t-31.2)/0.8);$('#s7img').style.transform=`translateY(${(1-eo((t-31.2)/0.9))*80}px) scale(${1+0.04*cl((t-31.2)/3.6)})`;
+  // S8
+  const qq=eo((t-37.05)/0.45);$('#q').style.opacity=1-qq;$('#q').style.transform=`translateY(${-qq*80}px)`;
+  $('#end').style.opacity=qq;$('#ctapill').style.transform=`scale(${0.85+0.15*eo((t-37.2)/0.5)})`;
+  $('#endlogo').style.transform=`scale(${0.92+0.08*eo((t-38.4)/0.8)})`;
+  $('#g8').style.transform=`translate(${Math.sin(t*.7)*60}px,${Math.cos(t*.5)*50}px)`;
+};
+render(0);
+</script>
+</body></html>

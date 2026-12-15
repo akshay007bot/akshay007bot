@@ -1,0 +1,29 @@
+{
+	email {$ACME_EMAIL}
+}
+
+# The shop. Caddy gets and renews the HTTPS certificate automatically.
+{$STORE_DOMAIN}, www.{$STORE_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+	# Common attack targets that a shop does not need
+	@blocked path /xmlrpc.php /wp-config.php /readme.html /license.txt
+	respond @blocked 404
+	reverse_proxy wordpress:80 {
+		header_up X-Forwarded-Proto https
+	}
+}
+
+# Automation dashboard: a password prompt in front of n8n's own login.
+{$N8N_DOMAIN} {
+	basic_auth {
+		{$N8N_ADMIN_USER} {$N8N_ADMIN_HASH}
+	}
+	reverse_proxy n8n:5678
+}

@@ -1,0 +1,156 @@
+{
+ "slug": "globesome",
+ "client": "Globesome",
+ "client_url": "http://globesome.in/",
+ "case_study_url": "https://ioceane.com/case-studies/globesome",
+ "status": "approved for test render",
+ "concept": "Thirty years on India's wildest rivers, but the story lived in photo albums. We put it where travellers actually look.",
+ "keyword": "RIVER",
+ "layout": "alternate",
+ "voice": "am_michael",
+ "speed": 1.1,
+ "whatsapp": "+91 90199 31101",
+ "palette": {
+  "client_bg": "#F8F4F1",
+  "client_accent": "#842424",
+  "client_ink": "#151515",
+  "client_is_light": true
+ },
+ "client_font": "Bebas Neue",
+ "lines": [
+  {
+   "pause": 0.25,
+   "type": "hook",
+   "world": "client",
+   "vo": "Thirty years on India's wildest rivers.",
+   "accent": [
+    "rivers."
+   ]
+  },
+  {
+   "pause": 0.4,
+   "type": "line",
+   "world": "client",
+   "vo": "And the story lived in photo albums.",
+   "accent": [
+    "albums."
+   ]
+  },
+  {
+   "pause": 0.3,
+   "type": "intro",
+   "world": "both",
+   "vo": "Globesome. Himalayan river expeditions, since 1995.",
+   "sub": "Ladakh · Rishikesh · Nepal",
+   "facts": [
+    {
+     "n": 30,
+     "suffix": "+",
+     "label": "Years"
+    },
+    {
+     "n": 750,
+     "suffix": "+",
+     "label": "Expeditions"
+    }
+   ]
+  },
+  {
+   "pause": 0.45,
+   "type": "challenge",
+   "world": "client",
+   "label": "The challenge",
+   "vo": "Online, the aggregators owned their searches.",
+   "accent": [
+    "aggregators"
+   ]
+  },
+  {
+   "pause": 0.2,
+   "type": "chapter",
+   "world": "both",
+   "label": "01 · Website",
+   "vo": "We built a cinematic site, with every expedition one tap from enquiry.",
+   "device": "laptop",
+   "scroll": 0.0
+  },
+  {
+   "pause": 0.2,
+   "type": "chapter",
+   "world": "both",
+   "label": "02 · SEO, AEO & GEO",
+   "vo": "We made them the answer on Google, and inside AI search.",
+   "device": "phone",
+   "scroll": 0.1
+  },
+  {
+   "pause": 0.2,
+   "type": "chapter",
+   "world": "both",
+   "label": "03 · Social",
+   "vo": "We turned river footage into a feed that follows the booking season.",
+   "device": "laptop",
+   "scroll": 0.35
+  },
+  {
+   "pause": 0.4,
+   "type": "chapter",
+   "world": "both",
+   "label": "04 · Performance",
+   "vo": "Then ads, only for travellers ready to book.",
+   "device": "phone",
+   "scroll": 0.4
+  },
+  {
+   "pause": 0.3,
+   "type": "proof",
+   "world": "io",
+   "label": "The result",
+   "vo": "Same river. Now the whole world can find it.",
+   "accent": [
+    "find",
+    "it."
+   ],
+   "facts": []
+  },
+  {
+   "pause": 0.2,
+   "type": "cta",
+   "world": "both",
+   "vo": "Is your best story still offline?",
+   "accent": [
+    "offline?"
+   ]
+  }
+ ],
+ "caption": {
+  "hook": "Thirty years on India's wildest rivers. The story lived in photo albums.",
+  "client_facts": "30+ years, 750+ expeditions across Ladakh, Rishikesh and Nepal",
+  "problem": "But online, aggregators and listing portals owned the searches.",
+  "steps": [
+   "Website: a cinematic site, every expedition one tap from enquiry",
+   "SEO, AEO & GEO: the answer on Google and inside AI search",
+   "Social: river footage, timed to the booking season",
+   "Performance: ads only for travellers ready to book"
+  ],
+  "payoff": "Same river. Now the whole world can find it.",
+  "question": "Is your best story still offline?",
+  "tags": [
+   "#Globesome",
+   "#AdventureTravel",
+   "#RiverRafting",
+   "#TravelMarketing",
+   "#WebsiteDesign",
+   "#SEO",
+   "#AEO",
+   "#SocialMediaMarketing",
+   "#PerformanceMarketing"
+  ]
+ },
+ "confirm": [
+  "The client has approved being featured (logo, website and images).",
+  "WhatsApp +91 90199 31101 is correct.",
+  "Someone replies to every \"RIVER\" comment.",
+  "Globesome is okay with their site photos and screenshots appearing in the reel."
+ ]
+}
