@@ -5,4 +5,5 @@ motion/reels/
 motion/img/
 # per-client film configs + specs hold client contact details (like pack/)
 motion/films/
+motion/films2/
 __pycache__/
