@@ -242,7 +242,7 @@ class Film:
         final = f"{self.dir}/{self.name}.mp4"; log = f"{self.dir}/x264"
         for p in (1, 2):
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-b:v', f'{kbps}k',
-                            '-maxrate', f'{int(kbps * 1.6)}k', '-bufsize', f'{kbps * 2}k', '-preset', 'slow', '-pass', str(p), '-passlogfile', log,
+                            '-maxrate', f'{int(kbps * 1.6)}k', '-bufsize', f'{kbps * 2}k', '-preset', 'medium', '-pass', str(p), '-passlogfile', log,
                             '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-r', str(self.fps),
                             *(['-f', 'mp4', '/dev/null'] if p == 1 else [final])], check=True)
         for f in os.listdir(self.dir):
