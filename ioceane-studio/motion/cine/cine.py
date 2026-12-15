@@ -235,18 +235,12 @@ class Film:
             fc.append(f"[{k}:v]format=rgba,fade=t=in:st={t['t0']:.2f}:d={t['fin']}:alpha=1,fade=t=out:st={fo:.2f}:d={t['fout']}:alpha=1[o{i}]")
             fc.append(f"{cur}[o{i}]overlay=0:0:enable='between(t,{t['t0']:.2f},{t['t1']:.2f})'[v{i}]"); cur = f'[v{i}]'
         fc.append(f"{cur}format=yuv420p[vout]")
-        vid = f"{self.dir}/video.mp4"
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-filter_complex', ';'.join(fc), '-map', '[vout]', '-t', f'{total:.2f}',
-                        '-c:v', 'libx264', '-crf', '12', '-preset', 'fast', '-r', str(self.fps), vid], check=True)
+        final = f"{self.dir}/{self.name}.mp4"
         kbps = int(min(9000, (self.max_mb * 8 * 1024 * 1024 / total - 200_000) / 1000))
-        final = f"{self.dir}/{self.name}.mp4"; log = f"{self.dir}/x264"
-        for p in (1, 2):
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-b:v', f'{kbps}k',
-                            '-maxrate', f'{int(kbps * 1.6)}k', '-bufsize', f'{kbps * 2}k', '-preset', 'medium', '-pass', str(p), '-passlogfile', log,
-                            '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-r', str(self.fps),
-                            *(['-f', 'mp4', '/dev/null'] if p == 1 else [final])], check=True)
-        for f in os.listdir(self.dir):
-            if f.startswith('x264'): os.remove(os.path.join(self.dir, f))
+        k = len(self.texts) + 1
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', *inp, '-i', aud, '-filter_complex', ';'.join(fc), '-map', '[vout]', '-map', f'{k}:a', '-t', f'{total:.2f}',
+                        '-c:v', 'libx264', '-b:v', f'{kbps}k', '-maxrate', f'{int(kbps * 1.3)}k', '-bufsize', f'{kbps * 2}k', '-preset', 'veryfast',
+                        '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'aac', '-b:a', '192k', '-r', str(self.fps), final], check=True)
         mb = os.path.getsize(final) / 1048576
         self.qc_sheet(final, total)
         json.dump(dict(duration=round(total, 2), size_mb=round(mb, 2), vo=self.vo_spans, shots=[(round(a, 2), s['src']) for a, s in zip(st, self.shots)]),
