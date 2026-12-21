@@ -17,7 +17,7 @@ client_txt = open(f'{WORK}/research/client.txt').read() if os.path.exists(f'{WOR
 
 name = re.sub(r'\s*(\bx\b|×)\s*iOceane.*$', '', info.get('title') or '', flags=re.I)
 name = re.sub(r'\s*[|\-–—:].*$', '', name).strip() or info['slug'].replace('-', ' ').title()
-used_kw = {r['keyword'] for r in reg['reels']} | set(reg.get('reserved_keywords', {})); used_lay = [r['layout'] for r in reg['reels']]
+used_kw = {r['keyword'] for r in reg['reels'] if r.get('keyword')} | set(reg.get('reserved_keywords', {})); used_lay = [r['layout'] for r in reg['reels'] if r.get('layout')]
 layouts = ['diagonal', 'split', 'alternate', 'slash']
 layout = min(layouts, key=lambda l: (used_lay[-2:].count(l), used_lay.count(l)))  # least recently/often used
 NOUNS = r'year|client|patient|project|expedition|device|model|customer|award|brand|product|store|outlet|member|student|location|city|countr|team|employee|order|review'
