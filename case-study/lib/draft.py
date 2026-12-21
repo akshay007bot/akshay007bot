@@ -18,7 +18,7 @@ client_txt = open(f'{WORK}/research/client.txt').read() if os.path.exists(f'{WOR
 name = re.sub(r'\s*(\bx\b|×)\s*iOceane.*$', '', info.get('title') or '', flags=re.I)
 name = re.sub(r'\s*[|\-–—:].*$', '', name).strip() or info['slug'].replace('-', ' ').title()
 used_kw = {r['keyword'] for r in reg['reels'] if r.get('keyword')} | set(reg.get('reserved_keywords', {})); used_lay = [r['layout'] for r in reg['reels'] if r.get('layout')]
-layouts = ['diagonal', 'split', 'alternate', 'slash']
+layouts = ['diagonal', 'split', 'alternate', 'slash', 'wave']
 layout = min(layouts, key=lambda l: (used_lay[-2:].count(l), used_lay.count(l)))  # least recently/often used
 NOUNS = r'year|client|patient|project|expedition|device|model|customer|award|brand|product|store|outlet|member|student|location|city|countr|team|employee|order|review'
 def fact_score(f): return (f['suffix'] == '+') * 2 + bool(re.search(NOUNS, f['label'], re.I)) * 3 + (len(f['label'].split()) == 1)
