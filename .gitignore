@@ -7,3 +7,7 @@ dropship/infra/config/woo-keys.env
 dropship/infra/config/business.env
 dropship/infra/config/wp-admin-login.txt
 __pycache__/
+
+# tradepilot runtime data and secrets (never commit)
+tradepilot/data/
+tradepilot/secrets.json
