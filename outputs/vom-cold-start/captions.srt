@@ -1,0 +1,43 @@
+1
+00:00:00,250 --> 00:00:02,800
+Dear owner, your car has something to tell you.
+
+2
+00:00:02,800 --> 00:00:06,000
+It's cold this morning. You felt it… so did I.
+
+3
+00:00:06,750 --> 00:00:09,500
+Cold slows everything inside my battery.
+
+4
+00:00:09,500 --> 00:00:12,300
+Short trips don't give it time to recover.
+
+5
+00:00:12,800 --> 00:00:15,300
+For the first minute, I idle a little high.
+
+6
+00:00:15,300 --> 00:00:17,700
+That's me warming up. By design.
+
+7
+00:00:18,400 --> 00:00:21,000
+A slow start? Start-stop not working?
+
+8
+00:00:21,000 --> 00:00:24,000
+I'm not being difficult. I'm asking for a check.
+
+9
+00:00:25,200 --> 00:00:28,800
+VOM — Velocity Optimized Motorsport, Pune.
+
+10
+00:00:28,800 --> 00:00:33,000
+DM "COLD" and we'll book a battery check before the holidays.
+
+11
+00:00:34,450 --> 00:00:36,300
+See you at the atelier.

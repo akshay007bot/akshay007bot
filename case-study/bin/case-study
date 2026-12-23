@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# iOceane case-study reel automation. See case-study/README.md.
+#   case-study list                         all case studies on ioceane.com, marked done / to do
+#   case-study next                         start the next case study not made yet (research + draft)
+#   case-study new <slug> [--client-url U]  research + assets + script draft   -> Gate 1: review work/<slug>/reel.json
+#   case-study preview <slug>               voice, music and key-frame preview -> look at work/<slug>/preview_sheet.jpg
+#   case-study make <slug> [--reuse-audio]  full render -> output/iOceane_x_<Client>_Case_Study_Reel.mp4 + _qc.jpg + _caption.md
+#   case-study auto <slug> [--client-url U] new + make, no approval stop (batch use)
+set -euo pipefail
+ROOT="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"; LIB="$ROOT/lib"
+PY=/opt/creator/venv/bin/python; [ -x "$PY" ] || PY=python3
+export SSL_CERT_FILE="${SSL_CERT_FILE:-$( [ -f /root/.ccr/ca-bundle.crt ] && echo /root/.ccr/ca-bundle.crt || python3 -c 'import ssl;print(ssl.get_default_verify_paths().cafile or "")')}"
+export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-0}"
+cmd=${1:-help}; shift || true
+slug=${1:-}; [ $# -gt 0 ] && shift || true
+CLIENT_URL=""; EXTRA=()
+while [ $# -gt 0 ]; do case $1 in --client-url) CLIENT_URL=$2; shift 2;; *) EXTRA+=("$1"); shift;; esac; done
+WORK="$ROOT/work/$slug"
+need_slug(){ [ -n "$slug" ] || { echo "usage: case-study $cmd <slug>   (see: case-study list)"; exit 1; }; }
+
+research(){ need_slug; mkdir -p "$WORK"
+  node "$LIB/research.js" "$slug" "$WORK" $CLIENT_URL
+  "$PY" "$LIB/prep.py" "$WORK" >/dev/null && echo "assets ready: $WORK/assets (palette, logo, photos, screenshots)"
+  # ollama is optional; start it if installed and not running
+  if command -v ollama >/dev/null && ! curl -s -m 2 http://127.0.0.1:11434/api/tags >/dev/null; then (ollama serve >/tmp/ollama.log 2>&1 &); sleep 3; fi
+  "$PY" "$LIB/draft.py" "$WORK" "${EXTRA[@]}"; }
+
+case $cmd in
+  list) node -e '
+const {chromium}=require("playwright");const reg=require(process.argv[1]);const done=new Set(reg.reels.map(r=>r.slug));
+(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto("https://ioceane.com/case-studies",{waitUntil:"networkidle",timeout:60000});
+for(let y=0;y<12000;y+=800){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(100)}
+const l=await p.evaluate(()=>[...new Set([...document.querySelectorAll("a[href*=\"/case-studies/\"]")].map(a=>a.pathname.split("/case-studies/")[1]).filter(Boolean).map(s=>s.replace(/\/$/,"")))]);
+for(const s of l)console.log((done.has(s)?"done ":"todo ")+s);await b.close()})()' "$ROOT/registry.json";;
+  next) slug=$("$0" list | awk '$1=="todo"{print $2; exit}'); [ -n "$slug" ] || { echo "all case studies done"; exit 0; }
+        echo "next: $slug"; WORK="$ROOT/work/$slug"; research;;
+  new) research;;
+  preview) need_slug; "$PY" "$LIB/build.py" "$WORK" --preview-only "${EXTRA[@]}";;
+  make) need_slug; "$PY" "$LIB/build.py" "$WORK" "${EXTRA[@]}";;
+  auto) research; "$PY" "$LIB/build.py" "$WORK";;
+  *) sed -n '2,9p' "$0";;
+esac

@@ -1,0 +1,348 @@
+1
+00:00:00,200 --> 00:00:01,721
+Welcome to part three.
+
+2
+00:00:01,721 --> 00:00:04,348
+In part two we built a Sales campaign.
+
+3
+00:00:04,348 --> 00:00:09,534
+Now we'll set up the other five objectives: Awareness, Traffic, Engagement,
+
+4
+00:00:09,534 --> 00:00:11,193
+Leads and App promotion.
+
+5
+00:00:11,193 --> 00:00:15,687
+The steps are the same, so we'll focus only on what is different.
+
+6
+00:00:16,387 --> 00:00:17,741
+First, how to choose.
+
+7
+00:00:17,741 --> 00:00:20,963
+Ask: what is the one action I want people to take?
+
+8
+00:00:20,963 --> 00:00:22,381
+Here's a simple guide.
+
+9
+00:00:22,381 --> 00:00:27,730
+Choose the objective that matches your real business goal, not the cheapest result.
+
+10
+00:00:28,430 --> 00:00:30,124
+Let's start with Awareness.
+
+11
+00:00:30,124 --> 00:00:32,947
+Click Create, choose Awareness, and Continue.
+
+12
+00:00:32,947 --> 00:00:38,844
+Awareness is good for a new shop or a local business that wants many people nearby to know its
+
+13
+00:00:38,844 --> 00:00:39,158
+name.
+
+14
+00:00:39,858 --> 00:00:41,016
+Go to the ad set.
+
+15
+00:00:41,016 --> 00:00:44,353
+The performance goal options are: maximise reach,
+
+16
+00:00:44,353 --> 00:00:47,691
+which shows your ad to the most different people.
+
+17
+00:00:47,691 --> 00:00:51,369
+Impressions, which shows it as many times as possible.
+
+18
+00:00:51,369 --> 00:00:54,707
+Ad recall lift, people likely to remember the ad.
+
+19
+00:00:54,707 --> 00:00:56,750
+And ThruPlay, for video views.
+
+20
+00:00:57,450 --> 00:01:00,153
+With reach, you can set a frequency cap.
+
+21
+00:01:00,153 --> 00:01:02,856
+For example, two times every seven days.
+
+22
+00:01:02,856 --> 00:01:06,572
+Frequency means how many times one person sees your ad.
+
+23
+00:01:06,572 --> 00:01:09,815
+Too high and people get bored, and even annoyed.
+
+24
+00:01:10,515 --> 00:01:15,310
+Awareness ads are cheap per thousand people, but they don't directly bring sales.
+
+25
+00:01:15,310 --> 00:01:20,047
+Use them with a small budget, and later retarget people who watched your videos.
+
+26
+00:01:20,747 --> 00:01:21,770
+Next, Traffic.
+
+27
+00:01:21,770 --> 00:01:28,571
+Use it when you want visits, for example to a blog, a new website, or your Instagram profile.
+
+28
+00:01:28,571 --> 00:01:31,277
+Create, choose Traffic, and Continue.
+
+29
+00:01:31,977 --> 00:01:36,748
+At the ad set, choose where to send people: website, app, messaging,
+
+30
+00:01:36,748 --> 00:01:38,642
+Instagram profile or calls.
+
+31
+00:01:38,642 --> 00:01:43,483
+For the performance goal, choose landing page views, not link clicks.
+
+32
+00:01:43,483 --> 00:01:46,850
+Link clicks include people who click by mistake.
+
+33
+00:01:46,850 --> 00:01:51,621
+Landing page views count only people who wait for your page to load.
+
+34
+00:01:52,321 --> 00:01:55,696
+One warning: Traffic brings clickers, not buyers.
+
+35
+00:01:55,696 --> 00:02:00,448
+If you want sales, use the Sales objective, even with a small budget.
+
+36
+00:02:01,148 --> 00:02:02,150
+Now Engagement.
+
+37
+00:02:02,150 --> 00:02:06,891
+For many Indian businesses this is the best one: click-to-WhatsApp ads.
+
+38
+00:02:06,891 --> 00:02:11,097
+People tap the ad and a WhatsApp chat opens with your business.
+
+39
+00:02:11,097 --> 00:02:13,501
+Create, choose Engagement, Continue.
+
+40
+00:02:14,201 --> 00:02:19,810
+At the ad set, choose Message destinations as the conversion location, and tick WhatsApp.
+
+41
+00:02:19,810 --> 00:02:24,222
+Your WhatsApp Business number must be connected to your Facebook Page.
+
+42
+00:02:24,222 --> 00:02:27,436
+Performance goal: maximise number of conversations.
+
+43
+00:02:28,136 --> 00:02:33,999
+Other engagement options include On your ad, for video views or post engagement, and Calls.
+
+44
+00:02:33,999 --> 00:02:35,416
+Video views are cheap.
+
+45
+00:02:35,416 --> 00:02:39,990
+Later you can show a sales ad to people who watched most of your video.
+
+46
+00:02:40,690 --> 00:02:46,436
+At the ad level, set the greeting message and quick question buttons people see in WhatsApp.
+
+47
+00:02:46,436 --> 00:02:49,184
+The call to action is Send WhatsApp message.
+
+48
+00:02:49,184 --> 00:02:53,368
+Reply fast, ideally within five minutes, or the customer goes cold.
+
+49
+00:02:54,068 --> 00:02:54,982
+Next, Leads.
+
+50
+00:02:54,982 --> 00:03:00,083
+Use this for services, like coaching, real estate, clinics, or B2B.
+
+51
+00:03:00,083 --> 00:03:03,585
+Bloom Kurtis wants bulk orders from boutiques.
+
+52
+00:03:03,585 --> 00:03:05,945
+Create, choose Leads, Continue.
+
+53
+00:03:06,645 --> 00:03:10,258
+At the ad set, conversion location is Instant forms.
+
+54
+00:03:10,258 --> 00:03:16,025
+The form opens inside Facebook or Instagram, already filled with the person's name,
+
+55
+00:03:16,025 --> 00:03:17,136
+phone and email.
+
+56
+00:03:17,136 --> 00:03:19,776
+That's why it gets many leads cheaply.
+
+57
+00:03:20,476 --> 00:03:24,155
+Performance goal: maximise number of leads is the default.
+
+58
+00:03:24,155 --> 00:03:28,975
+Once you have enough leads and you send back which ones bought, using a CRM,
+
+59
+00:03:28,975 --> 00:03:30,687
+switch to conversion leads.
+
+60
+00:03:30,687 --> 00:03:34,048
+Meta then finds people who actually become customers.
+
+61
+00:03:34,748 --> 00:03:37,811
+Go to the ad level and click Create form.
+
+62
+00:03:37,811 --> 00:03:38,932
+Give it a name.
+
+63
+00:03:38,932 --> 00:03:41,546
+Now an important choice: form type.
+
+64
+00:03:41,546 --> 00:03:45,281
+More volume gives more leads but some low quality.
+
+65
+00:03:45,281 --> 00:03:50,211
+Higher intent adds a review step, so fewer but more serious leads.
+
+66
+00:03:50,211 --> 00:03:51,780
+Choose Higher intent.
+
+67
+00:03:52,480 --> 00:03:53,785
+Keep questions few.
+
+68
+00:03:53,785 --> 00:03:56,257
+Name, phone and email are prefilled.
+
+69
+00:03:56,257 --> 00:04:01,270
+Add one custom question to filter people, like how many pieces they need.
+
+70
+00:04:01,270 --> 00:04:06,283
+Add your privacy policy link, which is required, and a thank-you message.
+
+71
+00:04:06,283 --> 00:04:07,794
+Then publish the form.
+
+72
+00:04:08,494 --> 00:04:14,279
+Leads appear in Meta's Leads Center, or you can connect them to your CRM or Google Sheets.
+
+73
+00:04:14,279 --> 00:04:16,337
+The secret of lead ads is speed.
+
+74
+00:04:16,337 --> 00:04:18,651
+Call within five to fifteen minutes.
+
+75
+00:04:18,651 --> 00:04:23,215
+A lead called after a day often doesn't even remember filling the form.
+
+76
+00:04:23,915 --> 00:04:27,225
+Finally, App promotion, if you have a mobile app.
+
+77
+00:04:27,225 --> 00:04:29,859
+Create, choose App promotion, Continue.
+
+78
+00:04:30,559 --> 00:04:35,248
+At the ad set, choose the app store, Google Play or Apple App Store,
+
+79
+00:04:35,248 --> 00:04:37,316
+then search and pick your app.
+
+80
+00:04:37,316 --> 00:04:42,142
+Your app must have the Meta SDK or a partner like AppsFlyer installed,
+
+81
+00:04:42,142 --> 00:04:44,004
+so installs can be tracked.
+
+82
+00:04:44,704 --> 00:04:48,152
+Performance goal: app installs gets the most installs.
+
+83
+00:04:48,152 --> 00:04:52,175
+App events finds people who will buy or sign up inside the app.
+
+84
+00:04:52,175 --> 00:04:56,708
+Start with installs, then move to app events when you have enough data.
+
+85
+00:04:57,408 --> 00:04:59,441
+Now you know all six objectives.
+
+86
+00:04:59,441 --> 00:05:04,395
+Remember: choose the objective that matches the real business result you want.
+
+87
+00:05:04,395 --> 00:05:09,285
+In part four we'll learn how to read the results and optimise your campaigns.
+

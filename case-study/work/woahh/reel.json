@@ -1,0 +1,170 @@
+{
+ "slug": "woahh",
+ "client": "Woahh",
+ "client_url": null,
+ "case_study_url": "https://ioceane.com/case-studies/woahh",
+ "status": "approved by owner request (Dec 21): make it",
+ "concept": "Brand the whisper. Sexual wellness is clinical, awkward or too explicit, so we gave Woahh a voice, a mark and a palette that make intimacy feel open, safe and confident.",
+ "keyword": "SPARK",
+ "layout": "wave",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "whatsapp": "+91 90199 31101",
+ "palette": {
+  "client_bg": "#1C201F",
+  "client_accent": "#ED1F33",
+  "client_ink": "#FFFFFF",
+  "client_is_light": false
+ },
+ "client_font": "Comfortaa",
+ "lines": [
+  {
+   "pause": 0.4,
+   "type": "hook",
+   "world": "client",
+   "vo": "How do you brand something people whisper about?",
+   "accent": [
+    "whisper"
+   ],
+   "photo": 1,
+   "full": true
+  },
+  {
+   "pause": 0.4,
+   "type": "line",
+   "world": "client",
+   "vo": "Most brands in this space feel clinical, awkward, or too explicit.",
+   "accent": [
+    "explicit."
+   ],
+   "photo": 0,
+   "full": true
+  },
+  {
+   "pause": 0.3,
+   "type": "intro",
+   "world": "both",
+   "vo": "Woahh. Organic, herbal sexual wellness, built to feel safe.",
+   "sub": "Crave. Feel. Explore.",
+   "photo": 4
+  },
+  {
+   "pause": 0.4,
+   "type": "challenge",
+   "world": "client",
+   "label": "The challenge",
+   "vo": "They needed to talk about intimacy, without the stigma.",
+   "accent": [
+    "stigma."
+   ],
+   "photo": 5
+  },
+  {
+   "pause": 0.2,
+   "type": "chapter",
+   "world": "both",
+   "label": "01 · Strategy & voice",
+   "vo": "We started with the voice. Crave, feel, explore.",
+   "device": "laptop",
+   "shot": "shot_desk.jpg",
+   "scroll": 0.0,
+   "photo": 4
+  },
+  {
+   "pause": 0.2,
+   "type": "chapter",
+   "world": "both",
+   "label": "02 · Wordmark",
+   "vo": "Then the mark. Two interlocked O's, for two people.",
+   "device": "laptop",
+   "shot": "shot_rings.jpg",
+   "scroll": 0.0,
+   "photo": 5
+  },
+  {
+   "pause": 0.2,
+   "type": "chapter",
+   "world": "both",
+   "label": "03 · Colour & type",
+   "vo": "A passionate red on deep charcoal. Bold, but still trusted.",
+   "device": "laptop",
+   "shot": "shot_type.jpg",
+   "scroll": 0.0,
+   "photo": 4
+  },
+  {
+   "pause": 0.3,
+   "type": "chapter",
+   "world": "both",
+   "label": "04 · Community",
+   "vo": "Then taglines and hashtags that start the conversation.",
+   "device": "laptop",
+   "shot": "shot_taglines.jpg",
+   "scroll": 0.0,
+   "photo": 5
+  },
+  {
+   "pause": 0.4,
+   "type": "proof",
+   "world": "io",
+   "label": "The result",
+   "vo": "A whispered topic, now a confident brand.",
+   "accent": [
+    "confident"
+   ]
+  },
+  {
+   "pause": 0.35,
+   "type": "cta",
+   "world": "both",
+   "vo": "Is your brand brave enough to start the conversation?",
+   "accent": [
+    "conversation?"
+   ],
+   "photo": 4
+  },
+  {
+   "pause": 0.3,
+   "type": "end",
+   "world": "both",
+   "vo": "Eye-Ocean. We make brands worth talking about."
+  }
+ ],
+ "caption": {
+  "hook": "How do you brand something people whisper about?",
+  "client_facts": "an organic, herbal sexual wellness brand",
+  "problem": "Most brands in the category feel clinical, awkward or too explicit. Woahh needed to talk about intimacy without the stigma.",
+  "steps": [
+   "Strategy & voice: 'Crave. Feel. Explore.' Curious, never embarrassed",
+   "Wordmark: two interlocked O's for two people, intimacy shown through form",
+   "Colour & type: passionate red on deep charcoal, bold but trusted",
+   "Community: taglines and hashtags like #StayWoahhed that start the conversation"
+  ],
+  "payoff": "A topic people whisper about, now a brand with confidence.",
+  "question": "Is your brand brave enough to start the conversation?",
+  "tags": [
+   "#Woahh",
+   "#BrandIdentity",
+   "#BrandStrategy",
+   "#LogoDesign",
+   "#Branding",
+   "#WellnessBrand",
+   "#BrandGuidelines",
+   "#VisualIdentity",
+   "#Rebrand"
+  ]
+ },
+ "confirm": [
+  "Woahh has approved being featured (logo and brand book visuals).",
+  "The reel uses iOceane's own Woahh brand book; the sensual photos in it were left out on purpose.",
+  "woahh.com is a parked domain, so no client site is linked. Confirm the brand's live handle or site if you want to tag it.",
+  "WhatsApp +91 90199 31101 is correct.",
+  "Someone replies to every \"SPARK\" comment."
+ ],
+ "music_bpm": 88,
+ "cinematic": false,
+ "pronounce": {
+  "Woahh": "Whoa",
+  "O's": "ohs"
+ }
+}

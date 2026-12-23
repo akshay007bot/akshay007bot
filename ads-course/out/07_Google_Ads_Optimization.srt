@@ -1,0 +1,316 @@
+1
+00:00:00,200 --> 00:00:01,890
+Welcome to the last part.
+
+2
+00:00:01,890 --> 00:00:04,190
+Your Google campaigns are running.
+
+3
+00:00:04,190 --> 00:00:10,007
+Let's learn how to read the numbers and improve them: search terms, negative keywords,
+
+4
+00:00:10,007 --> 00:00:13,795
+Quality Score, ad strength, recommendations and bidding.
+
+5
+00:00:14,495 --> 00:00:17,424
+The key numbers in Google are similar to Meta.
+
+6
+00:00:17,424 --> 00:00:20,099
+C T R shows if your ad matches the search.
+
+7
+00:00:20,099 --> 00:00:23,602
+Conversion rate shows if your website convinces people.
+
+8
+00:00:23,602 --> 00:00:26,150
+Cost per conversion is your main number.
+
+9
+00:00:26,150 --> 00:00:29,080
+Conversion value per cost is the same as ROAS.
+
+10
+00:00:29,080 --> 00:00:34,557
+And search impression share tells you how often you showed, out of all possible times.
+
+11
+00:00:35,257 --> 00:00:36,213
+Open Campaigns.
+
+12
+00:00:36,213 --> 00:00:39,464
+The brand campaign has a twenty-seven percent C T R
+
+13
+00:00:39,464 --> 00:00:42,460
+and costs only fifty-two rupees per conversion.
+
+14
+00:00:42,460 --> 00:00:47,623
+Generic search is at three hundred thirty-four, and P Max at three hundred eight,
+
+15
+00:00:47,623 --> 00:00:50,300
+both below our break-even of five hundred.
+
+16
+00:00:50,300 --> 00:00:55,145
+The YouTube campaign was paused, because each sale cost over eleven hundred.
+
+17
+00:00:55,845 --> 00:00:58,121
+Use Segment to break down the data.
+
+18
+00:00:58,121 --> 00:00:59,032
+Choose Device.
+
+19
+00:00:59,032 --> 00:01:01,048
+Mobile brings most conversions.
+
+20
+00:01:01,048 --> 00:01:03,064
+Computers convert cheaper here.
+
+21
+00:01:03,064 --> 00:01:06,316
+You can set bid adjustments by device in settings,
+
+22
+00:01:06,316 --> 00:01:10,218
+but with Smart bidding Google already adjusts automatically.
+
+23
+00:01:10,918 --> 00:01:13,640
+The most important report: Search terms.
+
+24
+00:01:13,640 --> 00:01:17,722
+It shows what people actually typed before clicking your ad.
+
+25
+00:01:17,722 --> 00:01:18,675
+Look at these.
+
+26
+00:01:18,675 --> 00:01:23,779
+Kurti stitching near me, free kurti design images, kurti jobs in Bangalore.
+
+27
+00:01:23,779 --> 00:01:26,092
+They spent money but never bought.
+
+28
+00:01:26,792 --> 00:01:29,676
+Select them, and click Add as negative keyword.
+
+29
+00:01:29,676 --> 00:01:35,259
+Use single words like stitching, free and jobs, so every search containing them is blocked.
+
+30
+00:01:35,259 --> 00:01:39,737
+Add them to a negative keyword list, so they apply to all your campaigns.
+
+31
+00:01:40,437 --> 00:01:42,035
+Now they show as Excluded.
+
+32
+00:01:42,035 --> 00:01:45,968
+Check search terms twice a week in the first month, then weekly.
+
+33
+00:01:45,968 --> 00:01:49,656
+This alone can save twenty to thirty percent of your budget.
+
+34
+00:01:50,356 --> 00:01:52,394
+The report also shows winners.
+
+35
+00:01:52,394 --> 00:01:55,384
+Kurtis for women online got six conversions.
+
+36
+00:01:55,384 --> 00:02:01,431
+If a good search term isn't a keyword yet, add it as a keyword, in phrase or exact match.
+
+37
+00:02:02,131 --> 00:02:03,544
+Next, Quality Score.
+
+38
+00:02:03,544 --> 00:02:05,028
+Open Search keywords.
+
+39
+00:02:05,028 --> 00:02:08,419
+Most keywords are seven or eight, which is good.
+
+40
+00:02:08,419 --> 00:02:11,244
+Anarkali kurti is only three out of ten.
+
+41
+00:02:11,244 --> 00:02:16,825
+The breakdown shows ad relevance and landing page experience are below average.
+
+42
+00:02:16,825 --> 00:02:21,346
+Our ad talks about cotton kurtis, and the page has no anarkalis.
+
+43
+00:02:22,046 --> 00:02:24,038
+How to fix a low Quality Score.
+
+44
+00:02:24,038 --> 00:02:26,351
+Put the keyword in its own ad group.
+
+45
+00:02:26,351 --> 00:02:29,114
+Write an ad with that word in the headline.
+
+46
+00:02:29,114 --> 00:02:32,584
+And send it to a page that shows exactly that product.
+
+47
+00:02:32,584 --> 00:02:35,154
+If you don't sell it, pause the keyword.
+
+48
+00:02:35,854 --> 00:02:36,836
+Now check Ads.
+
+49
+00:02:36,836 --> 00:02:40,345
+One ad has Poor ad strength, with fewer headlines.
+
+50
+00:02:40,345 --> 00:02:45,818
+Edit it: add more unique headlines and descriptions, like we did in part five.
+
+51
+00:02:45,818 --> 00:02:50,099
+Better ad strength usually means more impressions and clicks.
+
+52
+00:02:50,799 --> 00:02:52,248
+Open Recommendations.
+
+53
+00:02:52,248 --> 00:02:55,489
+The optimisation score is seventy-four percent.
+
+54
+00:02:55,489 --> 00:03:00,041
+It's a useful checklist, but not every suggestion is good for you.
+
+55
+00:03:00,041 --> 00:03:02,456
+Adding sitelinks is good, so Apply.
+
+56
+00:03:03,156 --> 00:03:04,529
+Be careful with others.
+
+57
+00:03:04,529 --> 00:03:08,949
+Add broad match keywords and raise your budget mainly help you spend more.
+
+58
+00:03:08,949 --> 00:03:12,114
+Dismiss them unless your results are very profitable.
+
+59
+00:03:12,114 --> 00:03:14,921
+And keep auto-apply recommendations turned off,
+
+60
+00:03:14,921 --> 00:03:18,086
+so Google doesn't change your account without asking.
+
+61
+00:03:18,786 --> 00:03:23,179
+After about thirty conversions in a month, add a target to your bidding.
+
+62
+00:03:23,179 --> 00:03:26,718
+Open campaign settings, tick Set a target cost per action,
+
+63
+00:03:26,718 --> 00:03:32,454
+and enter a value close to your current cost per conversion, here three hundred thirty rupees.
+
+64
+00:03:32,454 --> 00:03:34,773
+Setting it too low will stop your ads.
+
+65
+00:03:35,473 --> 00:03:40,886
+You can also use an ad schedule, for example no ads late at night when sales are low,
+
+66
+00:03:40,886 --> 00:03:43,497
+and adjust bids for locations or devices.
+
+67
+00:03:43,497 --> 00:03:48,592
+Change these slowly, one at a time, and wait one to two weeks to see the effect.
+
+68
+00:03:49,292 --> 00:03:51,515
+Here's your Google Ads routine.
+
+69
+00:03:51,515 --> 00:03:54,456
+Twice a week: search terms and negatives.
+
+70
+00:03:54,456 --> 00:03:58,543
+Weekly: pause keywords with high cost and no conversions,
+
+71
+00:03:58,543 --> 00:04:01,269
+check ad strength and recommendations.
+
+72
+00:04:01,269 --> 00:04:05,500
+Monthly: review bidding targets, budgets and landing pages.
+
+73
+00:04:06,200 --> 00:04:09,221
+Congratulations, you've finished the course!
+
+74
+00:04:09,221 --> 00:04:10,594
+Remember the basics.
+
+75
+00:04:10,594 --> 00:04:12,517
+Track conversions correctly.
+
+76
+00:04:12,517 --> 00:04:13,959
+Know your break-even.
+
+77
+00:04:13,959 --> 00:04:18,559
+Use Google for people who are searching, and Meta to create demand.
+
+78
+00:04:18,559 --> 00:04:23,915
+Start small, wait for data, cut what doesn't work, and slowly scale what does.
+
+79
+00:04:23,915 --> 00:04:26,180
+All the best with your campaigns!
+

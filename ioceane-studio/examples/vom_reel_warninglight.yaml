@@ -1,0 +1,21 @@
+client: vom
+format: reel
+date: 2026-12-10
+concept: >
+  "A warning light is a symptom, not a diagnosis" from VOM's own copy bank, told in five quiet
+  beats. Monochrome; warning-light icon is the only colour moment (functional use).
+voice: en-IN-PrabhatNeural
+rate: "-6%"
+beats:
+  - {secs: 2.5, text: ["A warning light."], vo: "A warning light."}
+  - {secs: 4, text: ["Is a symptom.", "Not a diagnosis."], vo: "Is a symptom. Not a diagnosis."}
+  - {secs: 5, text: ["We read the car", "before we touch it."], vo: "At VOM, we read the car before we touch it."}
+  - {secs: 5, text: ["Work proceeds only", "once you approve it."], vo: "And work proceeds only once you have approved it."}
+  - {secs: 4, text: ["Exactly as engineered."], vo: "Exactly as engineered."}
+  - {secs: 3.5, text: ["Request a consultation", "+91 91759 18911"], vo: "Request a consultation."}
+caption:
+  hook: A warning light is a symptom, not a diagnosis.
+  body: At VOM, every car is read before it is touched, and nothing proceeds until you have approved it.
+  bullets: []
+  close: Porsche · BMW · Mercedes-Benz · Audi · Range Rover. By appointment, Wadgaon Sheri, Pune.
+  hashtags: ["#VOM", "#ExactlyAsEngineered", "#PorschePune", "#BMWPune", "#GermanCars"]

@@ -1,0 +1,8 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:'Inter Display','Inter',sans-serif;-webkit-font-smoothing:antialiased}
+.kn{font-family:'Noto Sans Kannada',sans-serif}
+[data-i] svg{width:100%;height:100%;display:block}
+.ph{background-size:cover;background-position:center}
+.p-msand{background-image:url(../assets/msand.jpg)}.p-psand{background-image:url(../assets/psand.jpg)}
+.p-mm20{background-image:url(../assets/mm20.jpg)}.p-mm40{background-image:url(../assets/mm40.jpg)}.p-gsb{background-image:url(../assets/gsb.jpg)}

@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# One launcher for the free creator stack installed in /opt/creator.
+# Usage: creator <command>     (run "creator help" for the list)
+set -e
+C=/opt/creator
+R=$C/repos
+LOG=$C/logs
+mkdir -p "$LOG"
+
+up() { curl -s -o /dev/null --max-time 2 "$1"; }
+
+start_ollama() {
+  up http://127.0.0.1:11434 && return 0
+  nohup ollama serve >"$LOG/ollama.log" 2>&1 &
+  for _ in $(seq 30); do sleep 1; up http://127.0.0.1:11434 && return 0; done
+  echo "ollama failed to start, see $LOG/ollama.log"; return 1
+}
+
+case "${1:-help}" in
+  status)
+    for p in "ollama 11434" "comfyui 8188" "moneyprinter 8501" "n8n 5678" "shortmaker 3123"; do
+      set -- $p; if up "http://127.0.0.1:$2"; then echo "UP    $1  http://127.0.0.1:$2"; else echo "down  $1"; fi
+    done ;;
+  ollama)
+    start_ollama && echo "Ollama on http://127.0.0.1:11434  models:" && ollama list ;;
+  comfyui)
+    cd "$R/ComfyUI"
+    nohup .venv/bin/python main.py --cpu --listen 127.0.0.1 --port 8188 >"$LOG/comfyui.log" 2>&1 &
+    echo "ComfyUI starting on http://127.0.0.1:8188 (CPU only; put models in $R/ComfyUI/models)" ;;
+  moneyprinter)
+    start_ollama
+    cd "$R/MoneyPrinterTurbo"
+    nohup .venv/bin/streamlit run webui/Main.py --server.port 8501 --server.headless true >"$LOG/moneyprinter.log" 2>&1 &
+    echo "MoneyPrinterTurbo starting on http://127.0.0.1:8501 (needs a free Pexels key in config.toml)" ;;
+  n8n)
+    nohup n8n start >"$LOG/n8n.log" 2>&1 &
+    echo "n8n starting on http://127.0.0.1:5678" ;;
+  shortmaker)
+    [ -z "$PEXELS_API_KEY" ] && { echo "Set PEXELS_API_KEY first (free at https://www.pexels.com/api)"; exit 1; }
+    cd "$R/short-video-maker"
+    nohup node dist/index.js >"$LOG/shortmaker.log" 2>&1 &
+    echo "short-video-maker (REST + MCP) starting on http://127.0.0.1:3123" ;;
+  clips)
+    shift; start_ollama
+    cd "$R/AI-Youtube-Shorts-Generator"
+    OPENAI_BASE_URL=http://127.0.0.1:11434/v1 OPENAI_API_KEY=sk-ollama-local-placeholder-not-a-real-key OPENAI_MODEL="${OLLAMA_MODEL:-llama3.2:3b}" \
+      LOCAL_WHISPER_DEVICE=cpu exec "$C/venv/bin/python" main.py "$@" --mode local ;;
+  stop)
+    pkill -f "ollama serve|ComfyUI/main.py|streamlit run webui|n8n start|short-video-maker/dist" || true; echo stopped ;;
+  help|*)
+    cat <<EOF
+creator status        show what is running
+creator ollama        start the local LLM (free ChatGPT/Claude stand-in for scripts)
+creator comfyui       start ComfyUI (images; very slow without a GPU)
+creator moneyprinter  start MoneyPrinterTurbo web UI (topic -> full short with stock footage)
+creator n8n           start n8n automation (free Zapier)
+creator shortmaker    start short-video-maker REST/MCP server (needs PEXELS_API_KEY)
+creator clips URL|file  long video -> vertical shorts (free OpusClip), output in ./output
+creator stop          stop everything
+
+Also on PATH:  make-short "topic"   (script + voice + captions + 9:16 video in one command)
+               edge-tts, kokoro, faster-whisper (python), rembg, auto-editor, yt-dlp, ffmpeg
+EOF
+    ;;
+esac
